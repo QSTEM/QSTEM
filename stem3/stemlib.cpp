@@ -1938,15 +1938,56 @@ void writePix(char *outFile,fftw_complex **pict,MULS *muls,int iz) {
 
 #define SMOOTH_EDGE 5 // make a smooth edge on AIS aperture over +/-SMOOTH_EDGE pixels
 
-void probeShiftAndCrop(MULS *muls, WavePtr wave, double dx, double dy, double cnx, double cny)
+WavePtr probeShiftAndCrop(MULS *muls, WavePtr wave, int dx, int dy, int cnx, int cny)
 {
 	// Robert A. McLeod
 	// 09 April 2014
-	// This function takes an input wave and shifts it by [dx,dy] and crops it to [cnx,cny]
+	// This function takes an input wave and shifts it by [dx,dy] and crops it to size [cnx,cny]
 	// In general the input wave should have wave.nx > nx + 2*abs(dx) and wave.ny > ny + 2*abs(dy) for a scanned system
 
+	// CANNOT DO SUBPIXEL SHIFTS AT PRESENT
+
+	// So this can be done purely as a crop with a moving window, as long as we pass in a heavily oversized probe function
+	// Easiest thing is just calculate what the offset should be from [0][0] and then use two for loops to populate the new WAVE
+
+	// Slicker (but more dangerous) approach would be to point to the same memory region but just with a different pointer.
+	// This is difficult however because row-length is different between the two...
+	int I, J, originx, originy, columnbytes;
+	WavePtr shiftwave;
+
+#if FLOAT_PRECISION == 1
+	fftwf_complex **wavearray;
+	wavearray = complex2Df(cnx, cny, "ProbeShift");
+	columnbytes = cny * sizeof(fftwf_complex);
+#else
+	fftw_complex **wavearray;
+	wavearray = complex2D(cnx, cny, "ProbeShift");
+	columnbytes = cny * sizeof(fftw_complex);
+#endif // FLOAT_PRECISION == 1
+
+	shiftwave = WavePtr(new WAVEFUNC(cnx, cny, wave->resolutionX, wave->resolutionY));
+	// wavearray = shiftwave->wave;
+
 	// 
-	printf("Debug: probeShiftAndCrop does nothing at present\n");
+	printf("Debug: probeShiftAndCrop not tested.\n");
+
+	// wave->wave is made by complex2D() or complex2Df() in the memory_fftw3.cpp 
+	originx = (wave->nx - cnx) / 2 + dx; // note integer math
+	originy = (wave->ny - cny) / 2 + dy;
+	
+	for (I = 0; I++; I < cnx)
+	{
+		// Maybe better to copy each column individually with memcpy( void *dest void *src, size_t n )??
+		// *dest would point to start of each row, *src to start of column plus originy?
+		// and I would iterate from originx to originx + cnx?
+
+		// WARNING: ASSUMING THAT fftw_complex is interlaced.  Given how it's handled I think it must be...
+
+		memcpy(&wavearray[I], &wave->wave[I+originx], columnbytes);
+	}
+	shiftwave->wave = wavearray;
+	return(shiftwave);
+	
 }
 
 void probe(MULS *muls, WavePtr wave, double dx, double dy)

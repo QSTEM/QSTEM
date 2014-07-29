@@ -117,11 +117,12 @@ void CImageIO::ReadHeader(const char *fileName)
   fpHead = fopen( fileName, "rb" );
   if ( fpHead == NULL )
   {
-	  perror("Error");
+	  // perror("Error");
+	  // RAM: error on writing diff.img for image simulation, disabling the error throws so that I can batch script from Python
 	  printf( "ReadHeader: Could not open file %s for reading header.\n", fileName );
 	  
-      sprintf(m_buf, "Could not open file %s for reading header.\n",fileName);
-	  throw std::runtime_error(m_buf);
+      // sprintf(m_buf, "Could not open file %s for reading header.\n",fileName);
+	  // throw std::runtime_error(m_buf);
   }
   
 
