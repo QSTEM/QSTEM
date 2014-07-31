@@ -30,7 +30,8 @@ thickness(0.0),
 nx(x),
 ny(y),
 resolutionX(resX),
-resolutionY(resY)
+resolutionY(resY), 
+wave(NULL)
 {
 	char waveFile[256];
 	const char *waveFileBase = "mulswav";

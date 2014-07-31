@@ -174,8 +174,8 @@ int main(int argc, char *argv[]) {
 #endif
 
 	// Console.Read(); //  <--- Right here
-	printf( "DEBUG Main: Press any key to exit()" );
-	std::cin.ignore();
+	// printf( "DEBUG Main: Press any key to exit()" );
+	// std::cin.ignore();
 	return 0;
 }
 
@@ -2354,7 +2354,7 @@ void doCBED() {
 void doTEM() {
 	const double pi=3.1415926535897;
 	int ix,iy,i,pCount,result;
-	FILE *avgFp,*fpTEM; // *fpPos=0;
+	FILE *avgFp,*fpTEM, *fpTest; // *fpPos=0;
 	double timer,timerTot;
 	double x,y,ktx,kty;
 	char buf[BUF_LEN],avgName[256],systStr[512];
@@ -2542,11 +2542,30 @@ void doTEM() {
 		// and diffraction patterns.
 		//////////////////////////////////////////////////////////////////////////////
 
-		sprintf(avgName,"%s/diff.img",muls.folder);
+		// RAM: does this crash???  Yes, same bug as before...
 
-		wave->ReadDiffPat(avgName);
-
+		sprintf(avgName, "%s/diff.img", muls.folder);
+		// TODO: Why are we reading in a DP at this point?  Do we have one yet?  
+		//     What happens if it isn't there?
+		// RAM: Assume these are Michael's comments above, this crashes because the diffraction pattern isn't there yet.  Provide if/else fix
+		fpTest = fopen(avgName, "rb");
+		if (fpTest != NULL)
+		{
+			printf("DEBUG doTEM: Found filename %s \n", avgName);
+			fclose(fpTest); // close file handle before opening it again in data_container.cpp
+			//RAM: This is crashing on TDS runs...
+			// RAM: Do nothing?  Seems not necessary?
+			// wave->ReadDiffPat(avgName);
+		}
+		else
+		{
+			printf("DEBUG doTEM: Did not find filename %s \n", avgName);
+			// wave->WriteDiffPat(avgName, "DEBUG Wave intensity");
+		}
+		// wave->ReadDiffPat(avgName);
+		
 		if (muls.avgCount == 0) {
+			printf("RAM: Debug A\n");
 			/***********************************************************
 			* Save the diffraction pattern
 			**********************************************************/	
@@ -2598,20 +2617,34 @@ void doTEM() {
 
 		} // of if muls.avgCount == 0 ...
 		else {
-			/* 	 readRealImage_old(avgArray,muls.nx,muls.ny,&t,"diffAvg.img"); */
+			printf("RAM: Debug B\n");
+
+			//  RAM: Ok so they commented out readImage, but what is operating down below?
+			// 	 readRealImage_old(avgArray,muls.nx,muls.ny,&t,"diffAvg.img"); 
 			muls.chisq[muls.avgCount-1] = 0.0;
-			for (ix=0;ix<muls.nx;ix++) for (iy=0;iy<muls.ny;iy++) {
-				t = ((real)muls.avgCount*wave->avgArray[ix][iy]+
-					wave->diffpat[ix][iy])/((real)(muls.avgCount+1));
-				muls.chisq[muls.avgCount-1] += (wave->avgArray[ix][iy]-t)*(wave->avgArray[ix][iy]-t);
-				wave->avgArray[ix][iy] = t;
+			for (ix=0;ix<muls.nx;ix++) 
+			{
+				for (iy = 0; iy < muls.ny; iy++)
+				{
+					t = ((real)muls.avgCount*wave->avgArray[ix][iy] + wave->diffpat[ix][iy]) / ((real)(muls.avgCount + 1));
+					muls.chisq[muls.avgCount - 1] += (wave->avgArray[ix][iy] - t)*(wave->avgArray[ix][iy] - t);
+					wave->avgArray[ix][iy] = t;
+				}
 			}
+
 			muls.chisq[muls.avgCount-1] = muls.chisq[muls.avgCount-1]/(double)(muls.nx*muls.ny);
-			sprintf(avgName,"%s/diffAvg_%d.img",muls.folder,muls.avgCount+1);
+			// RAM evidently this should be avgCount, not avgCount+1
+			sprintf( avgName, "%s/diffAvg_%d.img", muls.folder, muls.avgCount );
+
+			printf("RAM: Debug C\n");
 			wave->WriteAvgArray(avgName, "Diffraction pattern");
 
 			/* write the data to a file */
-			if ((avgFp = fopen("avgresults.dat","w")) == NULL )
+			printf("RAM: Debug D\n");
+			// RAM Should this not write to muls.folder?  Add a sprintf to build the file string
+			sprintf(avgName, "%s/avgresults.dat", muls.folder);
+
+			if ((avgFp = fopen( avgName, "w" )) == NULL)
 				printf("Sorry, could not open data file for averaging\n");
 			else {
 				for (ix =0;ix<muls.avgCount;ix++) {
@@ -2640,6 +2673,10 @@ void doTEM() {
 			* all the different defoci, inverse FFT and save each image.
 			* diffArray will be overwritten with the image.
 			**********************************************************/ 
+
+			// RAM: I don't see where the transfer function is applied.  Since this isn't working, comment it out.
+
+			/* 
 			if (imageWave == NULL) imageWave = complex2Df(muls.nx,muls.ny,"imageWave");
 			// multiply wave (in rec. space) with transfer function and write result to imagewave
 #if FLOAT_PRECISION == 1
@@ -2659,16 +2696,40 @@ void doTEM() {
 #endif
 
 			// save the amplitude squared:
+			// So imageWave is the dft of wave, but... nothing it done with it?? 
+
+			// RAM for one thing these are images.  Either wave->ReadWaveAvg or whatever should work too
+			// RAM: image.img does not exist here...
 			sprintf(avgName,"%s/image.img",muls.folder); 
-			wave->ReadDiffPat(avgName);
+			printf("RAM: Debug E\n");
+			fpTest = fopen(avgName, "rb");
+			if (fpTest != NULL)
+			{
+				printf("DEBUG doTEM (image.img): Found filename %s \n", avgName);
+				fclose(fpTest); // close file handle before opening it again in data_container.cpp
+				//RAM: This is crashing on TDS runs...
+				// RAM: Do nothing?  Seems not necessary?
+				wave->ReadDiffPat(avgName);
+			}
+			else
+			{
+				printf("DEBUG doTEM (image.img): Did not find filename %s \n", avgName);
+				// RAM: do nothing, will be written below
+				//wave->WriteDiffPat(avgName, "DEBUG Wave intensity");
+			}
+
+
+			//wave->ReadDiffPat(avgName);
 			for (ix=0;ix<muls.nx;ix++) for (iy=0;iy<muls.ny;iy++) {
 				t = ((real)muls.avgCount*wave->diffpat[ix][iy]+
 					imageWave[ix][iy][0]*imageWave[ix][iy][0]+imageWave[ix][iy][1]*imageWave[ix][iy][1])/(real)(muls.avgCount+1);
 				wave->diffpat[ix][iy] = t;
 			}
+			printf("RAM: Debug F\n");
 			wave->WriteDiffPat(avgName, "Image intensity");
 			// End of Image writing (if avgCount > 0)
 			//////////////////////////////////////////////////////////////////////
+			*/
 
 		} /* else ... if avgCount was greater than 0 */
 
