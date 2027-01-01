@@ -93,7 +93,7 @@ oCoord=malloc(sizeof(float[3])*NumOfAtoms);
 rCoord=malloc(sizeof(float[3])*NumOfAtoms);
 extremum_acceptor=malloc(sizeof(float)*6);
 rBox=malloc(sizeof(float[3])*8);
-oBox=oBox_ar;
+oBox=&oBox_ar[0][0];
 
 	for(j=0;j<2;j++) fgets(nullchar,255,in_stream);
 fscanf(in_stream,"H0(1,1) = %f A\n",&dimensions[0]);

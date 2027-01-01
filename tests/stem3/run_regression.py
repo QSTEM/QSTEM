@@ -70,7 +70,7 @@ def main():
         shutil.copy(os.path.join(DATA, f), work)
     ref = np.load(os.path.join(HERE, "reference_v2.30.npz"))
     failures = []
-    cpu = ["--cpu"]
+    cpu = ["--cpu", "--img"]
 
     print("CPU, one thread, against stem3 2.30:")
     out = {}
@@ -90,7 +90,42 @@ def main():
     for fn in ("detector1.img", "detector4.img"):
         compare("STEM/" + fn, read_img(os.path.join(d, fn)), read_img(os.path.join(out["STEM"], fn)), 1e-4, failures)
 
-    gpu = ["--gpu"] + (["--opencl-cpu"] if a.opencl_cpu else [])
+    version = subprocess.run([stem3, "--version"], capture_output=True, text=True).stdout.strip()
+    print(f"NeXus output ({version}):")
+    d, log = run(stem3, work, "TEM", "SrTiO3.cfg", "tem_nxs", ["--cpu", "--nxs"], {"OMP_NUM_THREADS": "1"})
+    if "built without HDF5" in log:
+        print("  skipped: stem3 was built without HDF5")
+    else:
+        try:
+            import h5py
+        except ImportError:
+            h5py = None
+            print("  files written; content not checked (h5py not installed)")
+        for fn in ("wave_1", "diffAvg_1"):
+            path = os.path.join(d, fn + ".nxs")
+            if not os.path.exists(path):
+                print(f"  FAIL {fn}.nxs missing")
+                failures.append(fn + ".nxs")
+                continue
+            if h5py is None:
+                continue
+            with h5py.File(path, "r") as f:
+                g, p = f, ""
+                while "default" in g.attrs:          # follow the NeXus default plot
+                    name = g.attrs["default"]
+                    p += "/" + (name.decode() if isinstance(name, bytes) else name)
+                    g = f[p]
+                cls = g.attrs.get("NX_class")
+                cls = cls.decode() if isinstance(cls, bytes) else cls
+                key = "wave_function" if fn.startswith("wave") else "intensity"
+                if cls != "NXdata" or key not in g:
+                    print(f"  FAIL {fn}.nxs: no default NXdata plot with {key}")
+                    failures.append(fn + ".nxs")
+                    continue
+                compare(f"TEM/{fn}.nxs (default plot {p})", g[key][()].T, read_img(os.path.join(out["TEM"], fn + ".img")),
+                        1e-6, failures)
+
+    gpu = ["--gpu", "--img"] + (["--opencl-cpu"] if a.opencl_cpu else [])
     probe = subprocess.run([stem3, "--list-devices"], capture_output=True, text=True).stdout
     has_gpu = ("GPU)" in probe) or (a.opencl_cpu and "platform" in probe)
     if has_gpu:

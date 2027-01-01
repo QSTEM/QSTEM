@@ -27,6 +27,9 @@
  *   this object.
  **************************************************************/
 
+#define FORMAT_IMG 0
+#define FORMAT_NXS 1
+
 class CImageIO {
   int m_headerSize;  // first byte of image will be size of image header (in bytes)
                    // This is the size without the data, parameters, and comment!!!
@@ -41,7 +44,7 @@ class CImageIO {
   double m_dx,m_dy;    // size of one pixel
   std::vector<double> m_params;  // array for additional parameters
   std::string m_comment;   // comment of prev. specified length
-  char m_buf[200];  // General purpose temporary text buffer
+  char m_buf[1200];  // General purpose temporary text buffer
 public:
   CImageIO(int nx, int ny);
   CImageIO(int nx, int ny, double t, double dx, double dy,
@@ -59,7 +62,12 @@ public:
   void SetParams(std::vector<double> params);
   void SetParameter(int index, double value);
   void SetResolution(double resX, double resY);
+  /* FORMAT_NXS (NeXus/NXem, default if built with HDF5) or FORMAT_IMG */
+  static void SetOutputFormat(int format);
+  static int OutputFormat();
+  static std::string FileName(const char *fileName);
 private:
+  static int s_format;
   void WriteData(void **pix, const char *fileName);
   // reads in the header; returns the byte offset at which we should start reading image data.
   void ReadHeader(const char *fileName);

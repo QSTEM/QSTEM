@@ -61,6 +61,7 @@ QSTEM - image simulation for TEM/STEM/CBED
 // #include "weblib.h"
 #include "customslice.h"
 #include "gpu_opencl.h"
+#include "nexus_io.h"
 #include <string>
 #include <vector>
 #include <algorithm>
@@ -117,8 +118,10 @@ void usage() {
 	       "  --opencl-cpu       accept OpenCL CPU devices (for testing)\n"
 	       "  --list-devices     list the OpenCL devices and exit\n"
 	       "  --threads N        number of CPU threads\n"
+	       "  --nxs | --img      output format: NeXus/NXem .nxs (default) or the old .img format\n"
 	       "  --version          print the version and exit\n"
-	       "The configuration file may also contain 'gpu: yes|no|auto', 'gpu device: P D' and 'gpu batch: N'.\n\n");
+	       "The configuration file may also contain 'gpu: yes|no|auto', 'gpu device: P D', 'gpu batch: N'\n"
+	       "and 'output format: nxs|img'.\n\n");
 }
 
 /* reads the GPU settings from the configuration file (command line options take precedence) */
@@ -135,6 +138,34 @@ static void readGpuParams(bool cliUse, bool cliDevice, bool cliBatch) {
 	resetParamFile();
 	if (!cliBatch && readparam("gpu batch:",buf,1)) sscanf(buf,"%d",&gpuSettings.batch);
 	resetParamFile();
+}
+
+/* output format: NeXus/NXem (.nxs, default) or .img */
+static void readOutputFormat(int cliFormat, const char *configFile) {
+	char buf[BUF_LEN];
+	int format = nxsAvailable() ? FORMAT_NXS : FORMAT_IMG;
+	resetParamFile();
+	if (readparam("output format:",buf,1)) {
+		if (strstr(buf,"img")) format = FORMAT_IMG;
+		else if (strstr(buf,"nxs") || strstr(buf,"nexus") || strstr(buf,"NXem")) format = FORMAT_NXS;
+	}
+	resetParamFile();
+	if (cliFormat >= 0) format = cliFormat;
+	if (format == FORMAT_NXS && !nxsAvailable()) {
+		printf("* Output format:        NeXus requested, but stem3 was built without HDF5: writing .img files\n");
+		format = FORMAT_IMG;
+	}
+	CImageIO::SetOutputFormat(format);
+	/* every NeXus file keeps the configuration */
+	FILE *fp = fopen(configFile, "rb");
+	if (fp) {
+		std::string text;
+		char chunk[4096];
+		size_t n;
+		while ((n = fread(chunk, 1, sizeof(chunk), fp)) > 0) text.append(chunk, n);
+		fclose(fp);
+		nxsSetConfig(configFile, text);
+	}
 }
 
 
@@ -156,13 +187,13 @@ int main(int argc, char *argv[]) {
 		cinTemp[i] = 0;
 	muls.nCellX = 1; muls.nCellY = 1; muls.nCellZ = 1; 
 
-qstem_print_date();
 
 	/*************************************************************
 	* read in the parameters
 	************************************************************/  
 	sprintf(fileName,"stem.dat");
 	bool cliUse = false, cliDevice = false, cliBatch = false;
+	int cliFormat = -1;
 	for (i=1;i<argc;i++) {
 		std::string a = argv[i];
 		if (a == "--gpu") { gpuSettings.use = 1; cliUse = true; }
@@ -177,11 +208,14 @@ qstem_print_date();
 		else if (a == "--gpu-batch" && i+1 < argc) { gpuSettings.batch = atoi(argv[++i]); cliBatch = true; }
 		else if (a == "--threads" && i+1 < argc) { omp_set_num_threads(atoi(argv[++i])); }
 		else if (a == "--list-devices") { gpuListDevices(); return 0; }
+		else if (a == "--img") cliFormat = FORMAT_IMG;
+		else if (a == "--nxs") cliFormat = FORMAT_NXS;
 		else if (a == "--version") { printf("stem3 %s\n", QSTEM_VERSION); return 0; }
 		else if (a == "-h" || a == "--help") { usage(); return 0; }
 		else if (a.size() > 1 && a[0] == '-' && a[1] == '-') { printf("unknown option %s\n", argv[i]); usage(); return 1; }
 		else strcpy(fileName,argv[i]);
 	}
+	qstem_print_date();
 	if (parOpen(fileName) == 0) {
 		printf("could not open input file %s!\n",fileName);
 		usage();
@@ -189,6 +223,8 @@ qstem_print_date();
 	}
 	readFile();
 	readGpuParams(cliUse, cliDevice, cliBatch);
+	readOutputFormat(cliFormat, fileName);
+	printf("* Output format:        %s\n", CImageIO::OutputFormat() == FORMAT_NXS ? "NeXus/NXem (.nxs)" : ".img");
 
 	displayParams();
 	if (gpuInit(&muls) == false && gpuSettings.use == 1) {

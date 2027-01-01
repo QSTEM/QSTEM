@@ -25,25 +25,31 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install numpy
+      - run: pip install numpy h5py
       - name: Dependencies (Linux)
         if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y libfftw3-dev ocl-icd-opencl-dev opencl-headers pocl-opencl-icd
+        run: sudo apt-get update && sudo apt-get install -y libfftw3-dev libhdf5-dev ocl-icd-opencl-dev opencl-headers pocl-opencl-icd
       - name: Dependencies (macOS)
         if: runner.os == 'macOS'
-        run: brew install libomp
+        run: brew install libomp hdf5
+      - name: Dependencies (Windows)
+        if: runner.os == 'Windows'
+        run: C:/vcpkg/vcpkg install hdf5:x64-windows
       - name: Configure
         shell: bash
         run: |
           EXTRA=""
           if [ "$RUNNER_OS" == "macOS" ]; then EXTRA="-DOpenMP_ROOT=$(brew --prefix libomp)"; fi
+          if [ "$RUNNER_OS" == "Windows" ]; then EXTRA="-DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake"; fi
           cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DQSTEM_FFT=${{ matrix.fft }} $EXTRA
       - name: Build
         run: cmake --build build --config Release --parallel
       - name: Regression test
         shell: bash
         run: |
-          STEM3=$(ls build/bin/stem3 build/bin/Release/stem3.exe build/bin/stem3.exe 2>/dev/null | head -1)
+          for f in build/bin/Release/stem3.exe build/bin/stem3.exe build/bin/stem3; do
+            if [ -f "$f" ]; then STEM3="$f"; break; fi
+          done
           python tests/stem3/run_regression.py --stem3 "$STEM3" --work build/regression --opencl-cpu
       - uses: actions/upload-artifact@v4
         with:
