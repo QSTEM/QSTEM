@@ -19,10 +19,10 @@ QSTEM - image simulation for TEM/STEM/CBED
 
 #include <stdlib.h>
 #include <stdio.h>
-#include "fftw3.h"
+#include "fft_compat.h"
 #include "memory_fftw3.h"
  
-#ifndef WIN32
+#ifndef _WIN32
 #include <stdint.h>
 #endif
 /*

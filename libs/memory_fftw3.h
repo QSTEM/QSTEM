@@ -23,7 +23,7 @@ QSTEM - image simulation for TEM/STEM/CBED
 // #include <stdlib.h>
 #include <stdio.h>
 // #include "floatdef.h"
-#include "fftw3.h"
+#include "fft_compat.h"
 
 #ifndef float_tt
 #define float_tt float

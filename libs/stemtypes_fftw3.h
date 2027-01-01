@@ -21,7 +21,7 @@ QSTEM - image simulation for TEM/STEM/CBED
 #define STEMTYPES_H
 
 #include "memory_fftw3.h"
-#include "boost/shared_ptr.hpp"
+#include <memory>
 
 ////////////////////////////////////////////////////////////////////////
 // define whether to use single or double precision
@@ -48,7 +48,7 @@ QSTEM - image simulation for TEM/STEM/CBED
 #define MILLISEC_PICOAMP (1e-3*PICO_AMPERE)
 
 // #include "floatdef.h"
-#include "fftw3.h"
+#include "fft_compat.h"
 
 ////////////////////////////////////////////////////////////////
 #if FLOAT_PRECISION == 1

@@ -30,7 +30,7 @@ QSTEM - image simulation for TEM/STEM/CBED
 #define _CRTDBG_MAP_ALLOC
 #include <stdio.h>	/* ANSI C libraries */
 #include <stdlib.h>
-#ifdef WIN32
+#ifdef _WIN32
 #if _DEBUG
 #include <crtdbg.h>
 #endif

@@ -1,79 +1,134 @@
-cmake_minimum_required(VERSION 2.8)
+cmake_minimum_required(VERSION 3.16)
 
-# Section forces static linking.  Commented because this breaks 
-#   testing, because Boost makes static linking against Boot Test 
-#   libraries difficult, and MCS has better things to do than fight it.
-#set(CMAKE_USER_MAKE_RULES_OVERRIDE
-	#${CMAKE_SOURCE_DIR}/cmake/Modules/c_flag_overrides.cmake)
-#set(CMAKE_USER_MAKE_RULES_OVERRIDE_CXX
-#	${CMAKE_SOURCE_DIR}/cmake/Modules/cxx_flag_overrides.cmake)
+project(qstem VERSION 3.0.0 LANGUAGES C CXX)
 
-project(qstem)
-set (stem3_VERSION_MAJOR 2)
-set (stem3_VERSION_MINOR 30)
-
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
-set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 
-set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} "${CMAKE_SOURCE_DIR}/cmake/Modules/")
-					
-find_package(fftw3 REQUIRED)
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+  set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
+endif()
 
-find_package(Boost 1.35.0 REQUIRED)
+# ---------------------------------------------------------------- options
+set(QSTEM_FFT "AUTO" CACHE STRING "CPU FFT library: AUTO (FFTW3 if found, else pocketfft), FFTW or POCKETFFT")
+set_property(CACHE QSTEM_FFT PROPERTY STRINGS AUTO FFTW POCKETFFT)
+set(QSTEM_OPENCL "AUTO" CACHE STRING "GPU support with OpenCL and VkFFT: AUTO, ON or OFF")
+set_property(CACHE QSTEM_OPENCL PROPERTY STRINGS AUTO ON OFF)
+option(QSTEM_OPENMP "Parallel execution on the CPU with OpenMP" ON)
+option(QSTEM_BUILD_TOOLS "Also build gbmaker and qscRg12" ON)
+option(QSTEM_BUILD_TESTS "Build the regression tests (ctest)" ON)
 
-# Make boost, fftw3, and our headers available to all projects
-include_directories(${Boost_INCLUDE_DIRS} ${CMAKE_SOURCE_DIR}/libs "${FFTW3_INCLUDE_DIRS}")
+if(MSVC)
+  add_compile_definitions(_CRT_SECURE_NO_WARNINGS _USE_MATH_DEFINES NOMINMAX)
+  add_compile_options(/W1 /bigobj)
+else()
+  add_compile_options(-w)  # legacy code: silence the many old-style warnings
+endif()
 
-set (M_LIB "")
+# ---------------------------------------------------------------- FFT
+set(QSTEM_FFT_LIBS "")
+set(QSTEM_FFT_DEFS "")
+if(NOT QSTEM_FFT STREQUAL "POCKETFFT")
+  find_package(PkgConfig QUIET)
+  if(PKG_CONFIG_FOUND)
+    pkg_check_modules(FFTW3F QUIET IMPORTED_TARGET fftw3f)
+    pkg_check_modules(FFTW3D QUIET IMPORTED_TARGET fftw3)
+  endif()
+  if(FFTW3F_FOUND AND FFTW3D_FOUND)
+    set(QSTEM_FFT_LIBS PkgConfig::FFTW3F PkgConfig::FFTW3D)
+  else()
+    find_path(FFTW3_INCLUDE_DIR fftw3.h)
+    find_library(FFTW3F_LIBRARY NAMES fftw3f libfftw3f-3 fftw3f-3)
+    find_library(FFTW3D_LIBRARY NAMES fftw3 libfftw3-3 fftw3-3)
+    if(FFTW3_INCLUDE_DIR AND FFTW3F_LIBRARY AND FFTW3D_LIBRARY)
+      add_library(qstem_fftw INTERFACE)
+      target_include_directories(qstem_fftw INTERFACE ${FFTW3_INCLUDE_DIR})
+      target_link_libraries(qstem_fftw INTERFACE ${FFTW3F_LIBRARY} ${FFTW3D_LIBRARY})
+      set(QSTEM_FFT_LIBS qstem_fftw)
+    endif()
+  endif()
+  if(QSTEM_FFT_LIBS)
+    set(QSTEM_FFT_DEFS QSTEM_USE_FFTW)
+    message(STATUS "stem3: CPU FFT with FFTW3")
+  elseif(QSTEM_FFT STREQUAL "FFTW")
+    message(FATAL_ERROR "QSTEM_FFT=FFTW, but FFTW3 (single and double precision) was not found")
+  endif()
+endif()
+if(NOT QSTEM_FFT_LIBS)
+  message(STATUS "stem3: CPU FFT with the bundled pocketfft")
+endif()
 
-if (UNIX)
-	set (M_LIB "m")
-endif(UNIX)
+# ---------------------------------------------------------------- OpenMP
+if(QSTEM_OPENMP)
+  find_package(OpenMP)
+  if(NOT OpenMP_CXX_FOUND)
+    message(STATUS "stem3: OpenMP not found, running on one CPU core")
+  endif()
+endif()
 
-if (NOT CMAKE_BUILD_TYPE)
-	message(STATUS "No build type selected, default to Debug")
-	set(CMAKE_BUILD_TYPE "Debug")
-endif(NOT CMAKE_BUILD_TYPE)
+# ---------------------------------------------------------------- OpenCL
+set(QSTEM_HAVE_OPENCL OFF)
+if(NOT QSTEM_OPENCL STREQUAL "OFF")
+  find_package(OpenCL)
+  if(OpenCL_FOUND)
+    set(QSTEM_HAVE_OPENCL ON)
+    message(STATUS "stem3: GPU support with OpenCL ${OpenCL_VERSION_STRING} and VkFFT")
+  elseif(QSTEM_OPENCL STREQUAL "ON")
+    message(FATAL_ERROR "QSTEM_OPENCL=ON, but no OpenCL headers and library were found")
+  else()
+    message(STATUS "stem3: OpenCL not found, building without GPU support")
+  endif()
+endif()
 
-OPTION( OPENMP "Set to ON to enable parallel execution using OpenMP" ON )
+# ---------------------------------------------------------------- libraries
+file(GLOB QSTEM_LIB_SOURCES ${CMAKE_SOURCE_DIR}/libs/*.cpp)
+add_library(qstem_libs STATIC ${QSTEM_LIB_SOURCES})
+target_include_directories(qstem_libs PUBLIC ${CMAKE_SOURCE_DIR}/libs)
+target_compile_definitions(qstem_libs PUBLIC ${QSTEM_FFT_DEFS})
+target_link_libraries(qstem_libs PUBLIC ${QSTEM_FFT_LIBS})
+if(OpenMP_CXX_FOUND)
+  target_link_libraries(qstem_libs PUBLIC OpenMP::OpenMP_CXX)
+endif()
+if(UNIX)
+  target_link_libraries(qstem_libs PUBLIC m)
+endif()
 
-if(OPENMP)
-	find_package(OpenMP REQUIRED)
-endif(OPENMP)
+# ---------------------------------------------------------------- stem3
+file(GLOB STEM3_SOURCES ${CMAKE_SOURCE_DIR}/stem3/*.cpp)
+if(QSTEM_HAVE_OPENCL)
+  list(FILTER STEM3_SOURCES EXCLUDE REGEX ".*gpu_stub\\.cpp$")
+else()
+  list(FILTER STEM3_SOURCES EXCLUDE REGEX ".*gpu_opencl\\.cpp$")
+endif()
+add_executable(stem3 ${STEM3_SOURCES})
+target_link_libraries(stem3 PRIVATE qstem_libs)
+target_compile_definitions(stem3 PRIVATE QSTEM_VERSION="${PROJECT_VERSION}")
+if(QSTEM_HAVE_OPENCL)
+  target_compile_definitions(stem3 PRIVATE QSTEM_HAVE_OPENCL VKFFT_BACKEND=3 CL_TARGET_OPENCL_VERSION=120)
+  target_include_directories(stem3 PRIVATE ${CMAKE_SOURCE_DIR}/third_party/vkfft)
+  target_link_libraries(stem3 PRIVATE OpenCL::OpenCL)
+endif()
+install(TARGETS stem3 RUNTIME DESTINATION bin)
 
-if(WIN32)
-	# Squelch Visual studio's warnings about insecure functions - will replace these over time, but must maintain Linux compatibility.
-	add_definitions(-D_CRT_SECURE_NO_WARNINGS)
-endif(WIN32)
+# ---------------------------------------------------------------- tools
+if(QSTEM_BUILD_TOOLS)
+  add_executable(gbmaker gbmaker/gbmaker.cpp)
+  target_link_libraries(gbmaker PRIVATE qstem_libs)
+  add_executable(qscRg12 qscRg12/qscRg12.c)
+  if(UNIX)
+    target_link_libraries(qscRg12 PRIVATE m)
+  endif()
+  install(TARGETS gbmaker qscRg12 RUNTIME DESTINATION bin)
+endif()
 
-# adds the libraries
-add_subdirectory(libs)
-add_subdirectory(stem3)
-add_subdirectory(gbmaker)
-add_subdirectory(qscRg12)
-OPTION( BUILD_TESTS "Set to ON to enable unit test target generation.  Requires Boost Test binary libraries to be installed." ON )
-
-if (BUILD_TESTS)
-	add_subdirectory(tests)
-
-	# this enables the RUN_TEST target, which runs tests, but doesn't give much info.
-	add_test (NAME TestLibs COMMAND test_libs)
-	#add_test (NAME TestStem3 COMMAND test_stem3)
-	#add_test (NAME TestGBMaker COMMAND test_gbmaker)
-
-	if(WIN32)
-	# helpful custom target for verbose CTest output from: 
-	# http://stackoverflow.com/questions/16158091/cmake-setting-an-environmental-variable-for-ctest-or-otherwise-getting-failed
-	if (CMAKE_CONFIGURATION_TYPES)
-		add_custom_target(run_tests COMMAND ${CMAKE_CTEST_COMMAND} 
-			--force-new-ctest-process --output-on-failure 
-			--build-config "$<CONFIGURATION>")
-	else(CMAKE_CONFIGURATION_TYPES)
-		add_custom_target(check COMMAND ${CMAKE_CTEST_COMMAND} 
-			--force-new-ctest-process --output-on-failure)
-	endif(CMAKE_CONFIGURATION_TYPES)
-	else(WIN32)
-		add_custom_target(test COMMAND ${CMAKE_CTEST_COMMAND}
-			--force-new-ctest-process --output-on-failure)
-	endif(WIN32)
-endif(BUILD_TESTS)
+# ---------------------------------------------------------------- tests
+if(QSTEM_BUILD_TESTS)
+  enable_testing()
+  find_package(Python3 COMPONENTS Interpreter)
+  if(Python3_FOUND)
+    add_test(NAME stem3_regression
+             COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tests/stem3/run_regression.py
+                     --stem3 $<TARGET_FILE:stem3> --work ${CMAKE_BINARY_DIR}/regression)
+  endif()
+endif()

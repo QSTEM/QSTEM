@@ -33,12 +33,13 @@ QSTEM - image simulation for TEM/STEM/CBED
 #include "matrixlib.h"
 #include "readparams.h"
 #include "fileio_fftw3.h"
+#include "cif_reader.h"
 // #include "stemlib.h"
 
 #define _CRTDBG_MAP_ALLOC
 #include <stdio.h>	/* ANSI C libraries */
 #include <stdlib.h>
-#ifdef WIN32
+#ifdef _WIN32
 #if _DEBUG
 #include <crtdbg.h>
 #endif
@@ -1169,6 +1170,44 @@ int readCubicCFG(double **pos,double **dw, int **Znums, double *ax,double *by,do
 #define FORMAT_PDB 3
 #define FORMAT_XYZ 4
 #define FORMAT_DAT 5
+#define FORMAT_CIF 6
+
+/* CIF files: the structure is read once and then handed out atom by atom */
+static CifStructure g_cif;
+static size_t g_cifNext = 0;
+
+int readCIFCellParams(MULS *muls, double **Mm, char *fileName) {
+	g_cif = readCIF(fileName);
+	g_cifNext = 0;
+	if (!g_cif.error.empty()) {
+		printf("Could not read CIF file %s: %s\n",fileName,g_cif.error.c_str());
+		return 0;
+	}
+	for (int r=0;r<3;r++) for (int c=0;c<3;c++) Mm[r][c] = g_cif.M[r][c];
+	muls->ax = g_cif.a;
+	muls->by = g_cif.b;
+	muls->c  = g_cif.c;
+	muls->cAlpha = g_cif.alpha;
+	muls->cBeta  = g_cif.beta;
+	muls->cGamma = g_cif.gamma;
+	if (muls->printLevel > 0)
+		printf("CIF file %s: %s, %d symmetry operations, %d atoms in the unit cell\n",
+			fileName,g_cif.name.c_str(),g_cif.nSymops,(int)g_cif.atoms.size());
+	return (int)g_cif.atoms.size();
+}
+
+int readNextCIFAtom(atom *newAtom) {
+	if (g_cifNext >= g_cif.atoms.size()) return -1;
+	const CifAtom &a = g_cif.atoms[g_cifNext++];
+	newAtom->Znum = a.Znum;
+	newAtom->x = (float)a.x;
+	newAtom->y = (float)a.y;
+	newAtom->z = (float)a.z;
+	newAtom->dw = (float)a.B;
+	newAtom->occ = (float)a.occ;
+	newAtom->q = (float)a.q;
+	return 0;
+}
 
 ////////////////////////////////////////////////////////////////////////
 // replicateUnitCell
@@ -1356,8 +1395,15 @@ atom *readUnitCell(int *natom,char *fileName,MULS *muls, int handleVacancies) {
 		ncoord = readDATCellParams(muls,Mm,fileName);
 		// return readCFGUnitCell(natom,fileName,muls);
 	}
+	{
+		size_t len = strlen(fileName);
+		if (len > 4 && (strcmp(fileName+len-4,".cif") == 0 || strcmp(fileName+len-4,".CIF") == 0)) {
+			format = FORMAT_CIF;
+			ncoord = readCIFCellParams(muls,Mm,fileName);
+		}
+	}
 	if (format == FORMAT_UNKNOWN) {
-		printf("Cannot read anything else than .cssr, .cfg, or .pdb files (%s)!\n",fileName);
+		printf("Cannot read anything else than .cfg, .cif, .cssr or .dat files (%s)!\n",fileName);
 		return NULL;
 	}
 
@@ -1433,6 +1479,12 @@ atom *readUnitCell(int *natom,char *fileName,MULS *muls, int handleVacancies) {
 
 		case FORMAT_CSSR:
 		readNextCSSRAtom(atoms+i,0,fileName);
+		break;
+		case FORMAT_CIF:
+		if (readNextCIFAtom(atoms+i) < 0) {
+			printf("number of atoms does not agree with atoms in file!\n");
+			return NULL;
+		}
 		break;
 		default: return NULL;
 		}
@@ -2292,7 +2344,7 @@ int ReadLine( FILE* fpRead, char* cRead, int cMax, const char *mesg )
 
 int getZNumber(char *element) {
 	char *elem;
-#ifndef WIN32
+#ifndef _WIN32
 	char widows = '\n';
 	widows = (char)((int)widows + 3);
 

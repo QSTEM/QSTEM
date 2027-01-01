@@ -49,7 +49,7 @@ QSTEM - image simulation for TEM/STEM/CBED
 #include <sys/stat.h>
 // #include <stat.h>
 
-#include <omp.h>
+#include "portable.h"
 
 #include "memory_fftw3.h"	/* memory allocation routines */
 #include "readparams.h"
@@ -60,6 +60,18 @@ QSTEM - image simulation for TEM/STEM/CBED
 #include "stemutil.h"
 // #include "weblib.h"
 #include "customslice.h"
+#include "gpu_opencl.h"
+#include <string>
+#include <vector>
+#include <algorithm>
+#ifdef QSTEM_HAVE_OPENCL
+#define QSTEM_HAVE_GPU 1
+#else
+#define QSTEM_HAVE_GPU 0
+#endif
+#ifndef QSTEM_VERSION
+#define QSTEM_VERSION "3.0.0"
+#endif
 #include "data_containers.h"
 
 #define NCINMAX 1024
@@ -96,7 +108,33 @@ void readFile();
 void displayParams();
 
 void usage() {
-	printf("usage: stem [input file='stem.dat']\n\n");
+	printf("usage: stem3 [options] [input file='stem.dat']\n"
+	       "options:\n"
+	       "  --gpu              use a GPU (OpenCL); stop if none is found\n"
+	       "  --cpu              use the CPU only\n"
+	       "  --gpu-device P:D   use OpenCL platform P, device D (see --list-devices)\n"
+	       "  --gpu-batch N      number of probe positions propagated at once on the GPU\n"
+	       "  --opencl-cpu       accept OpenCL CPU devices (for testing)\n"
+	       "  --list-devices     list the OpenCL devices and exit\n"
+	       "  --threads N        number of CPU threads\n"
+	       "  --version          print the version and exit\n"
+	       "The configuration file may also contain 'gpu: yes|no|auto', 'gpu device: P D' and 'gpu batch: N'.\n\n");
+}
+
+/* reads the GPU settings from the configuration file (command line options take precedence) */
+static void readGpuParams(bool cliUse, bool cliDevice, bool cliBatch) {
+	char buf[BUF_LEN];
+	resetParamFile();
+	if (!cliUse && readparam("gpu:",buf,1)) {
+		if (strstr(buf,"yes") || strstr(buf,"on") || strstr(buf,"1")) gpuSettings.use = 1;
+		else if (strstr(buf,"no") || strstr(buf,"off") || strstr(buf,"0")) gpuSettings.use = 0;
+		else gpuSettings.use = -1;
+	}
+	resetParamFile();
+	if (!cliDevice && readparam("gpu device:",buf,1)) sscanf(buf,"%d %d",&gpuSettings.platform,&gpuSettings.device);
+	resetParamFile();
+	if (!cliBatch && readparam("gpu batch:",buf,1)) sscanf(buf,"%d",&gpuSettings.batch);
+	resetParamFile();
 }
 
 
@@ -118,25 +156,45 @@ int main(int argc, char *argv[]) {
 		cinTemp[i] = 0;
 	muls.nCellX = 1; muls.nCellY = 1; muls.nCellZ = 1; 
 
-#ifdef UNIX
-	system("date");
-#endif
+qstem_print_date();
 
 	/*************************************************************
 	* read in the parameters
 	************************************************************/  
-	if (argc < 2)
-		sprintf(fileName,"stem.dat");
-	else
-		strcpy(fileName,argv[1]);
+	sprintf(fileName,"stem.dat");
+	bool cliUse = false, cliDevice = false, cliBatch = false;
+	for (i=1;i<argc;i++) {
+		std::string a = argv[i];
+		if (a == "--gpu") { gpuSettings.use = 1; cliUse = true; }
+		else if (a == "--cpu") { gpuSettings.use = 0; cliUse = true; }
+		else if (a == "--opencl-cpu") gpuSettings.allowCpuDevice = true;
+		else if (a == "--gpu-device" && i+1 < argc) {
+			if (sscanf(argv[++i],"%d:%d",&gpuSettings.platform,&gpuSettings.device) != 2) {
+				gpuSettings.platform = -1; sscanf(argv[i],"%d",&gpuSettings.device);
+			}
+			cliDevice = true;
+		}
+		else if (a == "--gpu-batch" && i+1 < argc) { gpuSettings.batch = atoi(argv[++i]); cliBatch = true; }
+		else if (a == "--threads" && i+1 < argc) { omp_set_num_threads(atoi(argv[++i])); }
+		else if (a == "--list-devices") { gpuListDevices(); return 0; }
+		else if (a == "--version") { printf("stem3 %s\n", QSTEM_VERSION); return 0; }
+		else if (a == "-h" || a == "--help") { usage(); return 0; }
+		else if (a.size() > 1 && a[0] == '-' && a[1] == '-') { printf("unknown option %s\n", argv[i]); usage(); return 1; }
+		else strcpy(fileName,argv[i]);
+	}
 	if (parOpen(fileName) == 0) {
 		printf("could not open input file %s!\n",fileName);
 		usage();
 		exit(0);
 	}
 	readFile();
+	readGpuParams(cliUse, cliDevice, cliBatch);
 
 	displayParams();
+	if (gpuInit(&muls) == false && gpuSettings.use == 1) {
+		printf("No GPU available (stem3 built %s OpenCL support).\n", QSTEM_HAVE_GPU ? "with" : "without");
+		exit(1);
+	}
 #ifdef _OPENMP
 	omp_set_dynamic(1);
 #endif
@@ -166,6 +224,7 @@ int main(int argc, char *argv[]) {
 	}
 
 	parClose();
+	gpuShutdown();
 #if _DEBUG
 	_CrtDumpMemoryLeaks();
 #endif
@@ -319,8 +378,7 @@ void displayParams() {
 			// printf(" (already exists)\n");
 		}
 		else {
-			sprintf(systStr,"mkdir %s",muls.folder);
-			system(systStr);
+			qstem_mkdir(muls.folder);
 			// printf(" (created)\n");
 		}	  
 		return;
@@ -350,8 +408,7 @@ void displayParams() {
 		printf(" (already exists)\n");
 	}
 	else {
-		sprintf(systStr,"mkdir %s",muls.folder);
-		system(systStr);
+		qstem_mkdir(muls.folder);
 		printf(" (created)\n");
 	}
 
@@ -1626,17 +1683,18 @@ void doTOMO() {
 		fprintf(fpScript,"stem tomo_%dmrad.dat\n",(int)theta);
 	}
 	muls.ax = mAx; muls.by = mBy; muls.c = mCz;
-	sprintf(stemFile,"copy fparams.dat %s/",muls.folder);
-	system(stemFile);
+	qstem_copy_to_folder("fparams.dat",muls.folder);
 
 	// close script files again
 	fprintf(fpDiffAnim,"convert -delay 20 diff*.jpg diff.gif\n");  
 	fclose(fpScript);
 	fclose(fpDiffAnim);
+#ifndef _WIN32
 	sprintf(stemFile,"chmod +x %s",scriptFile);
-	system(stemFile);
+	if (system(stemFile)) {}
 	sprintf(stemFile,"chmod +x %s",diffAnimFile);
-	system(stemFile);
+	if (system(stemFile)) {}
+#endif
 
 	exit(0);
 }
@@ -1734,10 +1792,9 @@ void doCBED() {
 		}
 
 		if ((muls.showProbe) && (muls.avgCount == 0)) {
-#ifndef WIN32
+#ifndef _WIN32
 			//probePlot(&muls);
-			sprintf(buf,"ee %s/probePlot_0.jpg &",muls.folder);
-			system(buf);
+
 #endif
 		}
 		//muls.nslic0 = 0;
@@ -1832,18 +1889,14 @@ void doCBED() {
 		}
 		/*    printf("Total CPU time = %f sec.\n", cputim()-timerTot ); */
 
-		sprintf(avgName,"%s/diff.img",muls.folder);
-		// TODO: Why are we reading in a DP at this point?  Do we have one yet?  
-		//     What happens if it isn't there?
-		wave->ReadDiffPat(avgName);
-
+		/* wave->diffpat holds the diffraction pattern of the exit wave (set by collectIntensity) */
 		if (muls.avgCount == 0) {
 			memcpy((void *)wave->avgArray[0],(void *)wave->diffpat[0],
 				(size_t)(muls.nx*muls.ny*sizeof(float_tt)));
-			/* move the averaged (raw data) file to the target directory as well */
 			sprintf(avgName,"%s/diffAvg_%d.img",muls.folder,muls.avgCount+1);
-			sprintf(systStr,"mv %s/diff.img %s",muls.folder,avgName);
-			system(systStr);
+			params[0] = muls.tomoTilt;
+			params[1] = 1.0/wavelength(muls.v0);
+			wave->WriteAvgArray(avgName,"Averaged Diffraction pattern, unit: 1/A",params);
 			if (muls.lbeams) {
 				for (iy=0;iy<muls.slices*muls.mulsRepeat1*muls.mulsRepeat2*muls.cellDiv;iy++) {
 					for (ix=0;ix<muls.nbout;ix++) {
@@ -1874,8 +1927,7 @@ void doCBED() {
 			if (muls.storeSeries == 0) {
 				// printf("Removing old file \n");
 				sprintf(avgName,"%s/diffAvg_%d.img",muls.folder,muls.avgCount);
-				sprintf(systStr,"rm %s",avgName);
-				system(systStr);
+				qstem_remove(avgName);
 			}
 
 			/* write the data to a file */
@@ -2139,25 +2191,14 @@ void doTEM() {
 		// and diffraction patterns.
 		//////////////////////////////////////////////////////////////////////////////
 
-		sprintf(avgName,"%s/diff.img",muls.folder);
-
-		wave->ReadDiffPat(avgName);
-
+		/* wave->diffpat holds the diffraction pattern of the exit wave (set by collectIntensity) */
 		if (muls.avgCount == 0) {
 			/***********************************************************
 			* Save the diffraction pattern
 			**********************************************************/	
 			memcpy((void *)wave->avgArray[0],(void *)wave->diffpat[0],(size_t)(muls.nx*muls.ny*sizeof(real)));
-			/* move the averaged (raw data) file to the target directory as well */
-#ifndef WIN32
-			sprintf(avgName,"diffAvg_%d.img",muls.avgCount+1);
-			sprintf(systStr,"mv %s/diff.img %s/%s",muls.folder,muls.folder,avgName);
-			system(systStr);
-#else
-			sprintf(avgName,"diffAvg_%d.img",muls.avgCount+1);
-			sprintf(systStr,"move %s\\diff.img %s/%s",muls.folder,muls.folder,avgName);
-			// system(systStr);
-#endif
+			sprintf(avgName,"%s/diffAvg_%d.img",muls.folder,muls.avgCount+1);
+			wave->WriteAvgArray(avgName,"Averaged Diffraction pattern, unit: 1/A");
 			/***********************************************************
 			* Save the Pendelloesung Plot
 			**********************************************************/	
@@ -2409,16 +2450,92 @@ void doSTEM() {
 				}
 
 				muls.complete_pixels=0;
+
+				/* results of one probe position at the exit surface: average the
+				   diffraction pattern over the TDS runs and store it (diffAvg_ix_iy.img) */
+				auto finishPixel = [&](WavePtr wave, int ix, int iy) {
+					if (pCount != picts-1) return;  /* only after the last slab */
+					sprintf(wave->avgName,"%s/diffAvg_%d_%d.img",muls.folder,ix,iy);
+					if (muls.saveLevel > 0) {
+						if (muls.avgCount == 0) {
+							for (int ixa=0;ixa<muls.nx;ixa++) for (int iya=0;iya<muls.ny;iya++)
+								wave->avgArray[ixa][iya]=wave->diffpat[ixa][iya];
+						}
+						else {
+							wave->ReadAvgArray(wave->avgName);
+							for (int ixa=0;ixa<muls.nx;ixa++) for (int iya=0;iya<muls.ny;iya++) {
+								real tt = ((real)muls.avgCount * wave->avgArray[ixa][iya] +
+									wave->diffpat[ixa][iya]) / ((real)(muls.avgCount + 1));
+								if (muls.avgCount>1) {
+									#pragma omp atomic
+									muls.chisq[muls.avgCount-1] += (wave->avgArray[ixa][iya]-tt)*(wave->avgArray[ixa][iya]-tt);
+								}
+								wave->avgArray[ixa][iya] = tt;
+							}
+						}
+						wave->WriteAvgArray(wave->avgName);
+					}
+					else if (muls.avgCount > 0) muls.chisq[muls.avgCount-1] = 0.0;
+				};
+				auto potentialOffsets = [&](int ix, int iy, int &px, int &py) {
+					px = (int)(ix*(muls.scanXStop-muls.scanXStart)/((float)muls.scanXN*muls.resolutionX));
+					py = (int)(iy*(muls.scanYStop-muls.scanYStart)/((float)muls.scanYN*muls.resolutionY));
+					if (px > muls.potNx-muls.nx) px = muls.potNx-muls.nx;
+					if (py > muls.potNy-muls.ny) py = muls.potNy-muls.ny;
+				};
+
 				/**************************************************
-				* scan through the different probe positions
+				* GPU: propagate many probe positions at once
 				*************************************************/
-				// default(none) forces us to specify all of the variables that are used in the parallel section.  
-				//    Otherwise, they are implicitly shared (and this was cause of several bugs.)
-#pragma omp parallel \
-	private(ix, iy, ixa, iya, wave, t, timer) \
-	shared(pCount, picts, muls, collectedIntensity, total_time, waves) \
-	default(none)
-#pragma omp for
+				bool doneOnGpu = false;
+				if (gpuActive() && gpuSlicesReady()) {
+					if ((picts > 1) || (muls.saveLevel > 1)) {
+						if (muls.printLevel > 0 && muls.avgCount == 0)
+							printf("GPU: this configuration (several slabs or save level > 1) runs on the CPU\n");
+					}
+					else {
+						const int npix = muls.scanXN*muls.scanYN;
+						const int nb = std::min(gpuBatchSize(&muls), npix);
+						wave = waves[0];
+						probe(&muls, wave, muls.nx/2*muls.resolutionX, muls.ny/2*muls.resolutionY);
+						std::vector<fftwf_complex> probeWave((size_t)muls.nx*muls.ny);
+						memcpy(probeWave.data(), wave->wave[0], sizeof(fftwf_complex)*muls.nx*muls.ny);
+						std::vector<int> px(nb), py(nb), dx(nb), dy(nb);
+						std::vector<double> inten(nb);
+						std::vector<float> diff(muls.saveLevel > 0 ? (size_t)nb*muls.nx*muls.ny : 0);
+						doneOnGpu = true;
+						for (int first = 0; first < npix && doneOnGpu; first += nb) {
+							const int cnt = std::min(nb, npix-first);
+							for (int b = 0; b < cnt; b++) {
+								dx[b] = (first+b) / muls.scanYN;
+								dy[b] = (first+b) % muls.scanYN;
+								potentialOffsets(dx[b], dy[b], px[b], py[b]);
+							}
+							doneOnGpu = gpuRunSTEMBatch(&muls, probeWave.data(), cnt, px.data(), py.data(), dx.data(),
+								dy.data(), inten.data(), diff.empty() ? NULL : diff.data());
+							if (!doneOnGpu) {
+								if (first > 0) { printf("GPU run failed\n"); exit(1); }
+								printf("GPU run failed, continuing on the CPU\n");
+								break;
+							}
+							for (int b = 0; b < cnt; b++) {
+								collectedIntensity += inten[b];
+								if (!diff.empty())
+									memcpy(wave->diffpat[0], &diff[(size_t)b*muls.nx*muls.ny], sizeof(float)*muls.nx*muls.ny);
+								finishPixel(wave, dx[b], dy[b]);
+							}
+							muls.complete_pixels += cnt;
+							if (muls.displayProgInterval > 0)
+								printf("Pixels complete: (%d/%d) on the GPU\n", muls.complete_pixels, npix);
+						}
+					}
+				}
+
+				/**************************************************
+				* CPU: scan through the different probe positions
+				*************************************************/
+				if (!doneOnGpu) {
+#pragma omp parallel for private(ix, iy, wave, timer) schedule(dynamic)
 				for (i=0; i < (muls.scanXN * muls.scanYN); i++)
 				{
 					timer=cputim();
@@ -2426,107 +2543,33 @@ void doSTEM() {
 					iy = i % muls.scanYN;
 
 					wave = waves[omp_get_thread_num()];
-							
-					//printf("Scanning: %d %d %d %d\n",ix,iy,pCount,muls.nx);
 
 					/* if this is run=0, create the inc. probe wave function */
 					if (pCount == 0) 
 					{
 						probe(&muls, wave, muls.nx/2*muls.resolutionX, muls.ny/2*muls.resolutionY);
-
-						// TODO: modifying shared value from multiple threads?
-						//muls.nslic0 = 0;
-						//wave->thickness = 0.0;
 					}
-                                          
 					else 
 					{
 						/* load incident wave function and then propagate it */
 						sprintf(wave->fileStart, "%s/mulswav_%d_%d.img", muls.folder, ix, iy);
 						readStartWave(wave);  /* this also sets the thickness!!! */
-						// TODO: modifying shared value from multiple threads?
-						//muls.nslic0 = pCount;
 					}
-					/* run multislice algorithm
-					   and save exit wave function for this position 
-					   (done by runMulsSTEM), 
-					   but we need to define the file name */
+					/* run multislice algorithm and save exit wave function for this position 
+					   (done by runMulsSTEM), but we need to define the file name */
 					sprintf(wave->fileout,"%s/mulswav_%d_%d.img",muls.folder,ix,iy);
 					muls.saveFlag = 1;
 
-					wave->iPosX =(int)(ix*(muls.scanXStop-muls.scanXStart)/
-									  ((float)muls.scanXN*muls.resolutionX));
-					wave->iPosY = (int)(iy*(muls.scanYStop-muls.scanYStart)/
-									   ((float)muls.scanYN*muls.resolutionY));
-					if (wave->iPosX > muls.potNx-muls.nx)
-					{
-						wave->iPosX = muls.potNx-muls.nx;  
-					}
-					if (wave->iPosY > muls.potNy-muls.ny)
-					{
-						wave->iPosY = muls.potNy-muls.ny;
-					}
-
-					// MCS - update the probe wavefunction with its position
+					potentialOffsets(ix, iy, wave->iPosX, wave->iPosY);
 					wave->detPosX=ix;
 					wave->detPosY=iy;
 
 					runMulsSTEM(&muls,wave); 
 
-
-					/***************************************************************
-					* In order to save some disk space we will add the diffraction 
-					* patterns to their averages now.  The diffraction pattern 
-					* should be stored in wave->diffpat (which each thread has independently), 
-					* if collectIntensity() has been executed correctly.
-					***************************************************************/
-
 					#pragma omp atomic
 					collectedIntensity += wave->intIntensity;
 
-					if (pCount == picts-1)  /* if this is the last slice ... */
-					{
-						sprintf(wave->avgName,"%s/diffAvg_%d_%d.img",muls.folder,ix,iy);
-						// printf("Will copy to avgArray %d %d (%d, %d)\n",muls.nx, muls.ny,(int)(muls.diffpat),(int)avgArray);	
-
-						if (muls.saveLevel > 0) 
-						{
-							if (muls.avgCount == 0)  
-							{
-								// initialize the avgArray from the diffpat
-								for (ixa=0;ixa<muls.nx;ixa++) 
-								{
-									for (iya=0;iya<muls.ny;iya++)
-									{
-										wave->avgArray[ixa][iya]=wave->diffpat[ixa][iya];
-									}
-								}
-							}
-							else 
-							{
-								// printf("Will read image %d %d\n",muls.nx, muls.ny);	
-								wave->ReadAvgArray(wave->avgName);
-								for (ixa=0;ixa<muls.nx;ixa++) for (iya=0;iya<muls.ny;iya++) {
-									t = ((real)muls.avgCount * wave->avgArray[ixa][iya] +
-										wave->diffpat[ixa][iya]) / ((real)(muls.avgCount + 1));
-									if (muls.avgCount>1)
-									{
-										#pragma omp atomic
-										muls.chisq[muls.avgCount-1] += (wave->avgArray[ixa][iya]-t)*
-											(wave->avgArray[ixa][iya]-t);
-									}
-									wave->avgArray[ixa][iya] = t;
-								}
-							}
-							// Write the array to a file, resize and crop it, 
-							wave->WriteAvgArray(wave->avgName);
-							}	
-							else {
-								if (muls.avgCount > 0)	muls.chisq[muls.avgCount-1] = 0.0;
-							}
-					} /* end of if pCount == picts, i.e. conditional code, if this
-						  * was the last slice
-						  */
+					finishPixel(wave, ix, iy);
 
 					#pragma omp atomic
 					++muls.complete_pixels;
@@ -2538,9 +2581,9 @@ void doSTEM() {
 						printf("Pixels complete: (%d/%d), int.=%.3f, avg time per pixel: %.2fsec\n",
 							muls.complete_pixels, muls.scanXN*muls.scanYN, wave->intIntensity,
 							(total_time)/muls.complete_pixels);
-						timer=cputim();
 					}
 				} /* end of looping through STEM image pixels */
+				}
 				/* save STEM images in img files */
 				saveSTEMImages(&muls);
 				muls.totalSliceCount += muls.slices;

@@ -29,6 +29,7 @@ QSTEM - image simulation for TEM/STEM/CBED
 // #include "tiffsubs.h"
 #include "imagelib_fftw3.h"
 #include "fileio_fftw3.h"
+#include "gpu_opencl.h"
 // #include "floatdef.h"
 // #include "imagelib.h"
 
@@ -36,7 +37,7 @@ QSTEM - image simulation for TEM/STEM/CBED
 #define _CRTDBG_MAP_ALLOC
 #include <stdio.h>	/* ANSI C libraries */
 #include <stdlib.h>
-#ifdef WIN32
+#ifdef _WIN32
 #if _DEBUG
 #include <crtdbg.h>
 #endif
@@ -1279,7 +1280,7 @@ void make3DSlices(MULS *muls,int nlayer,char *fileName,atom *center) {
 				if (ddx>potVal) ddx = potVal; 
 			}
 
-#ifndef WIN32
+#ifndef _WIN32
 			sprintf(filename,"%s/%s%d.img",muls->folder,muls->fileBase,iz);
 #else
 			sprintf(filename,"%s\\%s%d.img",muls->folder,muls->fileBase,iz);
@@ -1305,7 +1306,7 @@ void make3DSlices(MULS *muls,int nlayer,char *fileName,atom *center) {
 			if (ddy<potVal) ddy = potVal; 
 			if (ddx>potVal) ddx = potVal; 
 		}
-#ifndef WIN32
+#ifndef _WIN32
 		sprintf(filename,"%s/%sProj.img",muls->folder,muls->fileBase);	
 #else
 		sprintf(filename,"%s\\%sProj.img",muls->folder,muls->fileBase);	
@@ -2171,6 +2172,8 @@ void probe(MULS *muls, WavePtr wave, double dx, double dy)
 *
 **************************************************************/
 #define PHI_SCALE 47.87658
+static bool g_gpuSlicesReady = false;
+
 void initSTEMSlices(MULS *muls, int nlayer) {
 	int printFlag = 0;
 	int ilayer;
@@ -2329,7 +2332,13 @@ void initSTEMSlices(MULS *muls, int nlayer) {
 	nx,ny, nx*ny);
 	printf("Lattice constant a = %.4f, b = %.4f\n", (*muls).ax,(*muls).by);
 	*/
+	/* set up the propagator before any parallel multislice runs */
+	propagate_slow(NULL, muls->nx, muls->ny, muls);
+	/* copy the slices to the GPU, if one is used */
+	g_gpuSlicesReady = gpuActive() && gpuUploadSlices(muls);
 }  // initSTEMSlices
+
+bool gpuSlicesReady() { return g_gpuSlicesReady; }
 
 #undef PHI_SCALE
 
@@ -2375,7 +2384,9 @@ int runMulsSTEM(MULS *muls, WavePtr wave) {
 
 	scale = 1.0F / (((real)muls->nx) * ((real)muls->ny));
 
-	for (mRepeat = 0; mRepeat < muls->mulsRepeat1; mRepeat++) 
+	/* TEM and CBED: one wave function, propagated on the GPU if one is used */
+	const bool onGpu = (muls->mode != STEM) && g_gpuSlicesReady && gpuRunMulsSingle(muls, wave);
+	for (mRepeat = 0; mRepeat < (onGpu ? 0 : muls->mulsRepeat1); mRepeat++) 
 	{
 		for( islice=0; islice < muls->slices; islice++ ) 
 		{
@@ -2401,7 +2412,9 @@ int runMulsSTEM(MULS *muls, WavePtr wave) {
 #endif
 			propagate_slow((void **)wave->wave, muls->nx, muls->ny, muls);
 
-			collectIntensity(muls, wave, muls->totalSliceCount+islice*(1+mRepeat));
+			const int sliceIndex = muls->totalSliceCount + mRepeat*muls->slices + islice;
+			wave->thickness = (absolute_slice+1)*muls->sliceThickness;
+			collectIntensity(muls, wave, sliceIndex);
 
 			if (muls->mode != STEM) {
 				/* write pendelloesung plots, if this is not STEM */
@@ -2452,8 +2465,7 @@ int runMulsSTEM(MULS *muls, WavePtr wave) {
 				// TODO (MCS 2013/04): this restructure probably broke this file saving - 
 				//   need to rewrite a function to save things for TEM/CBED?
 				// This used to call interimWave(muls,wave,muls->totalSliceCount+islice*(1+mRepeat));
-				interimWave(muls,wave,absolute_slice*(1+mRepeat)); 
-				collectIntensity(muls,wave,absolute_slice*(1+mRepeat));
+				interimWave(muls,wave,sliceIndex);
 			}
 		} /* end for(islice...) */
 		// collect intensity at the final slice
@@ -2550,51 +2562,41 @@ void interimWave(MULS *muls,WavePtr wave,int slice) {
 *******************************************************************/
 void collectIntensity(MULS *muls, WavePtr wave, int slice) 
 {
-	int i,ix,iy,ixs,iys,t;
-	real k2;
-	double intensity,scale,scaleCBED,scaleDiff,intensity_save;
-	char fileName[256],avgName[256]; 
-	float_tt **diffpatAvg = NULL;
-	int tCount = 0;
+	int tCount = (int)(ceil((double)((muls->slices * muls->cellDiv) / muls->outputInterval)));
+	int last = muls->slices * muls->cellDiv - 1;
+	/* Output index/indices for this slice (0-based slice index):
+	   intermediate result t after every outputInterval slices, final result tCount at the last slice.
+	   (Before version 3 the detectors summed up every slice of an interval, and the last
+	   intermediate result was taken one slice too early.) */
+	int targets[2], nTargets = 0;
+	if (muls->outputInterval <= 0) {
+		if (slice == last) targets[nTargets++] = 0;
+	}
+	else {
+		if (((slice+1) % muls->outputInterval == 0) && ((slice+1)/muls->outputInterval-1 < tCount))
+			targets[nTargets++] = (slice+1)/muls->outputInterval-1;
+		if (slice == last) targets[nTargets++] = tCount;
+	}
+	if (nTargets == 0) return;
+	for (int k = 0; k < nTargets; k++) collectIntensityAt(muls, wave, targets[k], 1);
+}
 
-	std::vector<std::vector<DetectorPtr> > detectors;
+void collectIntensityAt(MULS *muls, WavePtr wave, int t, int writeDiff) 
+{
+	int i,ix,iy,ixs,iys;
+	real k2;
+	double intensity,scale,scaleDiff,intensity_save;
+	char avgName[256]; 
+	std::vector<std::vector<DetectorPtr> > &detectors = muls->detectors;
 
 	scale = muls->electronScale/((double)(muls->nx*muls->ny)*(muls->nx*muls->ny));
-	// scaleCBED = 1.0/(scale*sqrt((double)(muls->nx*muls->ny)));
 	scaleDiff = 1.0/sqrt((double)(muls->nx*muls->ny));
+	/* number of runs averaged before this one (thermal diffuse scattering) */
+	const int navg = muls->avgCount;
+	const int haveDetectors = (muls->mode == STEM) && (t < (int)detectors.size());
+	std::vector<double> sums(muls->detectorNum, 0.0);
 
-	tCount = (int)(ceil((double)((muls->slices * muls->cellDiv) / muls->outputInterval)));
-
-	// we write directly to the shared muls object.  This is safe only because 
-	//    each thread is accessing different pixels in the output images.
-	detectors = muls->detectors;
-
-	if (muls->outputInterval == 0) t = 0;
-	else if (slice < ((muls->slices*muls->cellDiv)-1))
-	{
-		t = (int)((slice) / muls->outputInterval);
-		//if (t > tCount)
-		//{
-			// printf("t = %d, which is greater than tCount (%d)\n",t,tCount);
-			//t = tCount-1;
-		//}
-	}
-	else
-	{
-		t = tCount;
-	}
-
-	int position_offset = wave->detPosY * muls->scanXN + wave->detPosX;
-
-	// Multiply each image by its number of averages and divide by it later again:
-	for (i=0;i<muls->detectorNum;i++) 
-	{
-		detectors[t][i]->image[wave->detPosX][wave->detPosY]  *= detectors[t][i]->Navg;	
-		detectors[t][i]->image2[wave->detPosX][wave->detPosY] *= detectors[t][i]->Navg;	
-		detectors[t][i]->error = 0;
-	}
-	/* add the intensities in the already 
-	fourier transformed wave function */
+	/* add the intensities in the already fourier transformed wave function */
 	for (ix = 0; ix < muls->nx; ix++) 
 	{
 		for (iy = 0; iy < muls->ny; iy++) 
@@ -2603,61 +2605,55 @@ void collectIntensity(MULS *muls, WavePtr wave, int slice)
 			intensity = (wave->wave[ix][iy][0]*wave->wave[ix][iy][0]+
 				wave->wave[ix][iy][1]*wave->wave[ix][iy][1]);
 			wave->diffpat[(ix+muls->nx/2)%muls->nx][(iy+muls->ny/2)%muls->ny] = intensity*scaleDiff;
+			if (!haveDetectors) continue;
 			intensity *= scale;
 			for (i=0;i<muls->detectorNum;i++) {
 				if ((k2 >= detectors[t][i]->k2Inside) && (k2 <= detectors[t][i]->k2Outside)) 
 				{
-					// detector in center of diffraction pattern:
 					if ((detectors[t][i]->shiftX == 0) && (detectors[t][i]->shiftY == 0)) 
-					{
-						detectors[t][i]->image[wave->detPosX][wave->detPosY] += intensity;
-						// misuse the error number for collecting this pixels raw intensity
-						detectors[t][i]->error += intensity;
-					}
-					/* special case for shifted detectors: */		
+						sums[i] += intensity;
 					else 
 					{
-						intensity_save = intensity;
+						/* shifted detector */
 						ixs = (ix+(int)detectors[t][i]->shiftX+muls->nx) % muls->nx;
 						iys = (iy+(int)detectors[t][i]->shiftY+muls->ny) % muls->ny;	    
-						intensity = scale * (wave->wave[ixs][iys][0]*wave->wave[ixs][iys][0]+
+						intensity_save = scale * (wave->wave[ixs][iys][0]*wave->wave[ixs][iys][0]+
 							wave->wave[ixs][iys][1]*wave->wave[ixs][iys][1]);
-						detectors[t][i]->image[wave->detPosX][wave->detPosY] += intensity;
-						// repurpose the error number for collecting this pixels raw intensity
-						detectors[t][i]->error += intensity;
-						/* restore intensity, so that it will not be shifted for the other detectors */
-						intensity = intensity_save;
+						sums[i] += intensity_save;
 					}
-				} /* end of if k2 ... */
-			} /* end of for i=0 ... detectorNum */
-		} /* end of for iy=0... */
-	} /* end of for ix = ... */
+				}
+			}
+		}
+	}
+	if (haveDetectors) storeDetectorSums(muls, t, wave->detPosX, wave->detPosY, sums.data());
 
 	////////////////////////////////////////////////////////////////////////////
 	// write the diffraction pattern to disc in case we are working in CBED mode
-	if ((muls->mode == CBED) && (muls->saveLevel > 0)) {
+	if (writeDiff && (muls->mode == CBED) && (muls->saveLevel > 0)) {
 		sprintf(avgName,"%s/diff_%d.img",muls->folder,t);
-		// for (ix=0;ix<muls->nx*muls->ny;ix++) wave->diffpat[0][ix] *= scaleCBED;
-		if (muls->avgCount == 0) {
+		if (navg == 0) {
 			wave->WriteDiffPat(avgName);
 		}
 		else {
 			wave->ReadAvgArray(avgName);
 			for (ix=0;ix<muls->nx*muls->ny;ix++) {
-				wave->avgArray[0][ix] = (muls->avgCount*wave->avgArray[0][ix]+wave->diffpat[0][ix])/(muls->avgCount+1);
+				wave->avgArray[0][ix] = (navg*wave->avgArray[0][ix]+wave->diffpat[0][ix])/(navg+1);
 			}
 			wave->WriteAvgArray(avgName);
 		}
 	}
+}
 
-	// Divide each image by its number of averages again:
-	for (i=0;i<muls->detectorNum;i++) {
-		// add intensity squared to image2 for this detector and pixel, then rescale:
-		detectors[t][i]->image2[wave->detPosX][wave->detPosY] += detectors[t][i]->error*detectors[t][i]->error;
-		detectors[t][i]->image2[wave->detPosX][wave->detPosY] /= detectors[t][i]->Navg+1;	
-
-		// do the rescaling for the average image:
-		detectors[t][i]->image[wave->detPosX][wave->detPosY] /= detectors[t][i]->Navg+1;	
+/* Store the detector signals of one probe position for output index t:
+   running average over the runs for thermal diffuse scattering (image) and of the
+   squared signal (image2, for the error estimate). */
+void storeDetectorSums(MULS *muls, int t, int px, int py, const double *sums)
+{
+	const int navg = muls->avgCount;
+	for (int i=0;i<muls->detectorNum;i++) {
+		DetectorPtr &d = muls->detectors[t][i];
+		d->image[px][py]  = (navg*d->image[px][py]  + sums[i])/(navg+1);
+		d->image2[px][py] = (navg*d->image2[px][py] + sums[i]*sums[i])/(navg+1);
 	}
 }
 
@@ -2756,6 +2752,9 @@ void propagate_slow(void **w,int nx, int ny,MULS *muls)
 	dz = (*muls).cz[0];
 
 	if (dz != dzs) {
+	/* initialize the propagator only once, also when several threads get here */
+#pragma omp critical(qstem_propagator_init)
+	if (dz != dzs) {
 		if (propxr == NULL) {
 			propxr = float1D(nx, "propxr" );
 			propxi = float1D(nx, "propxi" );
@@ -2766,7 +2765,6 @@ void propagate_slow(void **w,int nx, int ny,MULS *muls)
 			ky2    = float1D(ny, "ky2" );
 			ky     = float1D(ny, "ky" );
 		}
-		dzs = dz;
 		scale = dz*PI;
 		wavlen = wavelength((*muls).v0);
 
@@ -2796,8 +2794,12 @@ void propagate_slow(void **w,int nx, int ny,MULS *muls)
 		(*muls).ky2=ky2;
 		(*muls).kx=kx;
 		(*muls).ky=ky;
-	} 
+#pragma omp flush
+		dzs = dz;  /* set last: other threads may only use the arrays now */
+	}
+	}
 	/* end of: if dz != dzs */
+	if (w == NULL) return;  /* called only to initialize the propagator */
 	/*************************************************************/
 
 	/*************************************************************
@@ -2929,8 +2931,7 @@ void showPotential(fftw_complex ***pot,int nz,int nx,int ny,double dx,double dy,
 	}
 	fclose(fp);
 
-	sprintf(systStr,"xmgr -nxy %s &",fileName);
-	system(systStr);
+	printf("Pendelloesung data written to %s\n",fileName);
 }
 
 
@@ -2959,8 +2960,7 @@ void writeBeams(MULS *muls, WavePtr wave, int ilayer, int absolute_slice) {
 			if (fpAmpl != NULL) fclose(fpAmpl);
 			if (fpPhase != NULL) fclose(fpPhase);
 			fp1 = fpAmpl = fpPhase = NULL;
-			sprintf(systStr,"xmgr -nxy %s &",fileAmpl);
-			system(systStr);
+
 			return;
 		}
 

@@ -25,9 +25,10 @@ QSTEM - image simulation for TEM/STEM/CBED
 #include <math.h>
 #include <time.h>
 #include <ctype.h>
-#ifndef WIN32
+#ifndef _WIN32
 #include <sys/time.h>
 #endif
+#include "portable.h"
 
 #include "stemlib.h"
 #include "stemutil.h"
@@ -44,7 +45,7 @@ QSTEM - image simulation for TEM/STEM/CBED
 #define _CRTDBG_MAP_ALLOC
 #include <stdio.h>	/* ANSI C libraries */
 #include <stdlib.h>
-#ifdef WIN32
+#ifdef _WIN32
 #if _DEBUG
 #include <crtdbg.h>
 #endif
@@ -726,7 +727,7 @@ double wavelength( double kev )
 
 
 double getTime() {
-#ifdef WIN32
+#ifdef _WIN32
 	return (double)time(NULL);
 #else
   timev tv;
@@ -746,7 +747,7 @@ double getTime() {
 
 double cputim()
 {
-  return ( ( (double)clock() ) / ( (double)CLOCKS_PER_SEC) );
+  return qstem_walltime();  // wall clock: clock() adds up the time of all threads
   
 }  /* end cputim() */
 

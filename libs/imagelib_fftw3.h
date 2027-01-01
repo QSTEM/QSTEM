@@ -4,7 +4,7 @@
 #include "stemtypes_fftw3.h"
 #include <vector>
 #include <string>
-#include "boost/shared_ptr.hpp"
+#include <memory>
 
 /**************************************************************
  * Here is how to use the new image writing routines
@@ -65,6 +65,6 @@ private:
   void ReadHeader(const char *fileName);
 };
 
-typedef boost::shared_ptr<CImageIO> ImageIOPtr;
+typedef std::shared_ptr<CImageIO> ImageIOPtr;
 
 #endif

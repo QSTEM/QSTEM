@@ -70,7 +70,7 @@ public:
 	void ReadAvgArray(const char *fileName);
 };
 
-typedef boost::shared_ptr<WAVEFUNC> WavePtr;
+typedef std::shared_ptr<WAVEFUNC> WavePtr;
 
 
 
@@ -96,7 +96,7 @@ public:
 	float_tt shiftX,shiftY;
 };
 
-typedef boost::shared_ptr<Detector> DetectorPtr;
+typedef std::shared_ptr<Detector> DetectorPtr;
 
 
 

@@ -33,7 +33,7 @@ QSTEM - image simulation for TEM/STEM/CBED
 #define _CRTDBG_MAP_ALLOC
 #include <stdio.h>	/* ANSI C libraries */
 #include <stdlib.h>
-#ifdef WIN32
+#ifdef _WIN32
 #if _DEBUG
 #include <crtdbg.h>
 #endif
@@ -336,8 +336,7 @@ void plotVzr(fftw_complex **pot,int Nx,int Nz,double dx,MULS *muls) {
   }
 
   fclose(fp);
-  sprintf(str,"xmgr -nxy %s/vz.dat &",muls->folder);
-  system(str);
+  printf("V(r)*r written to %s/vz.dat\n",muls->folder);
 }
 
 
