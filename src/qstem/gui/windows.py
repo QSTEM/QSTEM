@@ -26,6 +26,13 @@ DESKTOP_CSS = """
 .qdlg .widget-label { font-size: 12px; }
 .qdlg button { font-family: inherit; font-size: 12px; background: linear-gradient(#f6f6f6, #dddddd);
                border: 1px solid #707070; border-radius: 3px; }
+.qdlg button.mod-primary { background: linear-gradient(#3b8ad6, #1f64a8); color: #fff; border-color: #1a5590; }
+.qdlg button.mod-info { background: linear-gradient(#3fb2c2, #23879a); color: #fff; border-color: #1d7283; }
+.qdlg button.mod-success { background: linear-gradient(#45ad63, #2b8446); color: #fff; border-color: #246f3a; }
+.qdlg button.mod-danger { background: linear-gradient(#e0564f, #b8322c); color: #fff; border-color: #9c2a25; }
+.qdlg button:disabled { opacity: 0.5; }
+.qrun .widget-html, .qrun .widget-html-content { height: auto !important; line-height: 1.35 !important; }
+.qrun .widget-html-content { white-space: normal; }
 .qdlg select, .qdlg input, .qdlg textarea { font-family: inherit; font-size: 12px; }
 .qlog textarea { font-family: Consolas, "Courier New", monospace !important; font-size: 11px !important;
                  background: #fff; }
@@ -116,12 +123,19 @@ class FigPopup(PopupWindow):
         super().__init__(desktop, self.fig.title, self.fig.box, self.fig.width)
 
 
+def _linkify(escaped: str) -> str:
+    """web addresses in an html-escaped text as links (opened in a new browser tab)."""
+    import re
+    return re.sub(r"(https?://[^\s<>\"']+[^\s<>\"'.,;:)])",
+                  r'<a href="\1" target="_blank" rel="noopener noreferrer" style="color:#0b63c5">\1</a>', escaped)
+
+
 class MessageBox(PopupWindow):
     kind = "message"
 
     def __init__(self, desktop, title, text, buttons: Sequence[str] = ("OK",), on_button: Optional[Callable] = None):
         lab = W.HTML("<div style='white-space:pre-wrap;max-width:560px;font-size:12px;line-height:1.35'>"
-                     + html.escape(text) + "</div>")
+                     + _linkify(html.escape(text)) + "</div>")
         btns = []
         for b in buttons:
             bt = W.Button(description=b, layout=W.Layout(width="auto", min_width="80px"))

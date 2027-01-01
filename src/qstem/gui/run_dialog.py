@@ -54,7 +54,7 @@ class RunDialog(PopupWindow):
         self.w_msg = W.HTML()
         self.server = bool(app.restrict or app.nomad is not None)
         cmd = shell_command(exe or "stem3", cfg_path)
-        self.w_cmd = W.Textarea(value=cmd, layout=W.Layout(width="640px", height="48px"))
+        self.w_cmd = W.Textarea(value=cmd, layout=W.Layout(width="700px", height="48px"))
         b_term = W.Button(description="a) Run in a terminal window", icon="terminal", button_style="primary",
                           layout=W.Layout(width="300px"))
         b_term.on_click(lambda _: self.run_terminal())
@@ -84,7 +84,8 @@ class RunDialog(PopupWindow):
                    "needed, and the job is submitted with sbatch."),
             b_hpc, self.hpc_box, self.w_msg])
         body.add_class("qdlg")
-        super().__init__(app.desktop, "Start Simulation", body, width=660)
+        body.add_class("qrun")
+        super().__init__(app.desktop, "Start Simulation", body, width=740)
 
     # ----------------------------------------------------------------------------------------------- a) terminal
     def run_terminal(self):
@@ -144,8 +145,19 @@ class HpcRun:
             log=app.say, ssh_host_env="QSTEM_SSH_HOST", slurm_defaults=H.SLURM_DEFAULTS,
             show_slurm=("partition", "gres", "account", "modules", "email"),
             job_name=lambda: self.job or "none", on_submit=self._submit,
-            actions={"clean": self._clean}, labels={"submit": "log in and start stem3"})
+            actions={"clean": self._clean}, labels={"submit": "log in, start", "status": "queue, log", "cancel": "cancel job",
+                    "clean": "delete job data"})
         p = self.panel
+        run = list(p.slurm_run.children)
+        for i, w in enumerate(run):     # the note of EMingest, with what the stem3 start command contains
+            if isinstance(w, W.HTML) and "never" in w.value:
+                run[i] = W.HTML(
+                    "<small>The password and one-time code are used for this login only and are never stored. The "
+                    "computer that runs this GUI must reach the login node; the start script runs detached there, so "
+                    "closing the GUI does not stop the job. <b>Or start it from your computer</b> (ssh key, VPN): "
+                    "<i>make the start command</i> and run it in a terminal. It contains the configuration and the "
+                    "model file, but no password or token.</small>")
+        p.slurm_run.children = run
         p.w_kind.value = "slurm"
         p.w_kind.layout.display = "none"            # stem3 runs on SLURM clusters (no Galaxy tool)
         p.w_slurm["gres"].placeholder = "GPU, e.g. a100 or gpu:a100:1 (empty: CPU only)"

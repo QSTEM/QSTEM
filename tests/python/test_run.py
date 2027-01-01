@@ -110,3 +110,21 @@ def test_run_dialog(tmp_path):
     assert h.panel.w_kind.layout.display == "none" and app.hpc_panel() is h
     h._command()
     assert h.job and "base64 -d | ssh" in h.panel.w_cmd.value
+
+
+def test_help_links_manual_pdf(tmp_path):
+    pytest.importorskip("ipywidgets")
+    from qstem.gui.main import QstemApp
+    app = QstemApp(str(tmp_path))
+    app.show_help()
+    box = app.desktop.windows[-1]
+    import ipywidgets as W
+
+    def htmls(w):
+        if isinstance(w, W.HTML):
+            yield w.value
+        for c in getattr(w, "children", ()):
+            yield from htmls(c)
+    text = "".join(htmls(box.body if hasattr(box, "body") else box.widget))
+    assert ('href="https://raw.githubusercontent.com/christophys/QSTEM/master/docs/QSTEM_User_Manual.pdf"'
+            in text)

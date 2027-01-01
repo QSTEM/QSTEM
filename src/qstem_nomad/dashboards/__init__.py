@@ -14,7 +14,7 @@ import os
 
 from nomad.config.models.plugins import DashboardEntryPoint
 
-MANUAL_URL = "https://github.com/christophys/QSTEM/blob/master/docs/QSTEM_User_Manual.pdf"
+MANUAL_URL = "https://raw.githubusercontent.com/christophys/QSTEM/master/docs/QSTEM_User_Manual.pdf"
 
 
 class QstemDashboardEntryPoint(DashboardEntryPoint):

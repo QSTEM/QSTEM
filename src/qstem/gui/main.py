@@ -25,7 +25,7 @@ from .figwin import FigWindow, fmt
 from . import plots
 from .windows import Desktop, FileDialog, MessageBox
 
-MANUAL_URL = "https://github.com/christophys/QSTEM/blob/master/docs/QSTEM_User_Manual.pdf"
+MANUAL_URL = "https://raw.githubusercontent.com/christophys/QSTEM/master/docs/QSTEM_User_Manual.pdf"
 
 
 def find_stem3() -> Optional[str]:
@@ -1089,7 +1089,7 @@ class QstemApp:
                 gpu = ""
         self.message(
             f"QSTEM {__version__} - TEM, STEM and CBED image simulation (Christoph Koch et al.)\n\n"
-            f"User manual: {MANUAL_URL}\nSource code: https://github.com/christophys/QSTEM\n\n"
+            f"User manual (PDF): {MANUAL_URL}\nSource code: https://github.com/christophys/QSTEM\n\n"
             f"stem3: {exe or 'not found (save the configuration and run stem3 elsewhere)'}\n"
             + (f"OpenCL devices:\n{gpu.strip()}\n" if gpu.strip() else "")
             + f"Working folder: {self.work_dir}", "About QSTEM")

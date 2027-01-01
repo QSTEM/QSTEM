@@ -34,7 +34,7 @@ test = ["pytest"]
 
 [project.urls]
 Homepage = "https://github.com/christophys/QSTEM"
-Documentation = "https://github.com/christophys/QSTEM/blob/master/docs/QSTEM_User_Manual.pdf"
+Documentation = "https://raw.githubusercontent.com/christophys/QSTEM/master/docs/QSTEM_User_Manual.pdf"
 
 [project.scripts]
 qstem-gui = "qstem.gui.main:main"

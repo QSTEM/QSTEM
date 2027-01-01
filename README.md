@@ -3,7 +3,7 @@ QSTEM
 
 Multislice simulation of STEM, TEM (HRTEM) and coherent CBED images.
 
-**User manual (PDF):** [docs/QSTEM_User_Manual.pdf](https://github.com/christophys/QSTEM/blob/master/docs/QSTEM_User_Manual.pdf)
+**User manual (PDF):** [docs/QSTEM_User_Manual.pdf](https://raw.githubusercontent.com/christophys/QSTEM/master/docs/QSTEM_User_Manual.pdf)
 
 QSTEM consists of two parts, as it always did:
 
