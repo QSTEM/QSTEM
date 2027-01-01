@@ -83,7 +83,7 @@ void make3DSlicesFT(MULS *muls) {
   char buf[128];
   double dX,dZ;                      // real space resol. of FT box
   ImageIOPtr imageIO = ImageIOPtr();
-  static char fileName[64];
+  static char fileName[512];
 
 
   /******************************************
@@ -259,7 +259,7 @@ void make3DSlicesFT(MULS *muls) {
   atoms = muls->atoms;
   if (divCount == 0) {
     qsort(atoms,muls->natom,sizeof(atom),atomCompare);
-    if ((*muls).cfgFile != NULL) {
+    if ((*muls).cfgFile[0] != '\0') {
       sprintf(buf,"%s/%s",muls->folder,muls->cfgFile);
       writeCFG(atoms,muls->natom,buf,muls);	
     }

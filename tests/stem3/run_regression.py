@@ -1,17 +1,24 @@
 #!/usr/bin/env python3
 """Regression test for stem3.
 
-Runs small STEM, TEM and CBED simulations of SrTiO3 and compares them with
-results of the original stem3 2.30 (tests/stem3/reference_v2.30.npz, computed
-on one CPU thread).  Also checks that
+Runs small STEM, TEM and CBED simulations of SrTiO3 and compares them with the results of the C version
+2.22 of stem3 (stem3_src_2013_04_21, computed on one CPU thread; tests/stem3/reference_v2.22.npz, made with
+make_reference.py).  Also checks that
   * several CPU threads give the same result as one thread,
   * a CIF file gives the same result as the equivalent CFG file,
+  * NeXus output has a default plot with the same data as the .img output,
   * the GPU (OpenCL) gives the same result as the CPU, if a device is found.
+
+Intentional differences to version 2.22, not covered by the references (see CHANGES in the README):
+thickness in the headers (2.22: one slice too small), pixel size of diffraction patterns, the final
+thickness when it is not a multiple of 'slices between outputs', waveIntensity.img (2.22: image.img),
+tilt back of wave.img, and the 2D potential (2.22: NaN).
 
 usage: run_regression.py --stem3 path/to/stem3 [--work folder] [--opencl-cpu]
 """
 import argparse
 import os
+import re
 import shutil
 import struct
 import subprocess
@@ -21,6 +28,22 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "data")
+SEED = "12345"      # QSTEM_SEED: reproducible thermal displacements
+
+# name: (mode, settings that replace lines of template.qsc, files compared with version 2.22)
+CASES = {
+    "stem": ("STEM", {}, ["detector1_0.img", "detector1_1.img", "detector2_1.img", "detector3_1.img",
+                          "detector4_0.img", "detector4_1.img", "diffAvg_2_3.img", "diffAvg_5_0.img"]),
+    "tem": ("TEM", {}, ["wave_0.img", "wave_1.img", "diffAvg_1.img"]),
+    "cbed": ("CBED", {}, ["diff_0.img", "diff_1.img", "diffAvg_1.img"]),
+    "stem_tilt": ("STEM", {"Crystal tilt X": "0.02", "Crystal tilt Y": "-0.01"}, ["detector1_1.img", "detector3_1.img"]),
+    "cbed_aberr": ("CBED", {"astigmatism": "5.0", "astigmatism angle": "30", "C5": "1.0", "a_33": "50",
+                            "phi_33": "30", "smooth": "no"}, ["diff_1.img"]),
+    "stem_subslab": ("STEM", {"NCELLZ": "4/2", "slices": "4"}, ["detector1_1.img", "detector4_1.img"]),
+    "stem_tds": ("STEM", {"tds": "yes", "Runs for averaging": "2"}, ["detector1_1.img", "detector3_0.img"]),
+    "tem_tds": ("TEM", {"tds": "yes", "Runs for averaging": "2"}, ["wave_1_1.img", "diffAvg_2.img"]),
+    "cbed_tds": ("CBED", {"tds": "yes", "Runs for averaging": "3"}, ["diff_1.img", "diffAvg_3.img"]),
+}
 
 
 def read_img(fn):
@@ -31,13 +54,22 @@ def read_img(fn):
         return np.fromfile(f, dt, nx * ny).reshape(nx, ny)
 
 
-def run(stem3, work, mode, model, folder, extra=(), env=None):
-    tpl = open(os.path.join(HERE, "template.qsc")).read()
+def config(mode, model, folder, settings=None):
+    t = open(os.path.join(HERE, "template.qsc")).read()
+    t = t.replace("{mode}", mode).replace("{model}", model).replace("{folder}", folder)
+    for k, v in (settings or {}).items():
+        t, n = re.subn(r"(?m)^" + re.escape(k) + r":.*$", f"{k}: {v}", t)
+        if n == 0:
+            t += f"\n{k}: {v}\n"
+    return t
+
+
+def run(stem3, work, mode, model, folder, extra=(), env=None, settings=None):
     qsc = os.path.join(work, folder + ".qsc")
     with open(qsc, "w") as f:
-        f.write(tpl.replace("{mode}", mode).replace("{model}", model).replace("{folder}", folder))
+        f.write(config(mode, model, folder, settings))
     shutil.rmtree(os.path.join(work, folder), ignore_errors=True)
-    e = dict(os.environ, **(env or {}))
+    e = dict(os.environ, QSTEM_SEED=SEED, **(env or {}))
     p = subprocess.run([stem3, *extra, os.path.basename(qsc)], cwd=work, env=e, capture_output=True, text=True)
     if p.returncode != 0:
         print(p.stdout[-3000:], p.stderr[-3000:])
@@ -57,6 +89,12 @@ def compare(name, a, b, tol, failures):
         failures.append(name)
 
 
+def prepare(work):
+    os.makedirs(work, exist_ok=True)
+    for f in ("SrTiO3.cfg", "SrTiO3.cif"):
+        shutil.copy(os.path.join(DATA, f), work)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--stem3", required=True)
@@ -65,30 +103,30 @@ def main():
     a = ap.parse_args()
     stem3 = os.path.abspath(a.stem3)
     work = os.path.abspath(a.work)
-    os.makedirs(work, exist_ok=True)
-    for f in ("SrTiO3.cfg", "SrTiO3.cif"):
-        shutil.copy(os.path.join(DATA, f), work)
-    ref = np.load(os.path.join(HERE, "reference_v2.30.npz"))
+    prepare(work)
+    ref = np.load(os.path.join(HERE, "reference_v2.22.npz"))
     failures = []
     cpu = ["--cpu", "--img"]
 
-    print("CPU, one thread, against stem3 2.30:")
+    print("CPU, one thread, against stem3 2.22 (C version):")
     out = {}
-    for mode in ("STEM", "TEM", "CBED"):
-        out[mode], _ = run(stem3, work, mode, "SrTiO3.cfg", mode.lower() + "_1t", cpu, {"OMP_NUM_THREADS": "1"})
-    for key in ref.files:
-        mode, fn = key.split("/")
-        compare(key, read_img(os.path.join(out[mode], fn)), ref[key], 2e-5, failures)
+    for name, (mode, settings, files) in CASES.items():
+        out[name], _ = run(stem3, work, mode, "SrTiO3.cfg", name + "_1t", cpu, {"OMP_NUM_THREADS": "1"}, settings)
+        for fn in files:
+            compare(f"{name}/{fn}", read_img(os.path.join(out[name], fn)), ref[f"{name}/{fn}"], 2e-5, failures)
 
     print("CPU, all threads, against one thread:")
     d, _ = run(stem3, work, "STEM", "SrTiO3.cfg", "stem_mt", cpu)
-    for fn in ("detector1.img", "detector3.img", "detector1_0.img", "diffAvg_2_3.img"):
-        compare("STEM/" + fn, read_img(os.path.join(d, fn)), read_img(os.path.join(out["STEM"], fn)), 1e-6, failures)
+    for fn in ("detector1_1.img", "detector3_1.img", "detector1_0.img", "diffAvg_2_3.img"):
+        compare("stem/" + fn, read_img(os.path.join(d, fn)), read_img(os.path.join(out["stem"], fn)), 1e-6, failures)
+    d, _ = run(stem3, work, "STEM", "SrTiO3.cfg", "stem_tds_mt", cpu, settings=CASES["stem_tds"][1])
+    compare("stem_tds/detector1_1.img", read_img(os.path.join(d, "detector1_1.img")),
+            read_img(os.path.join(out["stem_tds"], "detector1_1.img")), 1e-6, failures)
 
     print("CIF against CFG:")
     d, _ = run(stem3, work, "STEM", "SrTiO3.cif", "stem_cif", cpu)
-    for fn in ("detector1.img", "detector4.img"):
-        compare("STEM/" + fn, read_img(os.path.join(d, fn)), read_img(os.path.join(out["STEM"], fn)), 1e-4, failures)
+    for fn in ("detector1_1.img", "detector4_1.img"):
+        compare("stem/" + fn, read_img(os.path.join(d, fn)), read_img(os.path.join(out["stem"], fn)), 1e-4, failures)
 
     version = subprocess.run([stem3, "--version"], capture_output=True, text=True).stdout.strip()
     print(f"NeXus output ({version}):")
@@ -122,7 +160,7 @@ def main():
                     print(f"  FAIL {fn}.nxs: no default NXdata plot with {key}")
                     failures.append(fn + ".nxs")
                     continue
-                compare(f"TEM/{fn}.nxs (default plot {p})", g[key][()].T, read_img(os.path.join(out["TEM"], fn + ".img")),
+                compare(f"tem/{fn}.nxs (default plot {p})", g[key][()].T, read_img(os.path.join(out["tem"], fn + ".img")),
                         1e-6, failures)
 
     gpu = ["--gpu", "--img"] + (["--opencl-cpu"] if a.opencl_cpu else [])
@@ -130,12 +168,14 @@ def main():
     has_gpu = "without OpenCL" not in probe and (("GPU)" in probe) or (a.opencl_cpu and "platform" in probe))
     if has_gpu:
         print("GPU (OpenCL) against CPU:")
-        for mode, files in (("STEM", ("detector1.img", "detector2.img", "detector4_0.img", "diffAvg_4_1.img")),
-                            ("TEM", ("wave_0.img", "wave_1.img", "diffAvg_1.img")),
-                            ("CBED", ("diff_0.img", "diff_2.img"))):
-            d, log = run(stem3, work, mode, "SrTiO3.cfg", mode.lower() + "_gpu", gpu)
+        for name, files in (("stem", ("detector1_1.img", "detector2_1.img", "detector4_0.img", "diffAvg_4_1.img")),
+                            ("tem", ("wave_0.img", "wave_1.img", "diffAvg_1.img")),
+                            ("cbed", ("diff_0.img", "diff_1.img")),
+                            ("stem_tds", ("detector1_1.img",))):
+            mode, settings, _ = CASES[name]
+            d, log = run(stem3, work, mode, "SrTiO3.cfg", name + "_gpu", gpu, settings=settings)
             for fn in files:
-                compare(f"{mode}/{fn}", read_img(os.path.join(d, fn)), read_img(os.path.join(out[mode], fn)), 2e-5,
+                compare(f"{name}/{fn}", read_img(os.path.join(d, fn)), read_img(os.path.join(out[name], fn)), 2e-5,
                         failures)
     else:
         print("GPU test skipped (no OpenCL GPU found)")

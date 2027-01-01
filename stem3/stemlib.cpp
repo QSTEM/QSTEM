@@ -532,7 +532,7 @@ void make3DSlices(MULS *muls,int nlayer,char *fileName,atom *center) {
 		* Sort the atoms in z.
 		*********************************************************/
 		qsort(atoms,natom,sizeof(atom),atomCompare);
-		if ((*muls).cfgFile != NULL) {
+		if ((*muls).cfgFile[0] != '\0') {
 			sprintf(buf,"%s/%s",muls->folder,muls->cfgFile);
 			// append the TDS run number
 			if (strcmp(buf+strlen(buf)-4,".cfg") == 0) *(buf+strlen(buf)-4) = '\0';
@@ -1030,40 +1030,40 @@ void make3DSlices(MULS *muls,int nlayer,char *fileName,atom *center) {
 				// in z-direction.	This must be done in the potential slice initialization
 				// procedure.
 				else {
+					/* Version 2.22 indexed the atom potential box here with the wrong sign of the sub-pixel
+					   offset and without range checks, which read outside the box (NaN in the potential) for
+					   atoms near the edge.  Now as in the periodic case below, skipping points outside the box. */
 					iAtomZ = (int)floor(atomZ/muls->sliceThickness);
 					iax0 = iAtomX-iRadX <  0 ? 0 : iAtomX-iRadX;
 					iax1 = iAtomX+iRadX >= muls->potNx ? muls->potNx-1 : iAtomX+iRadX;
 					iay0 = iAtomY-iRadY <  0 ? 0 : iAtomY-iRadY;
 					iay1 = iAtomY+iRadY >= muls->potNy ? muls->potNy-1 : iAtomY+iRadY;
 					// if within the potential map range:
-					if ((iax0 <  muls->potNx) && (iax1 >= 0) && (iay0 <  muls->potNy) && (iay1 >= 0)) {
-						ddx = (-(double)iax0+(atomX/dx-(double)iRadX))*(double)OVERSAMP_X;
-						ddy = (-(double)iay0+(atomY/dy-(double)iRadY))*(double)OVERSAMP_X;
+					if ((iax0 <  muls->potNx) && (iax1 >= 0) && (iay0 <  muls->potNy) && (iay1 >= 0) &&
+						(iAtomZ >= 0) && (iAtomZ < muls->slices)) {
+						ddx = (atomX/dx-(double)iAtomX)*(double)OVERSAMP_X;
+						ddy = (atomY/dy-(double)iAtomY)*(double)OVERSAMP_X;
 						iOffsX = (int)floor(ddx);
 						iOffsY = (int)floor(ddy);
 						ddx -= (double)iOffsX;
 						ddy -= (double)iOffsY;
-						s11 = (1-ddx)*(1-ddy);
-						s12 = (1-ddx)*ddy;
-						s21 = ddx*(1-ddy);
-						s22 = ddx*ddy;
+						s22 = (1-ddx)*(1-ddy);
+						s21 = (1-ddx)*ddy;
+						s12 = ddx*(1-ddy);
+						s11 = ddx*ddy;
 						atPotPtr = getAtomPotential2D(atoms[iatom].Znum,muls,muls->tds ? 0 : atoms[iatom].dw);
 
 						for (iax=iax0; iax < iax1; iax++) {
-							// printf("(%d, %d): %d,%d\n",iax,nyAtBox,(iOffsX+OVERSAMP_X*(iax-iax0)),iOffsY+iay1-iay0);
-							// potPtr and ptr are of type (float *)
+							int atPosX = OVERSAMP_X*(iax-(iAtomX-iRadX))-iOffsX;
+							if ((atPosX < 0) || (atPosX >= nxyAtBox/nyAtBox-1)) continue;
 							potPtr = &(muls->trans[iAtomZ][iax][iay0][0]);
-							ptr = &(atPotPtr[(iOffsX+OVERSAMP_X*(iax-iax0))*nyAtBox+iOffsY][0]);
-							for (iay=iay0; iay < iay1; iay++) {
+							for (iay=iay0; iay < iay1; iay++, potPtr += 2) {
+								int atPosY = OVERSAMP_X*(iay-(iAtomY-iRadY))-iOffsY;
+								if ((atPosY < 0) || (atPosY >= nyAtBox-1)) continue;
+								ptr = &(atPotPtr[atPosX*nyAtBox+atPosY][0]);
 								*potPtr += s11*(*ptr)+s12*(*(ptr+2))+s21*(*(ptr+nyAtBox2))+s22*(*(ptr+nyAtBox2+2));
-
-								potPtr++;
-								// *potPtr = 0;
-								potPtr++;
-								ptr += 2*OVERSAMP_X;
 							}
 						}
-
 					}  // not muls->potential3D
 				}
 			} // end of if not periodic
@@ -2549,7 +2549,7 @@ void interimWave(MULS *muls,WavePtr wave,int slice) {
 	// wave_thicknessIndex.img if tds is turned off
 	if (muls->tds) sprintf(fileName,"%s/wave_%d_%d.img",muls->folder,muls->avgCount,t);
 	else sprintf(fileName,"%s/wave_%d.img",muls->folder,t);
-	wave->WriteWave(fileName, "Wave Function", params);
+	wave->WriteWave(fileName, "wave function", params);
 }
 
 /********************************************************************
@@ -2560,6 +2560,37 @@ void interimWave(MULS *muls,WavePtr wave,int slice) {
 * muls->slices*muls->cellDiv/muls->outputInterval 
 * There are muls->detectorNum different detectors
 *******************************************************************/
+/* Writes the shadow of the first STEM detector into a diffraction pattern (origin in the centre), as
+   detectorCollect() of stem3 2.22 did for the diffraction patterns saved in STEM mode (diffAvg_ix_iy.img). */
+void markDetectorShadow(MULS *muls, float_tt **diffpat)
+{
+	int ix, iy, ixs, iys;
+	real k2;
+	if ((muls->mode != STEM) || (muls->detectorNum < 1) || muls->detectors.empty() || (diffpat == NULL)) return;
+	if (muls->kx2 == NULL || muls->ky2 == NULL) return;
+	DetectorPtr det = muls->detectors[0][0];
+	for (iy = muls->ny/2+1; iy < muls->ny; iy++) {
+		for (ix = iy; ix < muls->nx; ix++) {
+			k2 = muls->kx2[ix]+muls->ky2[iy];
+			if ((k2 >= det->k2Inside) && (k2 <= det->k2Outside)) {
+				ixs = (ix+(int)det->shiftX+muls->nx) % muls->nx;
+				iys = (iy+(int)det->shiftY+muls->ny) % muls->ny;
+				diffpat[(ixs+3*muls->nx/2) % muls->nx][(iys+3*muls->ny/2) % muls->ny] = 0.0;
+			}
+		}
+	}
+	for (iy = muls->ny/2-1; iy >= 0; iy--) {
+		for (ix = iy; ix >= 0; ix--) {
+			k2 = muls->kx2[ix]+muls->ky2[iy];
+			if ((k2 >= det->k2Inside) && (k2 <= det->k2Outside)) {
+				ixs = (ix+(int)det->shiftX+muls->nx) % muls->nx;
+				iys = (iy+(int)det->shiftY+muls->ny) % muls->ny;
+				diffpat[(ixs+3*muls->nx/2) % muls->nx][(iys+3*muls->ny/2) % muls->ny] = 0.0;
+			}
+		}
+	}
+}
+
 void collectIntensity(MULS *muls, WavePtr wave, int slice) 
 {
 	int tCount = (int)(ceil((double)((muls->slices * muls->cellDiv) / muls->outputInterval)));
@@ -2575,7 +2606,7 @@ void collectIntensity(MULS *muls, WavePtr wave, int slice)
 	else {
 		if (((slice+1) % muls->outputInterval == 0) && ((slice+1)/muls->outputInterval-1 < tCount))
 			targets[nTargets++] = (slice+1)/muls->outputInterval-1;
-		if (slice == last) targets[nTargets++] = tCount;
+		else if (slice == last) targets[nTargets++] = tCount;  /* final thickness, not an intermediate one */
 	}
 	if (nTargets == 0) return;
 	for (int k = 0; k < nTargets; k++) collectIntensityAt(muls, wave, targets[k], 1);
@@ -2632,14 +2663,18 @@ void collectIntensityAt(MULS *muls, WavePtr wave, int t, int writeDiff)
 	if (writeDiff && (muls->mode == CBED) && (muls->saveLevel > 0)) {
 		sprintf(avgName,"%s/diff_%d.img",muls->folder,t);
 		if (navg == 0) {
-			wave->WriteDiffPat(avgName);
+			wave->WriteDiffPat(avgName,"Intermediate averaged diffraction pattern, unit: 1/A");
 		}
 		else {
+			/* avgArray holds the average of the final diffraction patterns (diffAvg_N.img, doCBED):
+			   use it only temporarily here (version 2.30 overwrote it, corrupting diffAvg_2 ...) */
+			std::vector<float_tt> keep(wave->avgArray[0], wave->avgArray[0]+muls->nx*muls->ny);
 			wave->ReadAvgArray(avgName);
 			for (ix=0;ix<muls->nx*muls->ny;ix++) {
 				wave->avgArray[0][ix] = (navg*wave->avgArray[0][ix]+wave->diffpat[0][ix])/(navg+1);
 			}
-			wave->WriteAvgArray(avgName);
+			wave->WriteAvgArray(avgName,"Intermediate averaged diffraction pattern, unit: 1/A");
+			memcpy(wave->avgArray[0], keep.data(), keep.size()*sizeof(float_tt));
 		}
 	}
 }
@@ -2672,9 +2707,14 @@ void saveSTEMImages(MULS *muls)
 
 	int tCount = (int)(ceil((double)((muls->slices * muls->cellDiv) / muls->outputInterval)));
 
+	/* the final thickness gets an image of its own only if it is not one of the intermediate ones
+	   (version 2.22 added it to the last intermediate image instead) */
+	const bool finalSeparate = ((muls->slices * muls->cellDiv) % muls->outputInterval) != 0;
+
 	// Loop over slices (intermediates)
 	for (islice=0; islice <= tCount; islice++)
 	{
+		if ((islice == tCount) && !finalSeparate) break;
 		if (islice<tCount)
 		{
 			t = ((islice+1) * muls->outputInterval ) * muls->sliceThickness;
@@ -2940,15 +2980,15 @@ void showPotential(fftw_complex ***pot,int nz,int nx,int ny,double dx,double dy,
 * for selected beams
 ****************************************************************/
 void writeBeams(MULS *muls, WavePtr wave, int ilayer, int absolute_slice) {
-	static char fileAmpl[32];
-	static char filePhase[32];
-	static char fileBeam[32];
+	static char fileAmpl[512];
+	static char filePhase[512];
+	static char fileBeam[512];
 	static FILE *fp1 = NULL,*fpAmpl = NULL,*fpPhase=NULL;
 	int ib;
 	static int *hbeam=NULL,*kbeam=NULL;
 	static real zsum = 0.0f,scale;
 	real rPart,iPart,ampl,phase;
-	static char systStr[64];
+	static char systStr[512];
 	// static int counter=0;
 
 	if (!muls->lbeams)

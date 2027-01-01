@@ -121,7 +121,8 @@ void usage() {
 	       "  --nxs | --img      output format: NeXus/NXem .nxs (default) or the old .img format\n"
 	       "  --version          print the version and exit\n"
 	       "The configuration file may also contain 'gpu: yes|no|auto', 'gpu device: P D', 'gpu batch: N'\n"
-	       "and 'output format: nxs|img'.\n\n");
+	       "and 'output format: nxs|img'.  Environment variable QSTEM_SEED: seed of the random numbers\n"
+	       "(thermal displacements, energy spread, source size) for reproducible runs.\n\n");
 }
 
 /* reads the GPU settings from the configuration file (command line options take precedence) */
@@ -400,7 +401,7 @@ void displayProgress(int flag) {
 
 void displayParams() {
 	FILE *fpDir;
-	char systStr[64];
+	char systStr[512];
 	double k2max,temp;
 	int i,j;
 	static char Date[16],Time[16];
@@ -710,6 +711,7 @@ void readFile() {
 
 	ltime = (long) time(NULL);
 	iseed = (unsigned) ltime;
+	if (getenv("QSTEM_SEED") != NULL) iseed = (unsigned long)atol(getenv("QSTEM_SEED"));  /* reproducible runs (tests) */
 	muls.cubex = 0.0;
 	muls.cubey = 0.0;
 	muls.cubez = 0.0;
@@ -1554,11 +1556,9 @@ void readFile() {
 	// muls.btilty = 0;
 	//wave->thickness = 0.0;
 
-	/* TODO: possible breakage here - MCS 2013/04 - made muls.cfgFile be allocated on the struct
-	       at runtim - thus this null check doesn't make sense anymore.  Change cfgFile set
-	   Old comment:
-		if cfgFile != NULL, the program will later write a the atomic config to this file */
-	//muls.cfgFile = NULL;
+	/* if a CFG file name is given, the program will later write the atomic configuration to this file
+	   (cfgFile is an array since version 2.30: empty = no file, as NULL in version 2.22) */
+	muls.cfgFile[0] = '\0';
 	if (readparam("CFG-file:",buf,1)) 
 	{
 		sscanf(buf,"%s",muls.cfgFile);
@@ -1617,7 +1617,7 @@ void doTOMO() {
 	double u[3],**Mm = NULL;
 	double theta = 0;
 	atom *atoms = NULL;
-	char cfgFile[64],stemFile[128],scriptFile[64],diffAnimFile[64];
+	char cfgFile[512],stemFile[512],scriptFile[512],diffAnimFile[512];
 	FILE *fpScript,*fpDiffAnim;
 
 
@@ -1755,7 +1755,7 @@ void doCBED() {
 	FILE *avgFp,*fp,*fpPos=0;
 	double timer,timerTot;
 	double probeCenterX,probeCenterY,probeOffsetX,probeOffsetY;
-	char buf[BUF_LEN],avgName[32],systStr[64];
+	char buf[BUF_LEN],avgName[512],systStr[512];
 	real t=0;
 	real **avgPendelloesung = NULL;
 	int oldMulsRepeat1 = 1;
@@ -1767,7 +1767,7 @@ void doCBED() {
 
 	muls.chisq = std::vector<double>(muls.avgRuns);
 
-	if (iseed == 0) iseed = -(long) time( NULL );
+	if (iseed == 0) iseed = (getenv("QSTEM_SEED") != NULL) ? -labs(atol(getenv("QSTEM_SEED")))-1 : -(long) time( NULL );
 
 	if (muls.lbeams) {
 		muls.pendelloesung = NULL;
@@ -1932,7 +1932,8 @@ void doCBED() {
 			sprintf(avgName,"%s/diffAvg_%d.img",muls.folder,muls.avgCount+1);
 			params[0] = muls.tomoTilt;
 			params[1] = 1.0/wavelength(muls.v0);
-			wave->WriteAvgArray(avgName,"Averaged Diffraction pattern, unit: 1/A",params);
+			/* as stem3 2.22 (diff.img of the first run, renamed to diffAvg_1.img) */
+			wave->WriteAvgArray(avgName,"Diffraction pattern",params);
 			if (muls.lbeams) {
 				for (iy=0;iy<muls.slices*muls.mulsRepeat1*muls.mulsRepeat2*muls.cellDiv;iy++) {
 					for (ix=0;ix<muls.nbout;ix++) {
@@ -2053,7 +2054,7 @@ void doTEM() {
 	WavePtr wave = WavePtr(new WAVEFUNC(muls.nx,muls.ny,muls.resolutionX,muls.resolutionY));
 	fftwf_complex **imageWave = NULL;
 
-	if (iseed == 0) iseed = -(long) time( NULL );
+	if (iseed == 0) iseed = (getenv("QSTEM_SEED") != NULL) ? -labs(atol(getenv("QSTEM_SEED")))-1 : -(long) time( NULL );
 
 	muls.chisq=std::vector<double>(muls.avgRuns);
 
@@ -2186,9 +2187,13 @@ void doTEM() {
 						for (ix=0;ix<muls.nx;ix++) {
 							x = muls.resolutionX*(ix-muls.nx/2);
 							for (iy=0;iy<muls.ny;iy++) {
-								y = muls.resolutionY*(ix-muls.nx/2);
-								wave->wave[ix][iy][0] *= cos(ktx*x+kty*y);	
-								wave->wave[ix][iy][1] *= sin(ktx*x+kty*y);
+								/* multiply by exp(i(ktx x + kty y)); version 2.22 used ix for y and
+								   multiplied real and imaginary part separately by cos and sin */
+								y = muls.resolutionY*(iy-muls.ny/2);
+								double c = cos(ktx*x+kty*y), sn = sin(ktx*x+kty*y);
+								double re = wave->wave[ix][iy][0], im = wave->wave[ix][iy][1];
+								wave->wave[ix][iy][0] = (float_tt)(re*c - im*sn);
+								wave->wave[ix][iy][1] = (float_tt)(re*sn + im*c);
 							}
 						}
 						if (muls.printLevel > 1) printf("** Applied beam tilt compensation **\n");
@@ -2234,7 +2239,11 @@ void doTEM() {
 			**********************************************************/	
 			memcpy((void *)wave->avgArray[0],(void *)wave->diffpat[0],(size_t)(muls.nx*muls.ny*sizeof(real)));
 			sprintf(avgName,"%s/diffAvg_%d.img",muls.folder,muls.avgCount+1);
-			wave->WriteAvgArray(avgName,"Averaged Diffraction pattern, unit: 1/A");
+			params = std::vector<double>(2);
+			params[0] = muls.tomoTilt;
+			params[1] = 1.0/wavelength(muls.v0);
+			/* as stem3 2.22 (diff.img of the first run, renamed to diffAvg_1.img) */
+			wave->WriteAvgArray(avgName,"Diffraction pattern",params);
 			/***********************************************************
 			* Save the Pendelloesung Plot
 			**********************************************************/	
@@ -2265,8 +2274,9 @@ void doTEM() {
 			for (ix=0;ix<muls.nx;ix++) for (iy=0;iy<muls.ny;iy++) {
 				wave->diffpat[ix][iy] = imageWave[ix][iy][0]*imageWave[ix][iy][0]+imageWave[ix][iy][1]*imageWave[ix][iy][1];
 			}
+			/* |psi|^2 of the exit wave (called image.img in version 2.22, waveIntensity.img since 2.30) */
 			sprintf(avgName,"%s/waveIntensity.img",muls.folder);
-			wave->WriteDiffPat(avgName, "Wave intensity");
+			wave->WriteIntensity(avgName, "Wave intensity");
 			// End of Image writing (if avgCount = 0)
 			//////////////////////////////////////////////////////////////////////
 
@@ -2282,7 +2292,10 @@ void doTEM() {
 			}
 			muls.chisq[muls.avgCount-1] = muls.chisq[muls.avgCount-1]/(double)(muls.nx*muls.ny);
 			sprintf(avgName,"%s/diffAvg_%d.img",muls.folder,muls.avgCount+1);
-			wave->WriteAvgArray(avgName, "Diffraction pattern");
+			params = std::vector<double>(2);
+			params[0] = muls.tomoTilt;
+			params[1] = 1.0/wavelength(muls.v0);
+			wave->WriteAvgArray(avgName, "diffraction pattern", params);
 
 			/* write the data to a file */
 			if ((avgFp = fopen("avgresults.dat","w")) == NULL )
@@ -2333,14 +2346,15 @@ void doTEM() {
 #endif
 
 			// save the amplitude squared:
-			sprintf(avgName,"%s/image.img",muls.folder); 
+			/* (version 2.30 read image.img here, which it no longer wrote: TDS runs > 1 crashed) */
+			sprintf(avgName,"%s/waveIntensity.img",muls.folder); 
 			wave->ReadDiffPat(avgName);
 			for (ix=0;ix<muls.nx;ix++) for (iy=0;iy<muls.ny;iy++) {
 				t = ((real)muls.avgCount*wave->diffpat[ix][iy]+
 					imageWave[ix][iy][0]*imageWave[ix][iy][0]+imageWave[ix][iy][1]*imageWave[ix][iy][1])/(real)(muls.avgCount+1);
 				wave->diffpat[ix][iy] = t;
 			}
-			wave->WriteDiffPat(avgName, "Image intensity");
+			wave->WriteIntensity(avgName, "Wave intensity");
 			// End of Image writing (if avgCount > 0)
 			//////////////////////////////////////////////////////////////////////
 
@@ -2492,6 +2506,8 @@ void doSTEM() {
 				auto finishPixel = [&](WavePtr wave, int ix, int iy) {
 					if (pCount != picts-1) return;  /* only after the last slab */
 					sprintf(wave->avgName,"%s/diffAvg_%d_%d.img",muls.folder,ix,iy);
+					/* as detectorCollect() in version 2.22: the shadow of the first detector in the pattern */
+					markDetectorShadow(&muls, wave->diffpat);
 					if (muls.saveLevel > 0) {
 						if (muls.avgCount == 0) {
 							for (int ixa=0;ixa<muls.nx;ixa++) for (int iya=0;iya<muls.ny;iya++)
@@ -2499,17 +2515,14 @@ void doSTEM() {
 						}
 						else {
 							wave->ReadAvgArray(wave->avgName);
+							muls.chisq[muls.avgCount-1] = 0.0;  /* as in version 2.22 */
 							for (int ixa=0;ixa<muls.nx;ixa++) for (int iya=0;iya<muls.ny;iya++) {
 								real tt = ((real)muls.avgCount * wave->avgArray[ixa][iya] +
 									wave->diffpat[ixa][iya]) / ((real)(muls.avgCount + 1));
-								if (muls.avgCount>1) {
-									#pragma omp atomic
-									muls.chisq[muls.avgCount-1] += (wave->avgArray[ixa][iya]-tt)*(wave->avgArray[ixa][iya]-tt);
-								}
 								wave->avgArray[ixa][iya] = tt;
 							}
 						}
-						wave->WriteAvgArray(wave->avgName);
+						wave->WriteAvgArray(wave->avgName, "diffraction pattern");
 					}
 					else if (muls.avgCount > 0) muls.chisq[muls.avgCount-1] = 0.0;
 				};

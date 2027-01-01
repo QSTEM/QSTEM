@@ -373,7 +373,7 @@ int outputTargets(MULS *muls, int slice, int *targets) {
   }
   if (((slice + 1) % muls->outputInterval == 0) && ((slice + 1) / muls->outputInterval - 1 < tCount))
     targets[n++] = (slice + 1) / muls->outputInterval - 1;
-  if (slice == last) targets[n++] = tCount;
+  else if (slice == last) targets[n++] = tCount;  /* final thickness, not an intermediate one */
   return n;
 }
 

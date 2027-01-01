@@ -492,6 +492,8 @@ int phononDisplacement(double *u,MULS *muls,int id,int icx,int icy,
 												   */
 							   scale = (float) sqrt(muls->tds_temp/300.0) ;
 							   iseed = -(long)(time(NULL));
+							   /* reproducible thermal displacements (tests): environment variable QSTEM_SEED */
+							   if (getenv("QSTEM_SEED") != NULL) iseed = -labs(atol(getenv("QSTEM_SEED")));
 						   }
 
 

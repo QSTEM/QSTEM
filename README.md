@@ -52,7 +52,7 @@ window or set `MP_API_KEY`.
 ```bash
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release -j
-ctest --test-dir build -C Release      # regression test against stem3 2.30
+ctest --test-dir build -C Release      # regression test against the C version 2.22 of stem3
 ```
 
 Options (all `AUTO` by default): `-DQSTEM_FFT=FFTW|POCKETFFT`, `-DQSTEM_OPENCL=ON|OFF` (GPU),
@@ -69,6 +69,26 @@ stem3 [options] config.qsc
   --threads N            number of CPU threads
   --nxs | --img          output format (default: .nxs)
 ```
+
+### Results compared with the C version 2.22
+
+stem3 3.0 gives the same results as the C version 2.22 of stem3 (`legacy/stem3_c_2.22`, April 2013), which was
+tested most rigorously, to single-precision rounding: STEM images, diffraction patterns, exit waves,
+Pendellösung data, with and without tilts, aberrations, sub-slabs and thermal diffuse scattering
+(`tests/stem3/run_regression.py`; set the environment variable `QSTEM_SEED` for reproducible thermal
+displacements).  Intentional differences:
+
+* the thickness in the file headers is the thickness after the last slice (2.22: one slice less);
+* diffraction patterns have the pixel size 1/(N·Δx) in their headers (2.22: Δx or 1/a, depending on the file);
+* if the total number of slices is not a multiple of *slices between outputs*, the final thickness is written
+  to its own files (`detector1.img`, `diff_N.img`); 2.22 averaged it into the last intermediate result;
+* |ψ|² of the exit wave in TEM mode is `waveIntensity.img` (as in 2.30; 2.22: `image.img`);
+* *Tilt back* multiplies `wave.img` by the correct phase (2.22 multiplied real and imaginary part separately);
+* the 2D potential (`potential3D: no`) no longer contains NaN (2.22 read outside the atom potential box);
+* bugs of the later C++ version 2.30 are fixed: no averaging of STEM images over TDS runs, crashes in TEM and
+  CBED mode, corrupted averaged CBED patterns with TDS, atom configuration files written in every TDS run,
+  file names longer than 32 characters;
+* new: GPU support, CIF input, NeXus/NXem output, multi-threading that gives the same result as one thread.
 
 ### abTEM scripts
 
@@ -93,7 +113,7 @@ Repository
 | `src/qstem_nomad/` | NOMAD plugin (dashboard) |
 | `tests/` | regression tests of stem3 (`tests/stem3`), tests of the Python package (`tests/python`) |
 | `third_party/` | pocketfft, VkFFT |
-| `legacy/` | the original MATLAB GUI |
+| `legacy/` | the original MATLAB GUI, the C version 2.22 of stem3 |
 | `docs/` | user manual |
 
 License

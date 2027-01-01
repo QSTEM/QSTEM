@@ -58,10 +58,12 @@ public:
 	// define a copy constructor to create new arrays
 	//WAVEFUNC( WAVEFUNC& other );
 
-	void WriteWave(const char *fileName, const char *comment="Wavefunction", 
+	void WriteWave(const char *fileName, const char *comment="wave function", 
 		std::vector<double>params = std::vector<double>());
 	void WriteDiffPat(const char *fileName, const char *comment="Diffraction Pattern",
 		std::vector<double>params = std::vector<double>());
+	/* diffpat holding a real-space image (e.g. |psi|^2), written with the real-space sampling */
+	void WriteIntensity(const char *fileName, const char *comment="Wave intensity");
 	void WriteAvgArray(const char *fileName, const char *comment="Average Array",
 		std::vector<double>params = std::vector<double>());
 

@@ -40,6 +40,7 @@ void interimWave(MULS *muls,WavePtr wave,int slice);
 bool gpuSlicesReady();
 void collectIntensityAt(MULS *muls, WavePtr wave, int t, int writeDiff);
 void storeDetectorSums(MULS *muls, int t, int px, int py, const double *sums);
+void markDetectorShadow(MULS *muls, float_tt **diffpat);
 void collectIntensity(MULS *muls, WavePtr wave, int slices);
 //void detectorCollect(MULS *muls, WavePtr wave);
 void saveSTEMImages(MULS *muls);

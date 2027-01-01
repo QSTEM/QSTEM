@@ -82,6 +82,15 @@ void WAVEFUNC::WriteDiffPat(const char *fileName, const char *comment,
 	m_imageIO->WriteRealImage((void**)diffpat, fileName);
 }
 
+void WAVEFUNC::WriteIntensity(const char *fileName, const char *comment)
+{
+	m_imageIO->SetComment(comment);
+	m_imageIO->SetResolution(resolutionX, resolutionY);
+	m_imageIO->SetParams(std::vector<double>());
+	m_imageIO->SetThickness(thickness);
+	m_imageIO->WriteRealImage((void**)diffpat, fileName);
+}
+
 void WAVEFUNC::WriteAvgArray(const char *fileName, const char *comment,
 	std::vector<double>params)
 {
