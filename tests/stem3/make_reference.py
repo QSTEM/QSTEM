@@ -4,7 +4,9 @@
 The C sources use the libraries of the QSTEM repository at commit 9b56882 ("Adapt libs to Christoph's latest
 changes as of version 2.22"); to build them, compile stem3.c, stemlib.c and stemutil.c as C++ together with
 those libraries.  For reproducible thermal displacements, fileio_fftw3.cpp must read the seed from the
-environment variable QSTEM_SEED, as in this repository.  The reference is computed on one CPU thread.
+environment variable QSTEM_SEED, as in this repository, and the shadow of the first detector, which version 2.22
+drew into the diffraction patterns of STEM mode (detectorCollect), is left out (environment variable
+QSTEM_NO_SHADOW in the test build), as in the current stem3.  The reference is computed on one CPU thread.
 
 usage: make_reference.py --stem3 path/to/stem3-2.22 [--work folder]
 """
@@ -25,7 +27,7 @@ def main():
     prepare(work)
     ref = {}
     for name, (mode, settings, files) in CASES.items():
-        d, _ = run(stem3, work, mode, "SrTiO3.cfg", name, (), {"OMP_NUM_THREADS": "1"}, settings)
+        d, _ = run(stem3, work, mode, "SrTiO3.cfg", name, (), {"OMP_NUM_THREADS": "1", "QSTEM_NO_SHADOW": "1"}, settings)
         for fn in files:
             ref[f"{name}/{fn}"] = read_img(os.path.join(d, fn))
     np.savez_compressed(os.path.join(HERE, "reference_v2.22.npz"), **ref)

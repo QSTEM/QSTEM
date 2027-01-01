@@ -98,6 +98,7 @@ class QstemConfig:
     Temperature: float = 300.0
     TDS: bool = False
     TDSruns: int = 30
+    writeTdsTrajectory: bool = False   # CFG file of the displaced atoms of every TDS run
     BeamTiltX: float = 0.0                # deg
     BeamTiltY: float = 0.0
     TiltBack: bool = False
@@ -206,6 +207,8 @@ def write_qsc(cfg: QstemConfig, file_name: Optional[str] = None) -> str:
     else:
         w("tds: no % do NOT include thermal diffuse scattering")
     w(f"temperature: {cfg.Temperature:f}\t% temperature in Kelvin ")
+    if cfg.writeTdsTrajectory:
+        w("write TDS trajectory: yes % CFG file of the displaced atoms of every TDS run")
     w(f"slice-thickness: {cfg.SliceThickness:f}  % slice thckness in A")
     w(f"slices: {int(cfg.Nslice)}\t\t% number of different slices per slab in z-direction")
     w("center slices: yes      % center slices" if cfg.CenterSlices else "center slices: no       % do not center slices")
@@ -374,6 +377,7 @@ def read_qsc(file_name: str, cfg: Optional[QstemConfig] = None) -> QstemConfig:
     cfg.TDS = p.get("tds", "no").startswith("y")
     cfg.Temperature = _num(p.get("temperature"), 300)
     cfg.TDSruns = int(_num(p.get("Runs for averaging"), 1))
+    cfg.writeTdsTrajectory = p.get("write TDS trajectory", "no").startswith("y")
     cube = p.get("Cube")
     if cube:
         v = [float(x) for x in re.findall(r"[-+0-9.eE]+", cube)[:3]]

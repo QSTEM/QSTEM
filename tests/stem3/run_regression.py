@@ -12,7 +12,7 @@ make_reference.py).  Also checks that
 Intentional differences to version 2.22, not covered by the references (see CHANGES in the README):
 thickness in the headers (2.22: one slice too small), pixel size of diffraction patterns, the final
 thickness when it is not a multiple of 'slices between outputs', waveIntensity.img (2.22: image.img),
-tilt back of wave.img, and the 2D potential (2.22: NaN).
+tilt back of wave.img, the 2D potential (2.22: NaN), and no detector shadow in the STEM diffraction patterns.
 
 usage: run_regression.py --stem3 path/to/stem3 [--work folder] [--opencl-cpu]
 """

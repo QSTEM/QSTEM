@@ -532,6 +532,18 @@ void make3DSlices(MULS *muls,int nlayer,char *fileName,atom *center) {
 		* Sort the atoms in z.
 		*********************************************************/
 		qsort(atoms,natom,sizeof(atom),atomCompare);
+		if (((*muls).cfgFile[0] == '\0') && muls->writeTdsTrajectory && muls->tds) {
+			/* 'write TDS trajectory': the displaced atoms of this TDS run */
+			const char *base = strrchr(muls->atomPosFile,'/');
+			const char *base2 = strrchr(muls->atomPosFile,'\\');
+			if (base2 > base) base = base2;
+			base = base ? base+1 : muls->atomPosFile;
+			sprintf(buf,"%s/%s",muls->folder,base);
+			char *ext = strrchr(buf,'.');
+			if (ext && (strchr(ext,'/') == NULL)) *ext = '\0';
+			sprintf(buf+strlen(buf),"_TDS_%d.cfg",muls->avgCount);
+			writeCFG(atoms,natom,buf,muls);
+		}
 		if ((*muls).cfgFile[0] != '\0') {
 			sprintf(buf,"%s/%s",muls->folder,muls->cfgFile);
 			// append the TDS run number
@@ -2560,37 +2572,6 @@ void interimWave(MULS *muls,WavePtr wave,int slice) {
 * muls->slices*muls->cellDiv/muls->outputInterval 
 * There are muls->detectorNum different detectors
 *******************************************************************/
-/* Writes the shadow of the first STEM detector into a diffraction pattern (origin in the centre), as
-   detectorCollect() of stem3 2.22 did for the diffraction patterns saved in STEM mode (diffAvg_ix_iy.img). */
-void markDetectorShadow(MULS *muls, float_tt **diffpat)
-{
-	int ix, iy, ixs, iys;
-	real k2;
-	if ((muls->mode != STEM) || (muls->detectorNum < 1) || muls->detectors.empty() || (diffpat == NULL)) return;
-	if (muls->kx2 == NULL || muls->ky2 == NULL) return;
-	DetectorPtr det = muls->detectors[0][0];
-	for (iy = muls->ny/2+1; iy < muls->ny; iy++) {
-		for (ix = iy; ix < muls->nx; ix++) {
-			k2 = muls->kx2[ix]+muls->ky2[iy];
-			if ((k2 >= det->k2Inside) && (k2 <= det->k2Outside)) {
-				ixs = (ix+(int)det->shiftX+muls->nx) % muls->nx;
-				iys = (iy+(int)det->shiftY+muls->ny) % muls->ny;
-				diffpat[(ixs+3*muls->nx/2) % muls->nx][(iys+3*muls->ny/2) % muls->ny] = 0.0;
-			}
-		}
-	}
-	for (iy = muls->ny/2-1; iy >= 0; iy--) {
-		for (ix = iy; ix >= 0; ix--) {
-			k2 = muls->kx2[ix]+muls->ky2[iy];
-			if ((k2 >= det->k2Inside) && (k2 <= det->k2Outside)) {
-				ixs = (ix+(int)det->shiftX+muls->nx) % muls->nx;
-				iys = (iy+(int)det->shiftY+muls->ny) % muls->ny;
-				diffpat[(ixs+3*muls->nx/2) % muls->nx][(iys+3*muls->ny/2) % muls->ny] = 0.0;
-			}
-		}
-	}
-}
-
 void collectIntensity(MULS *muls, WavePtr wave, int slice) 
 {
 	int tCount = (int)(ceil((double)((muls->slices * muls->cellDiv) / muls->outputInterval)));

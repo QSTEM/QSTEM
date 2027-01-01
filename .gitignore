@@ -59,3 +59,4 @@ build/
 __pycache__/
 *.egg-info/
 *.pyc
+regression_work/

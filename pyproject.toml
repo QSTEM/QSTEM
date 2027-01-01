@@ -29,6 +29,7 @@ classifiers = [
 images = ["pillow", "ncempy"]          # model builder: background images (tif/png/jpg, dm3/dm4)
 structures = ["pymatgen"]              # Materials Project: conventional standard cells
 nomad = ["nomad-lab>=1.3", "fastapi", "httpx", "websockets"]
+hpc = ["emingest @ git+https://github.com/christophys/EMingest.git", "paramiko>=3"]   # Start Simulation on a SLURM cluster
 test = ["pytest"]
 
 [project.urls]

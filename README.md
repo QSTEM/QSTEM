@@ -47,6 +47,21 @@ Materials Project cells).  In Jupyter: `from qstem.gui import QstemApp; QstemApp
 For the Materials Project search, get an API key at <https://materialsproject.org/api> and enter it in the search
 window or set `MP_API_KEY`.
 
+*Start Simulation* saves the configuration and opens a pop-up with two ways to run it:
+
+* **a) on this computer**: *Run in a terminal window* opens a terminal (Windows: `cmd`, macOS: Terminal, Linux:
+  the default terminal emulator) with `stem3 config.qsc` in the folder of the configuration; *Run here* shows
+  the output of stem3 in a window of the GUI.
+* **b) on a remote HPC server** (SLURM, over SSH; `pip install "qstem[hpc]"`, which adds
+  [EMingest](https://github.com/christophys/EMingest) and paramiko): enter the login node, user name, password
+  (and one-time code) and the SLURM settings (partition, GPU, account, modules, e-mail).  The configuration and
+  the model file are sent to `~/qstem_jobs/<job>`, stem3 is built there from this repository if it is not on the
+  `PATH`, and the job is submitted with `sbatch`.  *queue and log*, *cancel the job*, *fetch the results*
+  (into the folder of the configuration) and *delete data of the job* (only after all files were fetched
+  unchanged, compared by SHA-256).  Or *make the start command* and run it in a terminal on your computer with
+  your own ssh key.  Password and one-time code are used for the login only and never stored; the servers and
+  SLURM settings are remembered in the browser.
+
 ### stem3
 
 ```bash
@@ -82,13 +97,19 @@ displacements).  Intentional differences:
 * diffraction patterns have the pixel size 1/(N·Δx) in their headers (2.22: Δx or 1/a, depending on the file);
 * if the total number of slices is not a multiple of *slices between outputs*, the final thickness is written
   to its own files (`detector1.img`, `diff_N.img`); 2.22 averaged it into the last intermediate result;
-* |ψ|² of the exit wave in TEM mode is `waveIntensity.img` (as in 2.30; 2.22: `image.img`);
+* |ψ|² of the exit wave in TEM mode is `waveIntensity.img` or `waveIntensity.nxs`, depending on the output
+  format (as in 2.30; 2.22: `image.img`);
+* the STEM diffraction patterns contain no detector shadow (2.22 marked the detector areas in `diff_*.img`);
 * *Tilt back* multiplies `wave.img` by the correct phase (2.22 multiplied real and imaginary part separately);
+* box mode (`Cube:`) with an offset (`xOffset`, `yOffset`, `zOffset`) finds all unit cells that reach into the
+  box (2.22 applied the offset after rotating the corners of the cube and could miss atoms);
 * the 2D potential (`potential3D: no`) no longer contains NaN (2.22 read outside the atom potential box);
 * bugs of the later C++ version 2.30 are fixed: no averaging of STEM images over TDS runs, crashes in TEM and
   CBED mode, corrupted averaged CBED patterns with TDS, atom configuration files written in every TDS run,
   file names longer than 32 characters;
-* new: GPU support, CIF input, NeXus/NXem output, multi-threading that gives the same result as one thread.
+* new: GPU support, CIF input, NeXus/NXem output, multi-threading that gives the same result as one thread;
+* new: `write TDS trajectory: yes` (GUI: Advanced Settings) writes the displaced atoms of every TDS run as
+  `<model>_TDS_<run>.cfg` into the output folder.
 
 ### abTEM scripts
 

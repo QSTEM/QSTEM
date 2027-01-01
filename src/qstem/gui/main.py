@@ -383,15 +383,26 @@ class QstemApp:
 
     # ================================================================================================ run
     def pushbutton_RunStem3_Callback(self):
-        exe = find_stem3()
-        if exe is None:
-            self.message("stem3 was not found on this computer.\n\nSave the configuration (Save Config) and run it "
-                         "with stem3 on a computer where QSTEM is installed:\n    stem3 myconfig.qsc\n\nor export "
-                         "an abTEM script (menu: Export abTEM Script).", "Running stem3")
-            return
-        # save the current settings next to the last configuration, then start stem3 on it
+        """Start Simulation: saves the configuration, then a pop-up offers a) stem3 in a terminal window (or in the
+        log window of this GUI) and b) a remote HPC server (EMingest)."""
+        from .run_dialog import RunDialog
         path = self._path(self.cfg.configFile or "qstem.qsc")
         self.pushbutton_SaveConfigFile_Callback(path)
+        return RunDialog(self, path, find_stem3())
+
+    def hpc_panel(self):
+        """The HPC block (EMingest) of this GUI; ImportError if EMingest is not installed."""
+        if getattr(self, "_hpc", None) is None:
+            from .run_dialog import HpcRun
+            self._hpc = HpcRun(self)
+        return self._hpc
+
+    def run_stem3_here(self, path: str):
+        """stem3 on the configuration file, its output in a log window of this GUI."""
+        exe = find_stem3()
+        if exe is None:
+            self.message("stem3 was not found on this computer.", "Running stem3")
+            return
         from .windows import LogWindow
         log = LogWindow(self.desktop, f"stem3 {os.path.basename(path)}")
         cmd = [exe, os.path.basename(path)]

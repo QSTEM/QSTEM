@@ -25,6 +25,7 @@ class AdvancedSettings(FigPopup):
         f.set("checkbox_SaveTotalPotential", "Value", cfg.saveTotalPotential)
         f.set("edit_propProgInterval", "String", f"{cfg.propProgInterval:d}")
         f.set("edit_potProgInterval", "String", f"{cfg.potProgInterval:d}")
+        f.set("checkbox_TDStrajectory", "Value", cfg.writeTdsTrajectory)
 
     def pushbutton_Ok_Callback(self):
         f, c = self.fig, self.cfg
@@ -35,6 +36,7 @@ class AdvancedSettings(FigPopup):
         c.saveTotalPotential = bool(f.get("checkbox_SaveTotalPotential", "Value"))
         c.propProgInterval = int(math.floor(f.num("edit_propProgInterval", c.propProgInterval)))
         c.potProgInterval = int(math.floor(f.num("edit_potProgInterval", c.potProgInterval)))
+        c.writeTdsTrajectory = bool(f.get("checkbox_TDStrajectory", "Value"))
         self.close()
 
     def pushbutton_Cancel_Callback(self):

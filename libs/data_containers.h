@@ -273,6 +273,7 @@ public:
   int savePotential;
   int saveTotalPotential;
   int readPotential;
+  int writeTdsTrajectory;                  /* write the displaced atoms of every TDS run (CFG) */
   float_tt scanXStart,scanXStop,scanYStart,scanYStop;
   int scanXN,scanYN;
   float_tt intIntensity;

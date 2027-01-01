@@ -114,7 +114,14 @@ def session_dir(prefix="qstem_"):
 def make_app(cookies=None, headers=None, root_path=None, work_dir=None):
     api = first_reachable(api_candidates(headers, root_path))
     nomad = {"api": api, "public_api": public_api_url(headers, root_path), "token": nomad_token(cookies)}
-    return QstemApp(work_dir, restrict_to_work_dir=True, nomad=nomad)
+    app = QstemApp(work_dir, restrict_to_work_dir=True, nomad=nomad)
+    # HPC block (EMingest): a password may only be entered on a page loaded through https; the servers are
+    # remembered in the browser's cookies (never the password)
+    h = {str(k).lower(): v for k, v in dict(headers or {}).items()}
+    proto = str(h.get("x-forwarded-proto", "") or "").split(",")[0].strip().lower()
+    app.hpc_secure = proto == "https" or str(api or "").startswith("https")
+    app.cookies = cookies
+    return app
 
 
 @solara.component

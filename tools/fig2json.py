@@ -57,6 +57,23 @@ def walk(node):
     return out
 
 
+def patch_advanced_settings(tree):
+    """QSTEM 3: 'Write TDS trajectory' (CFG file of the displaced atoms of every TDS run) in Advanced Settings."""
+    tree["Position"][3] += 2.0
+    panel = next(c for c in tree["children"] if c.get("Tag") == "uipanel1")
+    panel["Position"][3] += 2.0
+    panel["children"] += [
+        {"type": "uicontrol", "Tag": "text_TDStrajectory", "Style": "text", "String": "Write TDS trajectory:",
+         "Position": [1.6, 14.1, 22.0, 1.153846153846154], "Units": "characters", "HorizontalAlignment": "left",
+         "TooltipString": "CFG file of the displaced atoms of every TDS run"},
+        {"type": "uicontrol", "Tag": "checkbox_TDStrajectory", "Style": "checkbox",
+         "Position": [28.0, 14.2, 3.8, 1.153846153846154], "Units": "characters"}]
+    return tree
+
+
+PATCHES = {"advancedSettings": patch_advanced_settings}
+
+
 def main(src, dst):
     os.makedirs(dst, exist_ok=True)
     for fn in sorted(os.listdir(src)):
@@ -65,6 +82,8 @@ def main(src, dst):
         m = sio.loadmat(os.path.join(src, fn), squeeze_me=True, struct_as_record=False)
         root = [v for k, v in m.items() if not k.startswith("__")][0]
         tree = walk(root)
+        if fn[:-4] in PATCHES:
+            tree = PATCHES[fn[:-4]](tree)
         with open(os.path.join(dst, fn[:-4] + ".json"), "w") as f:
             json.dump(tree, f, indent=1)
         print(fn, "->", fn[:-4] + ".json")

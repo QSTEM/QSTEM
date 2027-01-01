@@ -1055,6 +1055,13 @@ void readFile() {
 		sscanf(buf," %s",answer);
 		muls.readPotential = (tolower(answer[0]) == (int)'y');
 	}  
+	/* 'write TDS trajectory: yes': the displaced atoms of every TDS run as CFG file
+	   (<folder>/<model>_TDS_<run>.cfg, or <CFG-file>_<run>.cfg if a CFG file is given) */
+	muls.writeTdsTrajectory = 0;
+	if (readparam("write TDS trajectory:",buf,1)) {
+		sscanf(buf," %s",answer);
+		muls.writeTdsTrajectory = (tolower(answer[0]) == (int)'y');
+	}
 	muls.savePotential = 0;
 	if (readparam("save potential:",buf,1)) {
 		sscanf(buf," %s",answer);
@@ -2506,8 +2513,6 @@ void doSTEM() {
 				auto finishPixel = [&](WavePtr wave, int ix, int iy) {
 					if (pCount != picts-1) return;  /* only after the last slab */
 					sprintf(wave->avgName,"%s/diffAvg_%d_%d.img",muls.folder,ix,iy);
-					/* as detectorCollect() in version 2.22: the shadow of the first detector in the pattern */
-					markDetectorShadow(&muls, wave->diffpat);
 					if (muls.saveLevel > 0) {
 						if (muls.avgCount == 0) {
 							for (int ixa=0;ixa<muls.nx;ixa++) for (int iya=0;iya<muls.ny;iya++)

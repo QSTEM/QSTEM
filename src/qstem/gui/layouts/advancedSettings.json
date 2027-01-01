@@ -5,7 +5,7 @@
   131.20000000000002,
   27.076923076923084,
   43.80000000000001,
-  21.692307692307693
+  23.692307692307693
  ],
  "Units": "characters",
  "Name": "Advanced Settings",
@@ -35,7 +35,7 @@
     3.8000000000000003,
     4.615384615384616,
     36.2,
-    15.461538461538462
+    17.46153846153846
    ],
    "Units": "characters",
    "Title": "Advanced Settings",
@@ -251,6 +251,33 @@
      ],
      "Units": "characters",
      "HorizontalAlignment": "left"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text_TDStrajectory",
+     "Style": "text",
+     "String": "Write TDS trajectory:",
+     "Position": [
+      1.6,
+      14.1,
+      22.0,
+      1.153846153846154
+     ],
+     "Units": "characters",
+     "HorizontalAlignment": "left",
+     "TooltipString": "CFG file of the displaced atoms of every TDS run"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "checkbox_TDStrajectory",
+     "Style": "checkbox",
+     "Position": [
+      28.0,
+      14.2,
+      3.8,
+      1.153846153846154
+     ],
+     "Units": "characters"
     }
    ]
   }
