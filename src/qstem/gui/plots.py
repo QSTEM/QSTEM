@@ -125,7 +125,10 @@ class ImagePlot:
         ny, nx = img.shape
         x = np.arange(nx) if x is None else x
         y = np.arange(ny) if y is None else y
-        hm = go.Heatmap(z=img, x=x, y=y, colorscale="Greys_r" if cmap == "gray" else cmap, zmin=zmin, zmax=zmax,
+        z = img
+        if np.isnan(img).any():          # NaN (outside an aperture) does not survive the binary transfer: use gaps
+            z = np.where(np.isnan(img), None, img).tolist()
+        hm = go.Heatmap(z=z, x=x, y=y, colorscale="Greys_r" if cmap == "gray" else cmap, zmin=zmin, zmax=zmax,
                         showscale=self.colorbar,
                         hovertemplate=f"x=%{{x:.3g}} y=%{{y:.3g}}<br>value=%{{z:{hover_fmt}}}<extra></extra>")
         with self.widget.batch_update():

@@ -64,3 +64,33 @@ def test_model_builder(tmp_path):
     assert len(q.atomPos) == n - sel
     st = q.model_structure()
     assert st.natoms == n - sel
+
+
+def test_dialogs(tmp_path):
+    from qstem.gui.main import QstemApp
+    app = QstemApp(str(tmp_path))
+    app.load_model(os.path.join(DATA, "SrTiO3.cif"))
+    app.pushbutton_UpdateView_Callback()
+    app.pushbutton_ModelProperties_Callback()
+    app.pushbutton_show3Dmodel_Callback()
+    app.pushbutton_MoreAberrations_Callback()
+    ab = app.desktop.windows[-1]
+    ab.pushbutton_Test_Callback()
+    ab.pushbutton_ZoomIn_Callback()
+    app.pushbutton_Advanced_Callback()
+    from qstem.gui.dialogs import VirtualGoniometer
+    VirtualGoniometer(app.desktop, app.st.M)
+    from qstem.gui.search_window import SearchWindow
+    SearchWindow(app.desktop, app)
+    # slice thickness follows the model thickness
+    app.win.set("edit_NcellZ", "String", "10"); app.edit_NcellZ_Callback()
+    app.win.set("edit_Nslice", "String", "20"); app.edit_Nslice_Callback()
+    assert app.cfg.SliceThickness == pytest.approx(3.905 * 10 / 20, rel=1e-4)
+
+
+def test_showimage_stem_params(tmp_path):
+    from qstem.gui.showimage import ShowImage
+    d = np.random.default_rng(0).random((8, 8)).astype(np.float32)
+    imgio.write_image(imgio.Image(d, 10, 0.2, 0.2, [5.0, 0.01] + [0.0] * 64, "STEM image"), str(tmp_path / "detector1.img"))
+    s = ShowImage(Desktop(), str(tmp_path))
+    assert "5 runs" in s.fig.get("text_ImageProperties", "String")

@@ -91,6 +91,12 @@ def read_nxs(file_name: str) -> Image:
         cfgp = "/entry1/simulation/config"
         comment = _s(f[cfgp + "/description"][()]) if cfgp + "/description" in f else ""
         params = list(f[cfgp + "/image_parameters"][()]) if cfgp + "/image_parameters" in f else []
+        if not params and cfgp + "/number_of_averaged_runs" in f:
+            # STEM images: the parameters of the .img format (runs, relative error, <I^2> per pixel)
+            err = float(f[cfgp + "/relative_error"][()]) if cfgp + "/relative_error" in f else 0.0
+            params = [float(f[cfgp + "/number_of_averaged_runs"][()]), err]
+            if "intensity_squared_mean" in g:
+                params += list(np.asarray(g["intensity_squared_mean"][()]).T.ravel().astype(float))
         tpath = "/entry1/simulation/results/image1/thickness"
         t = float(f[tpath][()]) if tpath in f else 0.0
         return Image(data, t, step("axis_x"), step("axis_y"), params, comment, file_name)

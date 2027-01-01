@@ -446,12 +446,33 @@ class QstemApp:
         self.readAllFields()
         if self.st is None:
             return
-        M = self.st.M
-        Mrot = c.Mrot
+        M, Mrot = self.st.M, c.Mrot
         atom_pos = self.st.atom_pos()
         model_size = w.get("radiobutton_SuperCell", "Value") * c.NcellZ
         if w.get("radiobutton_Slab", "Value"):
             model_size = math.ceil(c.NcellZ / c.NsubSlabs)
+        rotation_center = self._update_box()
+        if c.modeNum == 0:
+            self._tem_window_from_box()
+        self._image_buttons()
+        front = bool(w.get("radiobutton_viewFront", "Value"))
+        coords = self._model_coords(atom_pos, M, Mrot, rotation_center, model_size, front)
+        if front and c.BoxMode:
+            if w.get("radiobutton_Slab", "Value"):
+                coords = coords[coords[:, 3] <= c.BoxZ / c.NsubSlabs]
+            elif w.get("radiobutton_UnitCell", "Value"):
+                coords = coords[coords[:, 3] <= M[2, 2]]
+        self.coords = coords
+        self._draw(coords, front)
+
+    def _update_box(self):
+        """Bounding box of the (tilted) super cell and the slice thickness that fills it (part of
+        pushbutton_UpdateView_Callback; also called when cells, tilts or slices change, so that the slice
+        thickness never refers to an old model size).  Returns the rotation centre."""
+        c = self.cfg
+        if self.st is None:
+            return None
+        M, Mrot = self.st.M, c.Mrot
         if not c.BoxMode:
             center = 0.5 * np.array([c.NcellX, c.NcellY, c.NcellZ], float)
             box = np.array([[0, 0, 0], [c.NcellX, 0, 0], [c.NcellX, c.NcellY, 0], [0, c.NcellY, 0],
@@ -469,19 +490,15 @@ class QstemApp:
             self.NcellPotOffset = np.zeros(3)
         self.boundingBox = box
         c.SliceThickness = (box[:, 2].max() - box[:, 2].min()) / c.NsliceTot
-        w.set("edit_SliceThickness", "String", f"{c.SliceThickness:.4f}")
-        if c.modeNum == 0:
-            self._tem_window_from_box()
-        self._image_buttons()
-        front = bool(w.get("radiobutton_viewFront", "Value"))
-        coords = self._model_coords(atom_pos, M, Mrot, rotation_center, model_size, front)
-        if front and c.BoxMode:
-            if w.get("radiobutton_Slab", "Value"):
-                coords = coords[coords[:, 3] <= c.BoxZ / c.NsubSlabs]
-            elif w.get("radiobutton_UnitCell", "Value"):
-                coords = coords[coords[:, 3] <= M[2, 2]]
-        self.coords = coords
-        self._draw(coords, front)
+        self.win.set("edit_SliceThickness", "String", f"{c.SliceThickness:.4f}")
+        return rotation_center
+
+    def _geometry_changed(self):
+        self.readAllFields()
+        self._update_box()
+
+    edit_NcellX_Callback = edit_NcellY_Callback = _geometry_changed
+    edit_TiltX_Callback = edit_TiltY_Callback = edit_TiltZ_Callback = _geometry_changed
 
     def _model_coords(self, atom_pos, M, Mrot, rotation_center, model_size, front):
         """Replicated, rotated atom coordinates [Z x y z B occ q] in angstrom (as in UpdateView)."""
@@ -729,10 +746,9 @@ class QstemApp:
         c.Nslice = max(1, int(math.floor(w.num("edit_Nslice", c.Nslice))))
         if w.get("radiobutton_Box", "Value"):
             c.SliceThickness = c.BoxZ / c.NsliceTot
-        elif self.boundingBox is not None:
-            c.SliceThickness = (self.boundingBox[:, 2].max() - self.boundingBox[:, 2].min()) / c.NsliceTot
         elif self.st is not None:
-            c.SliceThickness = self.st.M[2, 2] * c.NcellZ / c.NsliceTot
+            self.readAllFields()
+            self._update_box()
         w.set("text_NsliceTot", "String", f"(Total: {c.NsliceTot})")
         w.set("edit_SliceThickness", "String", f"{c.SliceThickness:.4f}")
 
@@ -750,6 +766,9 @@ class QstemApp:
         else:
             c.NcellZ = int(w.num("edit_NcellZ", c.NcellZ))
             c.SliceThickness = (self.st.M[2, 2] if self.st is not None else 1) * c.NcellZ / c.NsliceTot
+            if self.st is not None:
+                self.readAllFields()
+                self._update_box()
         w.set("edit_SliceThickness", "String", f"{c.SliceThickness:.4f}")
 
     def edit_HighVoltage_Callback(self):

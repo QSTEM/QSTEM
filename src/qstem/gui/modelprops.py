@@ -53,8 +53,8 @@ class ModelProperties(FigPopup):
             return
         self.a = app.coords.copy()  # [Z x y z B occ q] in angstrom, as shown in the main window
         bb = app.boundingBox
-        self.Mm = np.diag([bb[:, 0].ptp(), bb[:, 1].ptp(), bb[:, 2].ptp()])
-        self.fig.set("edit_thickness", "String", f"{0.1 * bb[:, 2].ptp():.3g}")
+        self.Mm = np.diag([np.ptp(bb[:, 0]), np.ptp(bb[:, 1]), np.ptp(bb[:, 2])])
+        self.fig.set("edit_thickness", "String", f"{0.1 * np.ptp(bb[:, 2]):.3g}")
         self.pushbutton_UpdateView_Callback()
 
     def pushbutton_LoadModel_Callback(self):

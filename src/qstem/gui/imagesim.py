@@ -477,6 +477,7 @@ class AberrationsTEM(Aberrations):
         self._layout, self._title = "aberrations_TEM", "More Aberration Coefficients"
         Aberrations.__init__(self, desktop, cfg, on_ok=None)
         self.fig.set("edit_Delta", "String", 0.1 * sim.Delta)
+        self.zoom_plots = [self.probe_plot]          # zoom the CTF, not the image
 
     def pushbutton_Test_Callback(self):
         """Update ->: the CTF with these coefficients."""

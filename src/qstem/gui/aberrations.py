@@ -192,7 +192,7 @@ class Aberrations(FigPopup):
         self.probe = probe
 
     def _zoom(self, factor):
-        for p in (self.probe_plot, self.phase_plot):
+        for p in getattr(self, "zoom_plots", None) or (self.probe_plot, self.phase_plot):
             fig = p.widget
             for ax in (fig.layout.xaxis, fig.layout.yaxis):
                 r = ax.range
