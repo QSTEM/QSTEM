@@ -1,0 +1,1455 @@
+{
+ "type": "figure",
+ "Tag": "figure1",
+ "Position": [
+  103.80000000000001,
+  9.076923076923077,
+  139.0,
+  52.53846153846154
+ ],
+ "Units": "characters",
+ "Name": "TEM Image Formation",
+ "Color": [
+  0.9411764705882353,
+  0.9411764705882353,
+  0.9411764705882353
+ ],
+ "children": [
+  {
+   "type": "uicontrol",
+   "Tag": "checkbox_Counts",
+   "Style": "checkbox",
+   "String": "Counts:",
+   "Position": [
+    0.48633093525179855,
+    0.5777126099706745,
+    0.12949640287769784,
+    0.03225806451612903
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_ImgCounts",
+   "Style": "edit",
+   "String": "1",
+   "Position": [
+    0.6287769784172662,
+    0.5791788856304986,
+    0.08776978417266187,
+    0.03225806451612903
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uitools.uibuttongroup",
+   "Tag": "uipanel3",
+   "Position": [
+    0.781294964028777,
+    0.5146627565982405,
+    0.1971223021582734,
+    0.09237536656891496
+   ],
+   "Title": "Spatial Coherence",
+   "children": [
+    {
+     "type": "uicontrol",
+     "Tag": "radiobutton_FluxPreserving",
+     "Style": "radiobutton",
+     "String": "Flux-preserving",
+     "Position": [
+      0.06766917293233082,
+      0.2,
+      0.7368421052631579,
+      0.33333333333333337
+     ],
+     "Units": "normalized"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "radiobutton_QuasiCoherent",
+     "Style": "radiobutton",
+     "String": "Quasi-coherent",
+     "Position": [
+      0.06766917293233082,
+      0.5333333333333333,
+      0.894736842105263,
+      0.35555555555555557
+     ],
+     "Units": "normalized",
+     "Value": 1.0
+    }
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "checkbox_IncludeHigherOrders",
+   "Style": "checkbox",
+   "String": "include",
+   "Position": [
+    0.9035971223021583,
+    0.1702127659574468,
+    0.07769784172661871,
+    0.022796352583586626
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text37",
+   "Style": "text",
+   "String": "pm",
+   "Position": [
+    0.8676258992805758,
+    0.11246200607902752,
+    0.0302158273381295,
+    0.03343465045592706
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text36",
+   "Style": "text",
+   "String": "pm",
+   "Position": [
+    0.7280575539568346,
+    0.11094224924012178,
+    0.0302158273381295,
+    0.03343465045592706
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text35",
+   "Style": "text",
+   "String": "\u00b0",
+   "Position": [
+    0.9741007194244606,
+    0.1185410334346507,
+    0.020143884892086336,
+    0.028875379939209727
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_Vibration_Angle",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    0.8935251798561151,
+    0.11702127659574486,
+    0.0877697841726619,
+    0.031914893617021274
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_Vibration_Axis2",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    0.7812949640287772,
+    0.11702127659574486,
+    0.0877697841726619,
+    0.031914893617021274
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_Vibration_Axis1",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    0.6287769784172662,
+    0.11398176291793335,
+    0.0877697841726619,
+    0.031914893617021274
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "checkbox_Vibration",
+   "Style": "checkbox",
+   "String": "Vibration:",
+   "Position": [
+    0.48633093525179866,
+    0.11398176291793335,
+    0.1323741007194245,
+    0.0303951367781155
+   ],
+   "Units": "normalized",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "pushbutton_moreAberrations",
+   "String": "higher orders",
+   "Position": [
+    0.7899280575539569,
+    0.1641337386018237,
+    0.10935251798561152,
+    0.034954407294832825
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "pushbutton_saveImg",
+   "String": "Save Img",
+   "Position": [
+    0.8762589928057554,
+    0.0424597364568082,
+    0.11366906474820145,
+    0.03513909224011713
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "pushbutton_SaveWave",
+   "String": "Save Wave",
+   "Position": [
+    0.7755395683453238,
+    0.041144690641591236,
+    0.09640287769784175,
+    0.03495440729483283
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "pushbutton_ThicknessDefocusSeries",
+   "String": "t-df Series",
+   "Position": [
+    0.8776978417266187,
+    0.005856515373352855,
+    0.11223021582733814,
+    0.036603221083455345
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "checkbox_Sampling",
+   "Style": "checkbox",
+   "String": "Sampling:",
+   "Position": [
+    0.485617858654253,
+    0.5151236592418764,
+    0.12892509521794332,
+    0.03172088210567161
+   ],
+   "Units": "normalized",
+   "Value": 1.0
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text34",
+   "Style": "text",
+   "String": "mrad",
+   "Position": [
+    0.8809881506559458,
+    0.45017137683502567,
+    0.05013753702920016,
+    0.03021036391016343
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_ObjApertureEdge",
+   "Style": "edit",
+   "String": "1",
+   "Position": [
+    0.7878755818874313,
+    0.45168189503053374,
+    0.08738256453660603,
+    0.03172088210567161
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "checkbox_ObjAperture",
+   "Style": "checkbox",
+   "String": "Obj. Aperture:",
+   "Position": [
+    0.485617858654253,
+    0.45168189503053324,
+    0.12892509521794332,
+    0.03172088210567161
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text33",
+   "Style": "text",
+   "String": "mrad",
+   "Position": [
+    0.7219805332204826,
+    0.45168189503053324,
+    0.05013753702920016,
+    0.03021036391016343
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_ObjApertureTheta",
+   "Style": "edit",
+   "String": "15",
+   "Position": [
+    0.6288679644519678,
+    0.4531924132260412,
+    0.08738256453660603,
+    0.03172088210567161
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text31",
+   "Style": "text",
+   "String": "Defocus step:",
+   "Position": [
+    0.502807871349979,
+    0.29156696630666706,
+    0.11603258569614897,
+    0.03172088210567161
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text30",
+   "Style": "text",
+   "String": "Images",
+   "Position": [
+    0.8809881506559458,
+    0.30063007547971643,
+    0.06589504866694876,
+    0.028699845714655253
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_DefCount",
+   "Style": "edit",
+   "String": "1",
+   "Position": [
+    0.7878755818874313,
+    0.29911955728420836,
+    0.08738256453660603,
+    0.03172088210567161
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text29",
+   "Style": "text",
+   "String": "nm",
+   "Position": [
+    0.7205480321625055,
+    0.2976090390886996,
+    0.044407532797291586,
+    0.03172088210567161
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_DefStep",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    0.6288679644519678,
+    0.2976090390886996,
+    0.08738256453660603,
+    0.03172088210567161
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "pushbutton_Scherzer",
+   "String": "Scherzer",
+   "Position": [
+    0.7893080829454087,
+    0.383708576232666,
+    0.08595006347862885,
+    0.03474191849668795
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "pushbutton_NewWindow",
+   "String": "new Window",
+   "Position": [
+    0.8748201438848922,
+    0.07759882869692533,
+    0.11510791366906475,
+    0.03513909224011713
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "pushbutton_FocSeries",
+   "String": "Foc. Series",
+   "Position": [
+    0.7755395683453238,
+    0.006190283346758401,
+    0.09640287769784175,
+    0.03495440729483283
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "textSamplingUnit",
+   "Style": "text",
+   "String": "nm",
+   "Position": [
+    0.7248455353364369,
+    0.5105921046553523,
+    0.03008252221752011,
+    0.03172088210567161
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text28",
+   "Style": "text",
+   "String": "Phase",
+   "Position": [
+    0.858068133728312,
+    0.815716780148003,
+    0.11603258569614897,
+    0.03172088210567161
+   ],
+   "Units": "normalized",
+   "HorizontalAlignment": "left",
+   "Visible": "off"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text27",
+   "Style": "text",
+   "String": "Amplitude",
+   "Position": [
+    0.858068133728312,
+    0.9365582357886569,
+    0.11603258569614897,
+    0.03172088210567161
+   ],
+   "Units": "normalized",
+   "HorizontalAlignment": "left",
+   "Visible": "off"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "listbox2",
+   "Style": "listbox",
+   "String": [
+    "Wave",
+    "Delta function",
+    "2 Delta functions"
+   ],
+   "Position": [
+    0.8423106220905632,
+    0.7552960523276766,
+    0.13179009733389763,
+    0.06193124601583505
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "Visible": "off",
+   "Value": 1.0
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "listbox1",
+   "Style": "listbox",
+   "String": [
+    "Wave",
+    "Delta function",
+    "2 Delta functions"
+   ],
+   "Position": [
+    0.8423106220905632,
+    0.8761375079683295,
+    0.13179009733389763,
+    0.06193124601583505
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "Visible": "off",
+   "Value": 1.0
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text26",
+   "Style": "text",
+   "String": "deg",
+   "Position": [
+    0.8795556495979686,
+    0.21604105653125882,
+    0.04154253068133728,
+    0.022657772932622576
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text25",
+   "Style": "text",
+   "String": "um",
+   "Position": [
+    0.7234130342784597,
+    0.20697794735820926,
+    0.04154253068133731,
+    0.03172088210567161
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit3foldAstigAngle",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    0.7878755818874313,
+    0.21302002014024243,
+    0.08738256453660603,
+    0.03021036391016343
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit3foldAstig",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    0.6288679644519678,
+    0.21302002014024204,
+    0.08738256453660603,
+    0.03172088210567161
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "checkbox3foldAstig",
+   "Style": "checkbox",
+   "String": "3-fold Astigm.:",
+   "Position": [
+    0.485617858654253,
+    0.21755157472676645,
+    0.13035759627592045,
+    0.0211472547371144
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text24",
+   "Style": "text",
+   "String": "deg",
+   "Position": [
+    0.8781231485399915,
+    0.2417198658548978,
+    0.044407532797291586,
+    0.03323140030117976
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "editComaAngle",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    0.7878755818874313,
+    0.2462514204414223,
+    0.08738256453660603,
+    0.03021036391016343
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "editAmorph",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    0.6288679644519678,
+    0.54533402315204,
+    0.08738256453660603,
+    0.03172088210567161
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text23",
+   "Style": "text",
+   "String": "Amorph:",
+   "Position": [
+    0.5050359712230216,
+    0.5439882697947214,
+    0.07482014388489208,
+    0.03225806451612903
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "editMaxPhase",
+   "Style": "edit",
+   "String": "1",
+   "Position": [
+    0.9210981802793061,
+    0.6797701425522673,
+    0.042975031739314426,
+    0.03172088210567161
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "Visible": "off"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text22",
+   "Style": "text",
+   "String": "Max Phase:",
+   "Position": [
+    0.8365806178586542,
+    0.6782596243567595,
+    0.08308506136267461,
+    0.03172088210567161
+   ],
+   "Units": "normalized",
+   "Visible": "off"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "editMinAmplitude",
+   "Style": "edit",
+   "String": "0.5",
+   "Position": [
+    0.9210981802793061,
+    0.7175330974399718,
+    0.04154253068133731,
+    0.03172088210567161
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "Visible": "off"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text21",
+   "Style": "text",
+   "String": "Min Ampl.:",
+   "Position": [
+    0.8394456199746085,
+    0.720554133830988,
+    0.0730575539568346,
+    0.024168291128130744
+   ],
+   "Units": "normalized",
+   "HorizontalAlignment": "left",
+   "Visible": "off"
+  },
+  {
+   "type": "uitools.uibuttongroup",
+   "Tag": "uipanel2",
+   "Position": [
+    0.26214769360981804,
+    0.039310427656802024,
+    0.21630765975454927,
+    0.06344176421134322
+   ],
+   "Title": "Upper Display",
+   "children": [
+    {
+     "type": "uicontrol",
+     "Tag": "radiobuttonCTF",
+     "Style": "radiobutton",
+     "String": "CTF",
+     "Position": [
+      0.5238095238095238,
+      0.23076923076923078,
+      0.38775510204081637,
+      0.576923076923077
+     ],
+     "Units": "normalized"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "radiobuttonWave",
+     "Style": "radiobutton",
+     "String": "Wave",
+     "Position": [
+      0.07482993197278913,
+      0.23076923076923078,
+      0.40136054421768713,
+      0.576923076923077
+     ],
+     "Units": "normalized",
+     "Value": 1.0
+    }
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "textComaUnit",
+   "Style": "text",
+   "String": "um",
+   "Position": [
+    0.7219805332204826,
+    0.23869882946388093,
+    0.044407532797291586,
+    0.03172088210567161
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "editComa",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    0.6288679644519678,
+    0.24625142044142181,
+    0.08738256453660603,
+    0.03172088210567161
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "checkboxComa",
+   "Style": "checkbox",
+   "String": "Coma:",
+   "Position": [
+    0.485617858654253,
+    0.24625142044142181,
+    0.14468260685569195,
+    0.03172088210567161
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "textTiltYUnit",
+   "Style": "text",
+   "String": "mrad",
+   "Position": [
+    0.8781231485399915,
+    0.41693997653384574,
+    0.044407532797291586,
+    0.03172088210567161
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "textTiltXUnit",
+   "Style": "text",
+   "String": "mrad",
+   "Position": [
+    0.7248455353364369,
+    0.41542945833833705,
+    0.044407532797291586,
+    0.03172088210567161
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "editTiltY",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    0.7878755818874313,
+    0.4184504947293537,
+    0.08738256453660603,
+    0.03172088210567161
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "editTiltX",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    0.6288679644519678,
+    0.4199610129248614,
+    0.08738256453660603,
+    0.03172088210567161
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "checkboxTilt",
+   "Style": "checkbox",
+   "String": "Beam Tilt:",
+   "Position": [
+    0.485617858654253,
+    0.41693997653384524,
+    0.14468260685569195,
+    0.03172088210567161
+   ],
+   "Units": "normalized",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "textAccVoltageUnit",
+   "Style": "text",
+   "String": "kV",
+   "Position": [
+    0.7294964028776979,
+    0.4908814589665653,
+    0.034532374100719423,
+    0.022796352583586626
+   ],
+   "Units": "normalized",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "editAccVoltage",
+   "Style": "edit",
+   "String": "300",
+   "Position": [
+    0.6288679644519678,
+    0.48340277713620483,
+    0.08738256453660603,
+    0.03172088210567161
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text15",
+   "Style": "text",
+   "String": "Acc. Voltage:",
+   "Position": [
+    0.5085378755818873,
+    0.48189225894069665,
+    0.10314007617435463,
+    0.03172088210567161
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "editSampling",
+   "Style": "edit",
+   "String": "0.1",
+   "Position": [
+    0.6288679644519678,
+    0.5136131410463681,
+    0.08738256453660603,
+    0.03172088210567161
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uitools.uibuttongroup",
+   "Tag": "uipanel1",
+   "Position": [
+    0.017190012695725777,
+    0.00910006374663927,
+    0.24066017774016088,
+    0.09818368270803116
+   ],
+   "Title": "Lower Display",
+   "children": [
+    {
+     "type": "uicontrol",
+     "Tag": "radiobutton_WavePhase",
+     "Style": "radiobutton",
+     "String": "Phase",
+     "Position": [
+      0.0426829268292683,
+      0.20408163265306126,
+      0.3109756097560977,
+      0.3061224489795918
+     ],
+     "Units": "normalized"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "radiobutton_WaveAmplitude",
+     "Style": "radiobutton",
+     "String": "Diffr. Pattern",
+     "Position": [
+      0.45731707317073184,
+      0.20408163265306126,
+      0.5,
+      0.3061224489795918
+     ],
+     "Units": "normalized"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "radiobuttonDiffractogram",
+     "Style": "radiobutton",
+     "String": "Diffractogram",
+     "Position": [
+      0.45731707317073184,
+      0.5918367346938775,
+      0.5365853658536587,
+      0.3061224489795919
+     ],
+     "Units": "normalized"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "radiobuttonImage",
+     "Style": "radiobutton",
+     "String": "Image",
+     "Position": [
+      0.0426829268292683,
+      0.5714285714285704,
+      0.3231707317073172,
+      0.3265306122448979
+     ],
+     "Units": "normalized",
+     "Value": 1.0
+    }
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "editSpiral",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    0.6287769784172662,
+    0.04559270516717343,
+    0.0877697841726619,
+    0.031914893617021274
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "Enable": "off"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "editPincushion",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    0.6287769784172662,
+    0.07750759878419472,
+    0.0877697841726619,
+    0.031914893617021274
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "Enable": "off"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "textConvAngleUnit",
+   "Style": "text",
+   "String": "mrad",
+   "Position": [
+    0.7248455353364369,
+    0.14655721953788248,
+    0.048705035971223026,
+    0.03172088210567161
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "editConvAngle",
+   "Style": "edit",
+   "String": "0.1",
+   "Position": [
+    0.6288679644519678,
+    0.151088774124407,
+    0.08738256453660603,
+    0.03172088210567161
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "textDeltaUnit",
+   "Style": "text",
+   "String": "nm",
+   "Position": [
+    0.7205480321625055,
+    0.1752570652525378,
+    0.042975031739314426,
+    0.03172088210567161
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "editDelta",
+   "Style": "edit",
+   "String": "3",
+   "Position": [
+    0.6288679644519678,
+    0.18129913803457035,
+    0.08738256453660603,
+    0.03172088210567161
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "editCurv1",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    0.6287769784172662,
+    0.01367781155015215,
+    0.0877697841726619,
+    0.031914893617021274
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "Enable": "off"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "textAstig2Unit",
+   "Style": "text",
+   "String": "deg",
+   "Position": [
+    0.8809881506559458,
+    0.33688251217191273,
+    0.03724502750740584,
+    0.022657772932622576
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "editAstig2",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    0.7878755818874313,
+    0.3308404393898799,
+    0.08738256453660603,
+    0.03172088210567161
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "textAstig1Unit",
+   "Style": "text",
+   "String": "nm",
+   "Position": [
+    0.7205480321625055,
+    0.3278194029988631,
+    0.044407532797291586,
+    0.03172088210567161
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "editAstig1",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    0.6288679644519678,
+    0.3278194029988631,
+    0.08738256453660603,
+    0.03172088210567161
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "textCsUnit",
+   "Style": "text",
+   "String": "mm",
+   "Position": [
+    0.7205480321625055,
+    0.3580297669090267,
+    0.044407532797291586,
+    0.03172088210567161
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "editCs",
+   "Style": "edit",
+   "String": "1.2",
+   "Position": [
+    0.6288679644519678,
+    0.3580297669090267,
+    0.08738256453660603,
+    0.03172088210567161
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "textDefocusUnit",
+   "Style": "text",
+   "String": "nm",
+   "Position": [
+    0.7205480321625055,
+    0.3867296126236817,
+    0.044407532797291586,
+    0.03172088210567161
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "editDefocus",
+   "Style": "edit",
+   "String": "-65.7",
+   "Position": [
+    0.6288679644519678,
+    0.3867296126236817,
+    0.08738256453660603,
+    0.03172088210567161
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "checkboxConvAngle",
+   "Style": "checkbox",
+   "String": "Conv. Angle:",
+   "Position": [
+    0.485617858654253,
+    0.14957825592889884,
+    0.14468260685569195,
+    0.03172088210567161
+   ],
+   "Units": "normalized",
+   "Value": 1.0
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "checkboxDelta",
+   "Style": "checkbox",
+   "String": "Focal Spread:",
+   "Position": [
+    0.485617858654253,
+    0.1782781016435541,
+    0.14468260685569195,
+    0.03172088210567161
+   ],
+   "Units": "normalized",
+   "Value": 1.0
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "pushbuttonUpdate",
+   "String": "Update",
+   "Position": [
+    0.7755395683453238,
+    0.07609909793642407,
+    0.09640287769784175,
+    0.03495440729483283
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "checkboxDefocus",
+   "Style": "checkbox",
+   "String": "Defocus",
+   "Position": [
+    0.485617858654253,
+    0.3852190944281738,
+    0.14468260685569195,
+    0.03172088210567161
+   ],
+   "Units": "normalized",
+   "Value": 1.0
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "checkboxSpiral",
+   "Style": "checkbox",
+   "String": "Spiral Dist.:",
+   "Position": [
+    0.48633093525179866,
+    0.044072948328267664,
+    0.14532374100719428,
+    0.031914893617021274
+   ],
+   "Units": "normalized",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "checkboxPincushion",
+   "Style": "checkbox",
+   "String": "Pincushion Dist.:",
+   "Position": [
+    0.48633093525179866,
+    0.07446808510638318,
+    0.14532374100719428,
+    0.031914893617021274
+   ],
+   "Units": "normalized",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "checkboxCs",
+   "Style": "checkbox",
+   "String": "Cs:",
+   "Position": [
+    0.485617858654253,
+    0.35500873051801024,
+    0.14468260685569195,
+    0.03172088210567161
+   ],
+   "Units": "normalized",
+   "HorizontalAlignment": "left",
+   "Value": 1.0
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "checkboxAstig",
+   "Style": "checkbox",
+   "String": "Astigmatism:",
+   "Position": [
+    0.485617858654253,
+    0.3247983666078466,
+    0.14468260685569195,
+    0.03172088210567161
+   ],
+   "Units": "normalized",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "checkboxCurv",
+   "Style": "checkbox",
+   "String": "Field Curvature:",
+   "Position": [
+    0.48633093525179866,
+    0.010638297872340597,
+    0.14532374100719428,
+    0.031914893617021274
+   ],
+   "Units": "normalized",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "axes",
+   "Tag": "axesImage",
+   "Position": [
+    0.08345323741007195,
+    0.1774193548387097,
+    0.34532374100719426,
+    0.33724340175953077
+   ],
+   "Color": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "axes",
+   "Tag": "axesPhase",
+   "Position": [
+    0.48633093525179855,
+    0.6319648093841642,
+    0.34532374100719426,
+    0.3357771260997067
+   ],
+   "Color": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "axes",
+   "Tag": "axesAmplitude",
+   "Position": [
+    0.08345323741007195,
+    0.6290322580645161,
+    0.3467625899280576,
+    0.3387096774193548
+   ],
+   "Color": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ ]
+}

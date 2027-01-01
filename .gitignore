@@ -55,3 +55,7 @@ CMakeCache.txt
 # but include the ones from any testing directory
 #    these are for the unit tests.
 !/tests/data/*.img
+build/
+__pycache__/
+*.egg-info/
+*.pyc

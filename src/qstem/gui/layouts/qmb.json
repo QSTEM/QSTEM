@@ -1,0 +1,1010 @@
+{
+ "type": "figure",
+ "Tag": "figure1",
+ "Position": [
+  103.80000000000001,
+  11.076923076923077,
+  213.8,
+  50.38461538461539
+ ],
+ "Units": "characters",
+ "Name": "QSTEM Model Builder",
+ "Color": [
+  0.9411764705882353,
+  0.9411764705882353,
+  0.9411764705882353
+ ],
+ "children": [
+  {
+   "type": "uicontrol",
+   "Tag": "pushbutton_WarpPositions",
+   "String": "Warp Positions",
+   "Position": [
+    0.5696913002806362,
+    0.006106870229007634,
+    0.1047708138447147,
+    0.0366412213740458
+   ],
+   "Units": "normalized",
+   "Visible": "off"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_BoxY",
+   "Style": "edit",
+   "String": "100",
+   "Position": [
+    0.8942937324602434,
+    0.835114503816794,
+    0.03928905519176801,
+    0.03206106870229008
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_BoxX",
+   "Style": "edit",
+   "String": "100",
+   "Position": [
+    0.8269410664172123,
+    0.835114503816794,
+    0.04583723105706268,
+    0.03206106870229008
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text15",
+   "Style": "text",
+   "String": "Box Size (A):",
+   "Position": [
+    0.7390084190832553,
+    0.8381679389312978,
+    0.06641721234798878,
+    0.02290076335877863
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uipanel",
+   "Tag": "uipanel4",
+   "Position": [
+    0.7277829747427503,
+    0.4091603053435115,
+    0.25444340505144997,
+    0.29160305343511456
+   ],
+   "Title": "Create Model",
+   "children": [
+    {
+     "type": "uicontrol",
+     "Tag": "pushbutton_BoundaryAll",
+     "String": "all",
+     "Position": [
+      0.8395522388059701,
+      0.8563218390804599,
+      0.14925373134328357,
+      0.13218390804597704
+     ],
+     "Units": "normalized"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "checkbox_showLines",
+     "Style": "checkbox",
+     "String": "Show Boundaries",
+     "Position": [
+      0.5186567164179104,
+      0.09770114942528736,
+      0.4104477611940298,
+      0.08620689655172416
+     ],
+     "Units": "normalized",
+     "Value": 1.0
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_AtomSize",
+     "Style": "edit",
+     "String": "15",
+     "Position": [
+      0.30223880597014924,
+      0.08620689655172382,
+      0.1828358208955224,
+      0.1206896551724138
+     ],
+     "Units": "normalized",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text6",
+     "Style": "text",
+     "String": "Atom Size:",
+     "Position": [
+      0.06716417910447761,
+      0.10344827586206898,
+      0.19776119402985076,
+      0.08620689655172416
+     ],
+     "Units": "normalized"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "pushbutton_Zone",
+     "String": "Zone Axis",
+     "Position": [
+      0.7052238805970149,
+      0.22413793103448235,
+      0.22388059701492535,
+      0.14942528735632185
+     ],
+     "Units": "normalized"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "pushbutton_UpdateGrains",
+     "String": "Update",
+     "Position": [
+      0.7611940298507465,
+      0.6896551724137933,
+      0.22388059701492535,
+      0.13218390804597704
+     ],
+     "Units": "normalized"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_maxZ",
+     "Style": "edit",
+     "String": "10",
+     "Position": [
+      0.5111940298507462,
+      0.24137931034482712,
+      0.1828358208955224,
+      0.1206896551724138
+     ],
+     "Units": "normalized",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_minZ",
+     "Style": "edit",
+     "String": "0",
+     "Position": [
+      0.30223880597014924,
+      0.2471264367816062,
+      0.1828358208955224,
+      0.1206896551724138
+     ],
+     "Units": "normalized",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text13",
+     "Style": "text",
+     "String": "Z-range (A):",
+     "Position": [
+      0.05597014925373134,
+      0.23563218390804605,
+      0.23880597014925373,
+      0.09770114942528736
+     ],
+     "Units": "normalized",
+     "HorizontalAlignment": "left"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_OffsetZ",
+     "Style": "edit",
+     "String": "0",
+     "Position": [
+      0.7164179104477613,
+      0.3793103448275832,
+      0.1828358208955224,
+      0.1206896551724138
+     ],
+     "Units": "normalized",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_OffsetY",
+     "Style": "edit",
+     "String": "0",
+     "Position": [
+      0.5074626865671642,
+      0.3793103448275832,
+      0.1828358208955224,
+      0.1206896551724138
+     ],
+     "Units": "normalized",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_OffsetX",
+     "Style": "edit",
+     "String": "0",
+     "Position": [
+      0.29850746268656714,
+      0.3793103448275832,
+      0.1828358208955224,
+      0.1206896551724138
+     ],
+     "Units": "normalized",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_TiltZ",
+     "Style": "edit",
+     "String": "0",
+     "Position": [
+      0.7164179104477613,
+      0.5172413793103428,
+      0.1828358208955224,
+      0.1206896551724138
+     ],
+     "Units": "normalized",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_TiltY",
+     "Style": "edit",
+     "String": "0",
+     "Position": [
+      0.5074626865671642,
+      0.5172413793103428,
+      0.1828358208955224,
+      0.1206896551724138
+     ],
+     "Units": "normalized",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_TiltX",
+     "Style": "edit",
+     "String": "0",
+     "Position": [
+      0.29850746268656714,
+      0.5172413793103428,
+      0.1828358208955224,
+      0.1206896551724138
+     ],
+     "Units": "normalized",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text12",
+     "Style": "text",
+     "String": "Offset (A):",
+     "Position": [
+      0.06343283582089553,
+      0.3965517241379293,
+      0.2052238805970149,
+      0.08620689655172416
+     ],
+     "Units": "normalized",
+     "HorizontalAlignment": "left"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text11",
+     "Style": "text",
+     "String": "Tilt (\u00b0):",
+     "Position": [
+      0.05597014925373134,
+      0.5229885057471242,
+      0.19776119402985076,
+      0.08620689655172416
+     ],
+     "Units": "normalized",
+     "HorizontalAlignment": "left"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "pushbutton_LoadStructure",
+     "String": "Load Structure",
+     "Position": [
+      0.3992537313432837,
+      0.6896551724137933,
+      0.34701492537313433,
+      0.13218390804597704
+     ],
+     "Units": "normalized"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_CFGName",
+     "Style": "edit",
+     "String": ".cfg",
+     "Position": [
+      0.06343283582089553,
+      0.7011494252873555,
+      0.30970149253731344,
+      0.10344827586206898
+     ],
+     "Units": "normalized",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "pushbutton_Boundaries",
+     "String": "Define Boundaries",
+     "Position": [
+      0.40298507462686567,
+      0.8563218390804599,
+      0.4216417910447761,
+      0.13218390804597704
+     ],
+     "Units": "normalized"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_GrainIndex",
+     "Style": "edit",
+     "String": "1",
+     "Position": [
+      0.22014925373134328,
+      0.8563218390804596,
+      0.14925373134328357,
+      0.09770114942528736
+     ],
+     "Units": "normalized",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text10",
+     "Style": "text",
+     "String": "Grain:",
+     "Position": [
+      0.04477611940298508,
+      0.8620689655172407,
+      0.12313432835820895,
+      0.08620689655172416
+     ],
+     "Units": "normalized"
+    }
+   ]
+  },
+  {
+   "type": "axes",
+   "Tag": "axes1",
+   "Position": [
+    0.04583723105706268,
+    0.08244274809160307,
+    0.655753040224509,
+    0.8763358778625955
+   ],
+   "Color": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uipanel",
+   "Tag": "uipanel2",
+   "Position": [
+    0.7287184284377923,
+    0.01984732824427481,
+    0.25350795135640786,
+    0.38320610687022905
+   ],
+   "Title": "Model Tuning",
+   "children": [
+    {
+     "type": "uicontrol",
+     "Tag": "pushbutton_SelectPolygon",
+     "String": "Polygonal Selection",
+     "Position": [
+      0.07116104868913858,
+      0.3247863247863253,
+      0.8689138576779027,
+      0.0940170940170941
+     ],
+     "Units": "normalized"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_Zsublattice",
+     "Style": "edit",
+     "String": "0",
+     "Position": [
+      0.5655430711610487,
+      0.12820512820512833,
+      0.19101123595505623,
+      0.0940170940170941
+     ],
+     "Units": "normalized",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "checkbox_Sublattice",
+     "Style": "checkbox",
+     "String": "Select Sublattice,  Z =",
+     "Position": [
+      0.06741573033707865,
+      0.12820512820512833,
+      0.5131086142322098,
+      0.09829059829059836
+     ],
+     "Units": "normalized"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "checkbox_ShowWarpPoints",
+     "Style": "checkbox",
+     "String": "display warp mesh",
+     "Position": [
+      0.07116104868913858,
+      0.764957264957265,
+      0.456928838951311,
+      0.09829059829059836
+     ],
+     "Units": "normalized"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_PointY",
+     "Style": "edit",
+     "String": "1",
+     "Position": [
+      0.41198501872659177,
+      0.6581196581196588,
+      0.12359550561797752,
+      0.0940170940170941
+     ],
+     "Units": "normalized",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "pushbutton_Export",
+     "String": "Export XYZ",
+     "Position": [
+      0.5617977528089888,
+      0.03418803418803396,
+      0.3895131086142322,
+      0.09829059829059836
+     ],
+     "Units": "normalized"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_PointX",
+     "Style": "edit",
+     "String": "1",
+     "Position": [
+      0.2696629213483146,
+      0.6623931623931628,
+      0.12359550561797752,
+      0.0940170940170941
+     ],
+     "Units": "normalized",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text8",
+     "Style": "text",
+     "String": "Point:",
+     "Position": [
+      0.07116104868913858,
+      0.6752136752136751,
+      0.1348314606741573,
+      0.06410256410256411
+     ],
+     "Units": "normalized",
+     "HorizontalAlignment": "left"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "pushbutton_ForgetSelection",
+     "String": "Forget Selection",
+     "Position": [
+      0.5580524344569289,
+      0.22649572649572636,
+      0.39325842696629215,
+      0.09829059829059836
+     ],
+     "Units": "normalized"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "pushbutton_SaveModel",
+     "String": "Save Model",
+     "Position": [
+      0.07116104868913858,
+      0.03418803418803372,
+      0.4606741573033708,
+      0.09829059829059836
+     ],
+     "Units": "normalized"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "pushbutton_DeleteColumn",
+     "String": "Delete Selection",
+     "Position": [
+      0.07116104868913858,
+      0.22649572649572636,
+      0.4606741573033708,
+      0.09829059829059836
+     ],
+     "Units": "normalized"
+    },
+    {
+     "type": "uitools.uibuttongroup",
+     "Tag": "uipanel3",
+     "Position": [
+      0.06741573033707865,
+      0.41025641025641046,
+      0.4756554307116106,
+      0.22222222222222227
+     ],
+     "Title": "Action",
+     "children": [
+      {
+       "type": "uicontrol",
+       "Tag": "radiobutton_Shift",
+       "Style": "radiobutton",
+       "String": "Shift",
+       "Position": [
+        0.5121951219512195,
+        0.34285714285714286,
+        0.39024390243902546,
+        0.4285714285714286
+       ],
+       "Units": "normalized",
+       "Value": 1.0
+      },
+      {
+       "type": "uicontrol",
+       "Tag": "radiobutton_Warp",
+       "Style": "radiobutton",
+       "String": "Warp",
+       "Position": [
+        0.07317073170731714,
+        0.34285714285714286,
+        0.37398373983739863,
+        0.4285714285714286
+       ],
+       "Units": "normalized"
+      }
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "pushbutton_left",
+     "String": "<",
+     "Position": [
+      0.6329588014981274,
+      0.534188034188034,
+      0.11235955056179775,
+      0.09829059829059836
+     ],
+     "Units": "normalized"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "pushbutton_down",
+     "String": "v",
+     "Position": [
+      0.7490636704119851,
+      0.4273504273504275,
+      0.11235955056179775,
+      0.09829059829059836
+     ],
+     "Units": "normalized"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "pushbutton_right",
+     "String": ">",
+     "Position": [
+      0.8651685393258428,
+      0.534188034188034,
+      0.11235955056179775,
+      0.09829059829059836
+     ],
+     "Units": "normalized"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "pushbutton_up",
+     "String": "^",
+     "Position": [
+      0.7453183520599254,
+      0.6410256410256411,
+      0.11235955056179775,
+      0.09829059829059836
+     ],
+     "Units": "normalized"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_Distance",
+     "Style": "edit",
+     "String": "1",
+     "Position": [
+      0.7490636704119851,
+      0.5427350427350427,
+      0.10486891385767795,
+      0.08974358974358984
+     ],
+     "Units": "normalized",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_warpNy",
+     "Style": "edit",
+     "String": "4",
+     "Position": [
+      0.7790262172284644,
+      0.7777777777777776,
+      0.16479400749063675,
+      0.08974358974358984
+     ],
+     "Units": "normalized",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_WarpNx",
+     "Style": "edit",
+     "String": "4",
+     "Position": [
+      0.5842696629213484,
+      0.7735042735042733,
+      0.16853932584269662,
+      0.08974358974358984
+     ],
+     "Units": "normalized",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "pushbutton_UpdateModel",
+     "String": "Update",
+     "Position": [
+      0.5243445692883896,
+      0.8803418803418809,
+      0.4269662921348315,
+      0.09829059829059836
+     ],
+     "Units": "normalized"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "pushbutton_LoadModel",
+     "String": "Load Model",
+     "Position": [
+      0.033707865168539325,
+      0.8760683760683767,
+      0.42322097378277157,
+      0.09829059829059836
+     ],
+     "Units": "normalized"
+    }
+   ]
+  },
+  {
+   "type": "uipanel",
+   "Tag": "uipanel1",
+   "Position": [
+    0.7268475210477081,
+    0.7083969465648855,
+    0.255378858746492,
+    0.27022900763358787
+   ],
+   "Title": "Background Image",
+   "children": [
+    {
+     "type": "uicontrol",
+     "Tag": "pushbutton_AutoSize",
+     "String": "auto",
+     "Position": [
+      0.8327137546468404,
+      0.50625,
+      0.14869888475836432,
+      0.14375000000000004
+     ],
+     "Units": "normalized"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_LimHigh",
+     "Style": "edit",
+     "String": "0.1",
+     "Position": [
+      0.6617100371747212,
+      0.08125,
+      0.18215613382899631,
+      0.13125
+     ],
+     "Units": "normalized",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_LimLow",
+     "Style": "edit",
+     "String": "0",
+     "Position": [
+      0.3940520446096655,
+      0.07500000000000001,
+      0.18215613382899631,
+      0.13125
+     ],
+     "Units": "normalized",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text7",
+     "Style": "text",
+     "String": "Contrast:",
+     "Position": [
+      0.04089219330855019,
+      0.09375000000000001,
+      0.19702602230483274,
+      0.09375000000000001
+     ],
+     "Units": "normalized",
+     "HorizontalAlignment": "left"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_ImageOffsetY",
+     "Style": "edit",
+     "String": "0",
+     "Position": [
+      0.6617100371747212,
+      0.23750000000000002,
+      0.16356877323420077,
+      0.13125
+     ],
+     "Units": "normalized",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_ImageOffsetX",
+     "Style": "edit",
+     "String": "0",
+     "Position": [
+      0.3940520446096655,
+      0.23750000000000002,
+      0.18215613382899631,
+      0.13125
+     ],
+     "Units": "normalized",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text3",
+     "Style": "text",
+     "String": "Offset (A):",
+     "Position": [
+      0.044609665427509305,
+      0.2562500000000001,
+      0.20446096654275095,
+      0.09375000000000001
+     ],
+     "Units": "normalized"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_ImageRotation",
+     "Style": "edit",
+     "String": "0",
+     "Position": [
+      0.3940520446096655,
+      0.37500000000000006,
+      0.19330855018587362,
+      0.13125
+     ],
+     "Units": "normalized",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text2",
+     "Style": "text",
+     "String": "Rotation (deg):",
+     "Position": [
+      0.044609665427509305,
+      0.38125000000000003,
+      0.27509293680297403,
+      0.1
+     ],
+     "Units": "normalized"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_ImageDy",
+     "Style": "edit",
+     "String": "0.1",
+     "Position": [
+      0.6617100371747212,
+      0.6562499999999993,
+      0.15613382899628253,
+      0.13125
+     ],
+     "Units": "normalized",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_ImageDx",
+     "Style": "edit",
+     "String": "0.1",
+     "Position": [
+      0.3940520446096655,
+      0.6562499999999993,
+      0.18215613382899631,
+      0.13125
+     ],
+     "Units": "normalized",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text1",
+     "Style": "text",
+     "String": "Pixel Size (A):",
+     "Position": [
+      0.044609665427509305,
+      0.6687499999999996,
+      0.26394052044609667,
+      0.09375000000000001
+     ],
+     "Units": "normalized"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "pushbutton_Redraw",
+     "String": "Redraw",
+     "Position": [
+      0.5204460966542751,
+      0.8187499999999995,
+      0.4237918215613383,
+      0.14375000000000004
+     ],
+     "Units": "normalized"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "pushbutton_LoadImage",
+     "String": "Load Image",
+     "Position": [
+      0.033457249070631974,
+      0.8124999999999993,
+      0.4200743494423792,
+      0.14375000000000004
+     ],
+     "Units": "normalized"
+    }
+   ]
+  }
+ ]
+}

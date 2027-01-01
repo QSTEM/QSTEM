@@ -1,0 +1,171 @@
+{
+ "type": "figure",
+ "Tag": "figure1",
+ "Position": [
+  103.80000000000001,
+  48.38461538461539,
+  42.0,
+  13.076923076923078
+ ],
+ "Units": "characters",
+ "Name": "DisplacementParams",
+ "Color": [
+  0.9411764705882353,
+  0.9411764705882353,
+  0.9411764705882353
+ ],
+ "children": [
+  {
+   "type": "uicontrol",
+   "Tag": "text4",
+   "Style": "text",
+   "String": "Max. neighbors:",
+   "Position": [
+    1.4000000000000037,
+    5.384615384615396,
+    28.400000000000002,
+    1.153846153846154
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_Nneighbors",
+   "Style": "edit",
+   "String": "4",
+   "Position": [
+    29.8,
+    5.384615384615396,
+    10.200000000000003,
+    1.3076923076923077
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "pushbutton_Export",
+   "String": "Export Vector Map",
+   "Position": [
+    2.2,
+    0.07692307692307693,
+    37.6,
+    1.692307692307693
+   ],
+   "Units": "characters"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "pushbutton_Compute",
+   "String": "Display Vector Map",
+   "Position": [
+    1.8,
+    2.153846153846154,
+    38.0,
+    1.692307692307693
+   ],
+   "Units": "characters"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text3",
+   "Style": "text",
+   "String": "Radius (A):",
+   "Position": [
+    1.4000000000000001,
+    7.15384615384616,
+    28.400000000000002,
+    1.153846153846154
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_Radius",
+   "Style": "edit",
+   "String": "4",
+   "Position": [
+    29.8,
+    7.15384615384616,
+    10.200000000000003,
+    1.3076923076923077
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_Ztarget",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    29.8,
+    8.92307692307693,
+    10.200000000000003,
+    1.3076923076923077
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_Zreference",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    29.8,
+    11.076923076923093,
+    10.200000000000003,
+    1.3076923076923077
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text2",
+   "Style": "text",
+   "String": "Target species,  Z = ",
+   "Position": [
+    1.4000000000000001,
+    9.00000000000001,
+    28.400000000000002,
+    1.153846153846154
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text1",
+   "Style": "text",
+   "String": "Reference species,  Z = ",
+   "Position": [
+    1.4000000000000001,
+    11.15384615384617,
+    28.400000000000002,
+    1.153846153846154
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  }
+ ]
+}

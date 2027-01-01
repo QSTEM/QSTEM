@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qstem"
+version = "3.0.0"
+description = "QSTEM: multislice simulation of STEM, TEM and CBED images - GUI, configuration files for stem3, abTEM scripts"
+readme = "README.md"
+license = { text = "GPL-3.0-or-later" }
+authors = [{ name = "Christoph T. Koch" }]
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.21",
+    "scipy>=1.7",
+    "h5py>=3.0",
+    "ipywidgets>=8.0",
+    "plotly>=6.0",
+    "anywidget>=0.9",
+    "solara>=1.30",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+
+[project.optional-dependencies]
+images = ["pillow", "ncempy"]          # model builder: background images (tif/png/jpg, dm3/dm4)
+structures = ["pymatgen"]              # Materials Project: conventional standard cells
+nomad = ["nomad-lab>=1.3", "fastapi", "httpx", "websockets"]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/christophys/QSTEM"
+Documentation = "https://github.com/christophys/QSTEM/blob/master/docs/QSTEM_User_Manual.pdf"
+
+[project.scripts]
+qstem-gui = "qstem.gui.main:main"
+qstem-abtem = "qstem.cli:abtem_main"
+
+[project.entry-points.'nomad.plugin']
+qstem_dashboard = "qstem_nomad.dashboards:qstem_dashboard"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"qstem.gui" = ["layouts/*.json"]
+"qstem" = ["bin/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/python"]

@@ -1,0 +1,325 @@
+{
+ "type": "figure",
+ "Tag": "figure1",
+ "Position": [
+  103.80000000000001,
+  40.23076923076927,
+  54.400000000000006,
+  21.230769230769237
+ ],
+ "Units": "characters",
+ "Name": "scaleSTEMImage",
+ "Color": [
+  0.9411764705882353,
+  0.9411764705882353,
+  0.9411764705882353
+ ],
+ "children": [
+  {
+   "type": "uicontrol",
+   "Tag": "text_scale",
+   "Style": "text",
+   "String": "Incident electrons per pixel: 1",
+   "Position": [
+    4.2,
+    4.615384615384616,
+    47.80000000000001,
+    1.153846153846154
+   ],
+   "Units": "characters"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text12",
+   "Style": "text",
+   "String": "kV",
+   "Position": [
+    40.80000000000001,
+    8.923076923076923,
+    10.600000000000001,
+    1.153846153846154
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_HighVoltage",
+   "Style": "edit",
+   "String": "200",
+   "Position": [
+    25.0,
+    8.692307692307693,
+    14.600000000000001,
+    1.4615384615384617
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text11",
+   "Style": "text",
+   "String": "High Voltage:",
+   "Position": [
+    3.8000000000000003,
+    8.76923076923077,
+    12.8,
+    1.153846153846154
+   ],
+   "Units": "characters"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "checkbox_AddNoise",
+   "Style": "checkbox",
+   "String": "Add Poisson Noise",
+   "Position": [
+    25.0,
+    6.846153846153847,
+    22.8,
+    1.2307692307692308
+   ],
+   "Units": "characters"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text10",
+   "Style": "text",
+   "String": "A",
+   "Position": [
+    41.0,
+    10.999999999999998,
+    10.600000000000001,
+    1.153846153846154
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text9",
+   "Style": "text",
+   "String": "mrad",
+   "Position": [
+    41.0,
+    13.076923076923073,
+    10.600000000000001,
+    1.153846153846154
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_SourceSize",
+   "Style": "edit",
+   "String": "0.5",
+   "Position": [
+    25.200000000000003,
+    10.769230769230765,
+    14.600000000000001,
+    1.4615384615384617
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "Enable": "off"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text8",
+   "Style": "text",
+   "String": "Source size:",
+   "Position": [
+    4.0,
+    10.846153846153845,
+    12.8,
+    1.153846153846154
+   ],
+   "Units": "characters"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_alpha",
+   "Style": "edit",
+   "String": "20",
+   "Position": [
+    25.200000000000003,
+    12.92307692307692,
+    14.600000000000001,
+    1.4615384615384617
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text7",
+   "Style": "text",
+   "String": "Convergence angle:",
+   "Position": [
+    4.0,
+    13.076923076923073,
+    20.200000000000003,
+    1.153846153846154
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text6",
+   "Style": "text",
+   "String": "\u00b5s",
+   "Position": [
+    41.0,
+    15.153846153846157,
+    7.800000000000001,
+    1.153846153846154
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_DwellTime",
+   "Style": "edit",
+   "String": "1",
+   "Position": [
+    25.200000000000003,
+    15.076923076923073,
+    14.600000000000001,
+    1.4615384615384617
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text5",
+   "Style": "text",
+   "String": "Dwell time:",
+   "Position": [
+    4.0,
+    15.307692307692308,
+    10.600000000000001,
+    1.153846153846154
+   ],
+   "Units": "characters"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text4",
+   "Style": "text",
+   "String": "2",
+   "Position": [
+    49.6,
+    18.0,
+    1.6,
+    1.153846153846154
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text3",
+   "Style": "text",
+   "String": "8",
+   "Position": [
+    43.400000000000006,
+    17.923076923076927,
+    1.6,
+    1.153846153846154
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text2",
+   "Style": "text",
+   "String": "10  A/cm  sr",
+   "Position": [
+    41.0,
+    17.230769230769237,
+    14.8,
+    1.3076923076923077
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_Brightness",
+   "Style": "edit",
+   "String": "5",
+   "Position": [
+    25.200000000000003,
+    17.230769230769237,
+    14.8,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text1",
+   "Style": "text",
+   "String": "Source brightness:",
+   "Position": [
+    4.0,
+    17.53846153846154,
+    19.200000000000003,
+    1.153846153846154
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "pushbutton_Save",
+   "String": "Save Image",
+   "Position": [
+    3.8000000000000003,
+    0.23076923076923078,
+    48.6,
+    1.7692307692307696
+   ],
+   "Units": "characters"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "pushbutton_Display",
+   "String": "Display Image",
+   "Position": [
+    3.8000000000000003,
+    2.538461538461539,
+    48.6,
+    1.7692307692307696
+   ],
+   "Units": "characters"
+  }
+ ]
+}

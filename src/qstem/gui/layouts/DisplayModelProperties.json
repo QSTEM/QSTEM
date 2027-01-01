@@ -1,0 +1,361 @@
+{
+ "type": "figure",
+ "Tag": "figure1",
+ "Position": [
+  103.80000000000001,
+  13.923076923076923,
+  151.6,
+  47.53846153846154
+ ],
+ "Units": "characters",
+ "Name": "DisplayModelProperties",
+ "Color": [
+  0.9411764705882353,
+  0.9411764705882353,
+  0.9411764705882353
+ ],
+ "children": [
+  {
+   "type": "uicontrol",
+   "Tag": "pushbutton_SaveData",
+   "String": "Save Data",
+   "Position": [
+    119.80000000000001,
+    17.076923076923098,
+    30.200000000000003,
+    1.7692307692307696
+   ],
+   "Units": "characters"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text10",
+   "Style": "text",
+   "String": "Simple Z average:",
+   "Position": [
+    119.80000000000001,
+    20.00000000000003,
+    18.2,
+    1.153846153846154
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "checkbox_SimpleAverage",
+   "Style": "checkbox",
+   "Position": [
+    142.0,
+    19.769230769230806,
+    4.2,
+    1.6153846153846154
+   ],
+   "Units": "characters"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_beta",
+   "Style": "edit",
+   "String": "0.65",
+   "Position": [
+    137.6,
+    21.230769230769265,
+    10.4,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text8",
+   "Style": "text",
+   "String": "beta (mrad):",
+   "Position": [
+    119.80000000000001,
+    21.30769230769234,
+    16.2,
+    1.3846153846153846
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_HighVoltage",
+   "Style": "edit",
+   "String": "200",
+   "Position": [
+    137.6,
+    22.84615384615388,
+    10.4,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text7",
+   "Style": "text",
+   "String": "Energy (keV):",
+   "Position": [
+    119.80000000000001,
+    22.923076923076955,
+    16.2,
+    1.3846153846153846
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text6",
+   "Style": "text",
+   "String": "For determination of the IMFP:",
+   "Position": [
+    119.80000000000001,
+    24.84615384615388,
+    29.8,
+    1.153846153846154
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_thickness",
+   "Style": "edit",
+   "String": "1",
+   "Position": [
+    137.6,
+    27.46153846153849,
+    10.4,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text5",
+   "Style": "text",
+   "String": "Thickness:",
+   "Position": [
+    119.80000000000001,
+    27.538461538461565,
+    16.2,
+    1.3846153846153846
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_UnitArea",
+   "Style": "edit",
+   "String": "1",
+   "Position": [
+    137.6,
+    29.00000000000003,
+    10.4,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_Nbins",
+   "Style": "edit",
+   "String": "512",
+   "Position": [
+    137.6,
+    30.538461538461565,
+    10.4,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text4",
+   "Style": "text",
+   "String": "Unit area (nm^2):",
+   "Position": [
+    119.80000000000001,
+    29.076923076923112,
+    16.2,
+    1.3846153846153846
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text3",
+   "Style": "text",
+   "String": "Number of bins:",
+   "Position": [
+    119.80000000000001,
+    30.692307692307736,
+    16.2,
+    1.3846153846153846
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_PSFwidth",
+   "Style": "edit",
+   "String": "0.2",
+   "Position": [
+    137.6,
+    32.076923076923116,
+    10.4,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text2",
+   "Style": "text",
+   "String": "PSF width (nm):",
+   "Position": [
+    119.80000000000001,
+    32.15384615384619,
+    16.2,
+    1.3846153846153846
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "pushbutton_LoadModel",
+   "String": "Load Model",
+   "Position": [
+    119.80000000000001,
+    2.692307692307719,
+    28.200000000000003,
+    1.7692307692307696
+   ],
+   "Units": "characters",
+   "Enable": "off"
+  },
+  {
+   "type": "axes",
+   "Tag": "axes_Plot",
+   "Position": [
+    7.800000000000001,
+    2.0769230769231037,
+    96.2,
+    10.76923076923077
+   ],
+   "Units": "characters",
+   "Color": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "pushbutton_UpdateView",
+   "String": "Update View",
+   "Position": [
+    119.80000000000001,
+    35.000000000000036,
+    28.200000000000003,
+    1.7692307692307696
+   ],
+   "Units": "characters"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "listbox_SelectView",
+   "Style": "listbox",
+   "String": [
+    "Model",
+    "Charge distribution",
+    "Avg. Z number",
+    "Avg. Z^ 2",
+    "Avg. (Z*DW)^ 2",
+    "Mean potential (neutral atoms)",
+    "Mean potential (charged atoms)",
+    "Displacement map"
+   ],
+   "Position": [
+    119.80000000000001,
+    38.23076923076927,
+    28.200000000000003,
+    4.6923076923076925
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "Value": 1.0
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text1",
+   "Style": "text",
+   "String": "Show: ",
+   "Position": [
+    119.80000000000001,
+    43.30769230769234,
+    8.200000000000001,
+    1.153846153846154
+   ],
+   "Units": "characters"
+  },
+  {
+   "type": "axes",
+   "Tag": "axes_Model",
+   "Position": [
+    7.800000000000001,
+    15.076923076923082,
+    96.2,
+    30.846153846153847
+   ],
+   "Units": "characters",
+   "Color": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ ]
+}

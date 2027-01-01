@@ -1,0 +1,302 @@
+{
+ "type": "figure",
+ "Tag": "figure1",
+ "Position": [
+  103.80000000000001,
+  25.46153846153848,
+  133.0,
+  36.0
+ ],
+ "Units": "characters",
+ "Name": "showimage",
+ "Color": [
+  0.9411764705882353,
+  0.9411764705882353,
+  0.9411764705882353
+ ],
+ "children": [
+  {
+   "type": "uicontrol",
+   "Tag": "pushbutton_Quantify",
+   "String": "Quantify",
+   "Position": [
+    0.867669172932331,
+    -0.002136752136752137,
+    0.12631578947368421,
+    0.04914529914529918
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "checkbox_Surfplot",
+   "Style": "checkbox",
+   "String": "Surf plot",
+   "Position": [
+    0.8887218045112782,
+    0.061965811965812,
+    0.09172932330827069,
+    0.032051282051282055
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "pushbutton_NewWindow",
+   "String": "New Window",
+   "Position": [
+    0.7263157894736842,
+    -0.002136752136752137,
+    0.13533834586466167,
+    0.04914529914529918
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text6",
+   "Style": "text",
+   "String": "X",
+   "Position": [
+    0.887218045112782,
+    0.15170940170940175,
+    0.030075187969924814,
+    0.032051282051282055
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_ReplicateY",
+   "Style": "edit",
+   "String": "1",
+   "Position": [
+    0.9278195488721807,
+    0.1452991452991453,
+    0.0481203007518797,
+    0.04700854700854705
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_ReplicateX",
+   "Style": "edit",
+   "String": "1",
+   "Position": [
+    0.8285714285714286,
+    0.14316239316239324,
+    0.0481203007518797,
+    0.04700854700854705
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text5",
+   "Style": "text",
+   "String": "Replicate:",
+   "Position": [
+    0.7293233082706767,
+    0.15384615384615385,
+    0.07969924812030076,
+    0.032051282051282055
+   ],
+   "Units": "normalized",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_SourceSize",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    0.8781954887218045,
+    0.24572649572649574,
+    0.0992481203007519,
+    0.04487179487179492
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text4",
+   "Style": "text",
+   "String": "Source size (A):",
+   "Position": [
+    0.7267267267267267,
+    0.24406047516198712,
+    0.12762762762762764,
+    0.03671706263498921
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "listbox_Complex",
+   "Style": "listbox",
+   "String": [
+    "Modulus",
+    "Phase",
+    "Real part",
+    "Imaginary part",
+    "Intensity"
+   ],
+   "Position": [
+    0.7263157894736842,
+    0.04914529914529918,
+    0.15338345864661654,
+    0.08974358974358984
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "Value": 1.0
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "checkbox_Log",
+   "Style": "checkbox",
+   "String": "Log Scale",
+   "Position": [
+    0.8887218045112782,
+    0.10042735042735043,
+    0.1037593984962406,
+    0.03418803418803419
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_Oversampling",
+   "Style": "edit",
+   "String": "1",
+   "Position": [
+    0.8781954887218045,
+    0.19658119658119672,
+    0.0992481203007519,
+    0.04487179487179492
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text3",
+   "Style": "text",
+   "String": "Oversampling:",
+   "Position": [
+    0.7267267267267267,
+    0.183585313174946,
+    0.10960960960960962,
+    0.047516198704103695
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "listbox_image",
+   "Style": "listbox",
+   "String": "*.img",
+   "Position": [
+    0.7267267267267267,
+    0.2915766738660909,
+    0.24924924924924924,
+    0.5529157667386609
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "HorizontalAlignment": "left",
+   "Value": 1.0
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "pushbutton_SelectDir",
+   "String": "Select folder",
+   "Position": [
+    0.7268588770864948,
+    0.8451327433628322,
+    0.24430955993930206,
+    0.050884955752212455
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_directoryname",
+   "Style": "edit",
+   "String": ".",
+   "Position": [
+    0.7283763277693476,
+    0.9004424778761064,
+    0.2427921092564492,
+    0.05309734513274337
+   ],
+   "Units": "normalized",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text_ImageProperties",
+   "Style": "text",
+   "String": [
+    "Thickness: 0A",
+    "Runs averaged over: 0"
+   ],
+   "Position": [
+    0.05918057663125949,
+    0.022123893805309863,
+    0.6084977238239757,
+    0.09070796460176996
+   ],
+   "Units": "normalized",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "axes",
+   "Tag": "axes_Image",
+   "Position": [
+    0.05918057663125949,
+    0.15486725663716833,
+    0.6084977238239757,
+    0.7986725663716816
+   ],
+   "Color": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ ]
+}

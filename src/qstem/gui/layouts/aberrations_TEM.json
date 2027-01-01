@@ -1,0 +1,1322 @@
+{
+ "type": "figure",
+ "Tag": "figure1",
+ "Position": [
+  131.20000000000002,
+  8.461538461538488,
+  202.0,
+  40.30769230769231
+ ],
+ "Units": "characters",
+ "Name": "More Aberration Coefficients",
+ "Color": [
+  0.9411764705882353,
+  0.9411764705882353,
+  0.9411764705882353
+ ],
+ "children": [
+  {
+   "type": "uicontrol",
+   "Tag": "pushbutton_CTF_NewFigure",
+   "String": "New Figure",
+   "Position": [
+    185.60000000000002,
+    8.846153846153847,
+    15.0,
+    1.692307692307693
+   ],
+   "Units": "characters"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_CTF_high",
+   "Style": "edit",
+   "String": "1",
+   "Position": [
+    191.20000000000005,
+    11.538461538461538,
+    8.0,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text43",
+   "Style": "text",
+   "String": "high:",
+   "Position": [
+    186.60000000000002,
+    11.76923076923077,
+    5.600000000000001,
+    1.153846153846154
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_CTF_low",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    191.20000000000005,
+    14.0,
+    8.200000000000001,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text41",
+   "Style": "text",
+   "String": "low:",
+   "Position": [
+    186.8,
+    14.461538461538462,
+    5.600000000000001,
+    1.153846153846154
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uitools.uibuttongroup",
+   "Tag": "uipanel6",
+   "Position": [
+    185.4,
+    11.0,
+    15.8,
+    15.692307692307693
+   ],
+   "Units": "characters",
+   "Title": "Display",
+   "children": [
+    {
+     "type": "uicontrol",
+     "Tag": "radiobutton_chi",
+     "Style": "radiobutton",
+     "String": "chi(k)",
+     "Position": [
+      1.2000000000000002,
+      4.923076923076923,
+      11.8,
+      1.153846153846154
+     ],
+     "Units": "characters"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "radiobutton_amplitudePart",
+     "Style": "radiobutton",
+     "String": "amplitude",
+     "Position": [
+      1.2000000000000002,
+      7.46153846153846,
+      13.200000000000001,
+      1.3076923076923077
+     ],
+     "Units": "characters"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "radiobutton_phasePart",
+     "Style": "radiobutton",
+     "String": "phase",
+     "Position": [
+      1.2000000000000002,
+      9.23076923076923,
+      11.8,
+      1.153846153846154
+     ],
+     "Units": "characters"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "radiobutton_imagPart",
+     "Style": "radiobutton",
+     "String": "imag",
+     "Position": [
+      1.2000000000000002,
+      10.92307692307692,
+      10.4,
+      1.2307692307692308
+     ],
+     "Units": "characters"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "radiobutton_realPart",
+     "Style": "radiobutton",
+     "String": "real",
+     "Position": [
+      1.2000000000000002,
+      12.76923076923077,
+      10.600000000000001,
+      1.153846153846154
+     ],
+     "Units": "characters",
+     "Value": 1.0
+    }
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_Delta",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    187.0,
+    36.23076923076924,
+    12.200000000000003,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "TooltipString": "Spherical aberration"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text40",
+   "Style": "text",
+   "String": "Delta (nm):",
+   "Position": [
+    165.60000000000002,
+    36.23076923076924,
+    21.6,
+    1.3846153846153846
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "checkbox_Surf",
+   "Style": "checkbox",
+   "String": "Surface plot",
+   "Position": [
+    4.2,
+    11.0,
+    16.0,
+    1.3076923076923077
+   ],
+   "Units": "characters"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text39",
+   "Style": "text",
+   "String": "High Voltage (kV):",
+   "Position": [
+    166.20000000000005,
+    34.61538461538462,
+    19.200000000000003,
+    1.153846153846154
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_HighVoltage",
+   "Style": "edit",
+   "String": "200",
+   "Position": [
+    187.20000000000005,
+    34.46153846153847,
+    12.200000000000003,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "pushbutton_Scherzer",
+   "String": "Scherzer Focus",
+   "Position": [
+    114.0,
+    37.38461538461539,
+    18.8,
+    1.692307692307693
+   ],
+   "Units": "characters"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "checkbox_Color",
+   "Style": "checkbox",
+   "String": "Color",
+   "Position": [
+    4.2,
+    12.384615384615385,
+    16.2,
+    1.153846153846154
+   ],
+   "Units": "characters"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "pushbutton_ZoomOut",
+   "String": "Zoom -",
+   "Position": [
+    3.8000000000000003,
+    6.6923076923076925,
+    16.2,
+    1.692307692307693
+   ],
+   "Units": "characters"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "pushbutton_ZoomIn",
+   "String": "Zoom +",
+   "Position": [
+    3.8000000000000003,
+    8.692307692307693,
+    16.2,
+    1.692307692307693
+   ],
+   "Units": "characters"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text37",
+   "Style": "text",
+   "String": "Image Intensity",
+   "Position": [
+    51.800000000000004,
+    28.307692307692296,
+    32.2,
+    1.153846153846154
+   ],
+   "Units": "characters"
+  },
+  {
+   "type": "axes",
+   "Tag": "axes_Phasemap",
+   "Position": [
+    111.80000000000001,
+    3.2307692307692184,
+    72.2,
+    24.692307692307693
+   ],
+   "Units": "characters",
+   "Color": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "axes",
+   "Tag": "axes_Probe",
+   "Position": [
+    31.6,
+    3.2307692307692184,
+    68.2,
+    24.692307692307693
+   ],
+   "Units": "characters",
+   "Color": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_Alpha",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    187.20000000000005,
+    37.92307692307693,
+    12.200000000000003,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "TooltipString": "Spherical aberration"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text35",
+   "Style": "text",
+   "String": "Conv. angle (mrad):",
+   "Position": [
+    165.8,
+    37.92307692307693,
+    21.6,
+    1.3846153846153846
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "pushbutton_Test",
+   "String": "Update ->",
+   "Position": [
+    3.8000000000000003,
+    13.692307692307695,
+    16.2,
+    1.7692307692307696
+   ],
+   "Units": "characters"
+  },
+  {
+   "type": "uitools.uibuttongroup",
+   "Tag": "uipanel2",
+   "Position": [
+    3.8000000000000003,
+    16.53846153846154,
+    16.2,
+    6.307692307692309
+   ],
+   "Units": "characters",
+   "Title": "Nomenclature",
+   "children": [
+    {
+     "type": "uicontrol",
+     "Tag": "radiobutton_Nomenclature1",
+     "Style": "radiobutton",
+     "String": "CEOS",
+     "Position": [
+      1.8,
+      3.538461538461539,
+      11.200000000000003,
+      1.153846153846154
+     ],
+     "Units": "characters",
+     "Value": 1.0
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "radiobutton_Nomenclature3",
+     "Style": "radiobutton",
+     "String": "k-order",
+     "Position": [
+      1.8,
+      0.46153846153846156,
+      12.200000000000003,
+      1.153846153846154
+     ],
+     "Units": "characters"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "radiobutton_Nomenclature2",
+     "Style": "radiobutton",
+     "String": "NION",
+     "Position": [
+      1.8,
+      2.0,
+      10.600000000000001,
+      1.153846153846154
+     ],
+     "Units": "characters"
+    }
+   ]
+  },
+  {
+   "type": "uitools.uibuttongroup",
+   "Tag": "uipanel_Units",
+   "Position": [
+    3.8000000000000003,
+    23.230769230769226,
+    16.2,
+    4.6923076923076925
+   ],
+   "Units": "characters",
+   "Title": "Unit of angles",
+   "children": [
+    {
+     "type": "uicontrol",
+     "Tag": "radiobutton_rad",
+     "Style": "radiobutton",
+     "String": "rad",
+     "Position": [
+      1.8,
+      0.38461538461538464,
+      8.200000000000001,
+      1.153846153846154
+     ],
+     "Units": "characters"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "radiobutton_deg",
+     "Style": "radiobutton",
+     "String": "deg",
+     "Position": [
+      1.6,
+      1.8461538461538463,
+      8.200000000000001,
+      1.153846153846154
+     ],
+     "Units": "characters",
+     "Value": 1.0
+    }
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_C5",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    171.4,
+    30.923076923076916,
+    12.200000000000003,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text_C5",
+   "Style": "text",
+   "String": "C_5 (mm):",
+   "Position": [
+    159.20000000000005,
+    30.923076923076916,
+    12.200000000000003,
+    1.3846153846153846
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_C3",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    119.80000000000001,
+    33.99999999999999,
+    12.200000000000003,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "TooltipString": "Spherical aberration"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text_C3",
+   "Style": "text",
+   "String": "C_3 (um):",
+   "Position": [
+    107.80000000000001,
+    33.76923076923077,
+    10.600000000000001,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_C1",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    67.8,
+    37.07692307692307,
+    12.200000000000003,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "TooltipString": "Defocus"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_Phi62",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    146.6,
+    30.923076923076916,
+    12.200000000000003,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text_Phi62",
+   "Style": "text",
+   "String": "phi_6,2:",
+   "Position": [
+    133.20000000000002,
+    30.923076923076916,
+    12.8,
+    1.3846153846153846
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "right"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_B5",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    119.80000000000001,
+    30.923076923076916,
+    12.200000000000003,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text_B5",
+   "Style": "text",
+   "String": "|S_5| (mm):",
+   "Position": [
+    107.80000000000001,
+    31.153846153846146,
+    12.200000000000003,
+    1.153846153846154
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_Phi64",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    94.60000000000002,
+    30.923076923076916,
+    12.200000000000003,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text_Phi64",
+   "Style": "text",
+   "String": "phi_6,4:",
+   "Position": [
+    81.2,
+    30.92307692307692,
+    12.600000000000001,
+    1.3846153846153846
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "right"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_D5",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    67.8,
+    30.923076923076916,
+    12.200000000000003,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text_D5",
+   "Style": "text",
+   "String": "|R_5| (mm):",
+   "Position": [
+    55.800000000000004,
+    31.153846153846146,
+    12.200000000000003,
+    1.153846153846154
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_Phi51",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    146.6,
+    32.46153846153846,
+    12.200000000000003,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text_Phi51",
+   "Style": "text",
+   "String": "phi_5,1:",
+   "Position": [
+    133.20000000000002,
+    32.46153846153846,
+    12.4,
+    1.3846153846153846
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "right"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_B4",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    119.80000000000001,
+    32.46153846153846,
+    12.200000000000003,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text_B4",
+   "Style": "text",
+   "String": "|B_4| (um):",
+   "Position": [
+    107.80000000000001,
+    32.692307692307686,
+    12.200000000000003,
+    1.153846153846154
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_Phi53",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    94.60000000000002,
+    32.46153846153846,
+    12.200000000000003,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text_Phi53",
+   "Style": "text",
+   "String": "phi_5,3:",
+   "Position": [
+    81.2,
+    32.46153846153846,
+    12.600000000000001,
+    1.3846153846153846
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "right"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_D4",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    67.8,
+    32.46153846153846,
+    12.200000000000003,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text_D4",
+   "Style": "text",
+   "String": "|D_4| (um):",
+   "Position": [
+    55.800000000000004,
+    32.692307692307686,
+    12.200000000000003,
+    1.153846153846154
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_Phi42",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    94.60000000000002,
+    33.99999999999999,
+    12.200000000000003,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "TooltipString": "Angle of star aberration"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text_Phi42",
+   "Style": "text",
+   "String": "phi_4,2:",
+   "Position": [
+    81.2,
+    33.99999999999999,
+    12.600000000000001,
+    1.3846153846153846
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "right"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_S3",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    67.8,
+    33.99999999999999,
+    12.200000000000003,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "TooltipString": "Magnitude of star aberration"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text_S3",
+   "Style": "text",
+   "String": "|S_3| (um):",
+   "Position": [
+    55.800000000000004,
+    34.23076923076922,
+    12.200000000000003,
+    1.153846153846154
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_Phi31",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    94.60000000000002,
+    35.53846153846153,
+    12.200000000000003,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "TooltipString": "Angle of coma"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text_Phi31",
+   "Style": "text",
+   "String": "phi_3,1:",
+   "Position": [
+    81.2,
+    35.53846153846153,
+    12.600000000000001,
+    1.3846153846153846
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "right"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_B2",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    67.8,
+    35.53846153846153,
+    12.200000000000003,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "TooltipString": "Magnitude of coma"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text_B2",
+   "Style": "text",
+   "String": "|B_2| (nm):",
+   "Position": [
+    55.800000000000004,
+    35.769230769230774,
+    12.200000000000003,
+    1.153846153846154
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text_C1",
+   "Style": "text",
+   "String": "C_1 (nm):",
+   "Position": [
+    55.800000000000004,
+    36.84615384615384,
+    10.600000000000001,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_Phi66",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    42.6,
+    30.923076923076916,
+    12.200000000000003,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_Phi55",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    42.6,
+    32.46153846153846,
+    12.200000000000003,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_Phi44",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    42.6,
+    33.99999999999999,
+    12.200000000000003,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_Phi33",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    42.6,
+    35.53846153846153,
+    12.200000000000003,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "TooltipString": "Angle of 3-fold astigmatism"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_Phi22",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    42.6,
+    37.07692307692307,
+    12.200000000000003,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "TooltipString": "Angle of astigmatism"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text_Phi66",
+   "Style": "text",
+   "String": "phi_6,6:",
+   "Position": [
+    29.400000000000002,
+    30.923076923076916,
+    12.600000000000001,
+    1.3846153846153846
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "right"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text_Phi55",
+   "Style": "text",
+   "String": "phi_5,5:",
+   "Position": [
+    29.400000000000002,
+    32.46153846153846,
+    12.4,
+    1.3846153846153846
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "right"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text_Phi44",
+   "Style": "text",
+   "String": "phi_4,4:",
+   "Position": [
+    29.400000000000002,
+    33.99999999999999,
+    12.200000000000003,
+    1.3846153846153846
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "right"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text_Phi33",
+   "Style": "text",
+   "String": "phi_3,3:",
+   "Position": [
+    29.400000000000002,
+    35.53846153846153,
+    12.4,
+    1.3846153846153846
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "right"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text_Phi22",
+   "Style": "text",
+   "String": "phi_2,2:",
+   "Position": [
+    29.400000000000002,
+    37.07692307692307,
+    12.200000000000003,
+    1.3846153846153846
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "right"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_A5",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    15.8,
+    30.92307692307692,
+    12.200000000000003,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_A4",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    15.8,
+    32.46153846153846,
+    12.200000000000003,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_A3",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    15.8,
+    33.99999999999999,
+    12.200000000000003,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_A2",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    15.8,
+    35.53846153846153,
+    12.200000000000003,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "TooltipString": "Magnitude of 3-fold astigmatism"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "edit_A1",
+   "Style": "edit",
+   "String": "0",
+   "Position": [
+    15.8,
+    37.07692307692307,
+    12.200000000000003,
+    1.6153846153846154
+   ],
+   "Units": "characters",
+   "BackgroundColor": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "TooltipString": "Magnitude of astigmatism"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text_A5",
+   "Style": "text",
+   "String": "|A_5| (mm):",
+   "Position": [
+    3.8000000000000003,
+    31.153846153846146,
+    12.200000000000003,
+    1.153846153846154
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text_A4",
+   "Style": "text",
+   "String": "|A_4| (um):",
+   "Position": [
+    3.8000000000000003,
+    32.692307692307686,
+    12.200000000000003,
+    1.153846153846154
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text_A3",
+   "Style": "text",
+   "String": "|A_3| (um):",
+   "Position": [
+    3.8000000000000003,
+    34.23076923076922,
+    12.200000000000003,
+    1.153846153846154
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text_A2",
+   "Style": "text",
+   "String": "|A_2| (nm):",
+   "Position": [
+    3.8000000000000003,
+    35.769230769230774,
+    12.200000000000003,
+    1.153846153846154
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "text_A1",
+   "Style": "text",
+   "String": "|A_1| (nm):",
+   "Position": [
+    3.8000000000000003,
+    37.30769230769232,
+    12.200000000000003,
+    1.153846153846154
+   ],
+   "Units": "characters",
+   "HorizontalAlignment": "left"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "pushbutton_Cancel",
+   "String": "Cancel",
+   "Position": [
+    0.020320855614973262,
+    0.09751434034416823,
+    0.08663101604278077,
+    0.04206500956022945
+   ],
+   "Units": "normalized"
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "pushbutton_Ok",
+   "String": "Ok",
+   "Position": [
+    0.020320855614973262,
+    0.0458891013384321,
+    0.08663101604278077,
+    0.04206500956022945
+   ],
+   "Units": "normalized",
+   "FontWeight": "bold"
+  }
+ ]
+}

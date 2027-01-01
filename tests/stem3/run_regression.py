@@ -127,7 +127,7 @@ def main():
 
     gpu = ["--gpu", "--img"] + (["--opencl-cpu"] if a.opencl_cpu else [])
     probe = subprocess.run([stem3, "--list-devices"], capture_output=True, text=True).stdout
-    has_gpu = ("GPU)" in probe) or (a.opencl_cpu and "platform" in probe)
+    has_gpu = "without OpenCL" not in probe and (("GPU)" in probe) or (a.opencl_cpu and "platform" in probe))
     if has_gpu:
         print("GPU (OpenCL) against CPU:")
         for mode, files in (("STEM", ("detector1.img", "detector2.img", "detector4_0.img", "diffAvg_4_1.img")),

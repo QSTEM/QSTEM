@@ -425,7 +425,7 @@ void displayParams() {
 	strftime( Time, 9, "%H:%M:%S", mytime );
 
 	printf("\n*****************************************************\n");
-	printf("* Running program STEM3 (version %.2f) in %s mode\n",VERSION,
+	printf("* Running program STEM3 (version %s) in %s mode\n",QSTEM_VERSION,
 		(muls.mode == STEM) ? "STEM" : (muls.mode==TEM) ? "TEM" : 
 		(muls.mode == CBED) ? "CBED" : (muls.mode==TOMO)? "TOMO" : 
 		"???"); 

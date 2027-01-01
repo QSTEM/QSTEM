@@ -1,0 +1,853 @@
+{
+ "type": "figure",
+ "Tag": "figure1",
+ "Position": [
+  103.80000000000001,
+  27.538461538461576,
+  73.4,
+  33.92307692307693
+ ],
+ "Units": "characters",
+ "Name": "Virtual Goniometer",
+ "Color": [
+  0.9411764705882353,
+  0.9411764705882353,
+  0.9411764705882353
+ ],
+ "children": [
+  {
+   "type": "uipanel",
+   "Tag": "uipanel3",
+   "Position": [
+    4.800000000000001,
+    0.23076923076923078,
+    65.2,
+    11.846153846153847
+   ],
+   "Units": "characters",
+   "Title": "Tilt to zone axis",
+   "children": [
+    {
+     "type": "uicontrol",
+     "Tag": "edit_tiltz",
+     "Style": "edit",
+     "String": "0",
+     "Position": [
+      50.400000000000006,
+      3.4615384615384617,
+      9.8,
+      1.6153846153846154
+     ],
+     "Units": "characters",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text25",
+     "Style": "text",
+     "String": "Z-tilt:",
+     "Position": [
+      42.2,
+      3.6923076923076925,
+      6.4,
+      1.2307692307692308
+     ],
+     "Units": "characters",
+     "HorizontalAlignment": "left"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_l",
+     "Style": "edit",
+     "String": "1",
+     "Position": [
+      50.6,
+      5.999999999999999,
+      9.8,
+      1.6153846153846154
+     ],
+     "Units": "characters",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_k",
+     "Style": "edit",
+     "String": "0",
+     "Position": [
+      29.200000000000003,
+      5.999999999999999,
+      9.8,
+      1.6153846153846154
+     ],
+     "Units": "characters",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_h",
+     "Style": "edit",
+     "String": "0",
+     "Position": [
+      8.6,
+      5.999999999999999,
+      9.8,
+      1.6153846153846154
+     ],
+     "Units": "characters",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text24",
+     "Style": "text",
+     "String": "l:",
+     "Position": [
+      41.80000000000001,
+      6.230769230769231,
+      6.4,
+      1.2307692307692308
+     ],
+     "Units": "characters",
+     "HorizontalAlignment": "left"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text23",
+     "Style": "text",
+     "String": "k:",
+     "Position": [
+      21.0,
+      6.230769230769231,
+      6.4,
+      1.2307692307692308
+     ],
+     "Units": "characters",
+     "HorizontalAlignment": "left"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text22",
+     "Style": "text",
+     "String": "h:",
+     "Position": [
+      2.4000000000000004,
+      6.230769230769231,
+      6.4,
+      1.2307692307692308
+     ],
+     "Units": "characters",
+     "HorizontalAlignment": "left"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "pushbutton_FindTilts",
+     "String": "Find Tilts",
+     "Position": [
+      8.200000000000001,
+      1.0,
+      52.6,
+      1.7692307692307696
+     ],
+     "Units": "characters"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_tilty",
+     "Style": "edit",
+     "String": "0",
+     "Position": [
+      29.0,
+      3.3846153846153837,
+      9.8,
+      1.6153846153846154
+     ],
+     "Units": "characters",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_tiltx",
+     "Style": "edit",
+     "String": "0",
+     "Position": [
+      8.4,
+      3.3846153846153837,
+      9.8,
+      1.6153846153846154
+     ],
+     "Units": "characters",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text20",
+     "Style": "text",
+     "String": "Y-tilt:",
+     "Position": [
+      20.8,
+      3.6153846153846145,
+      6.4,
+      1.2307692307692308
+     ],
+     "Units": "characters",
+     "HorizontalAlignment": "left"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text19",
+     "Style": "text",
+     "String": "X-tilt:",
+     "Position": [
+      2.2,
+      3.6153846153846145,
+      6.4,
+      1.2307692307692308
+     ],
+     "Units": "characters",
+     "HorizontalAlignment": "left"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_lref",
+     "Style": "edit",
+     "String": "1",
+     "Position": [
+      50.6,
+      8.153846153846155,
+      9.8,
+      1.6153846153846154
+     ],
+     "Units": "characters",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_kref",
+     "Style": "edit",
+     "String": "0",
+     "Position": [
+      29.200000000000003,
+      8.153846153846155,
+      9.8,
+      1.6153846153846154
+     ],
+     "Units": "characters",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_href",
+     "Style": "edit",
+     "String": "0",
+     "Position": [
+      8.6,
+      8.153846153846155,
+      9.8,
+      1.6153846153846154
+     ],
+     "Units": "characters",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text18",
+     "Style": "text",
+     "String": "Dir_Z:",
+     "Position": [
+      41.80000000000001,
+      8.384615384615385,
+      6.4,
+      1.2307692307692308
+     ],
+     "Units": "characters",
+     "HorizontalAlignment": "left"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text17",
+     "Style": "text",
+     "String": "Dir_Y:",
+     "Position": [
+      21.0,
+      8.384615384615385,
+      6.4,
+      1.2307692307692308
+     ],
+     "Units": "characters",
+     "HorizontalAlignment": "left"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text16",
+     "Style": "text",
+     "String": "Dir_X:",
+     "Position": [
+      2.4000000000000004,
+      8.384615384615385,
+      6.4,
+      1.2307692307692308
+     ],
+     "Units": "characters",
+     "HorizontalAlignment": "left"
+    }
+   ]
+  },
+  {
+   "type": "uipanel",
+   "Tag": "uipanel2",
+   "Position": [
+    4.800000000000001,
+    12.846153846153836,
+    65.2,
+    9.461538461538462
+   ],
+   "Units": "characters",
+   "Title": "Unit Cell Matrix",
+   "children": [
+    {
+     "type": "uicontrol",
+     "Tag": "edit_H22",
+     "Style": "edit",
+     "String": "1",
+     "Position": [
+      50.400000000000006,
+      0.9230769230769231,
+      9.8,
+      1.6153846153846154
+     ],
+     "Units": "characters",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_H21",
+     "Style": "edit",
+     "String": "0",
+     "Position": [
+      29.0,
+      0.8461538461538465,
+      9.8,
+      1.6153846153846154
+     ],
+     "Units": "characters",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_H20",
+     "Style": "edit",
+     "String": "0",
+     "Position": [
+      8.4,
+      0.8461538461538465,
+      9.8,
+      1.6153846153846154
+     ],
+     "Units": "characters",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text15",
+     "Style": "text",
+     "String": "H(2,2)",
+     "Position": [
+      41.6,
+      0.7692307692307695,
+      8.0,
+      1.4615384615384617
+     ],
+     "Units": "characters",
+     "HorizontalAlignment": "left"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text14",
+     "Style": "text",
+     "String": "H(2,1)",
+     "Position": [
+      20.8,
+      1.0,
+      6.4,
+      1.2307692307692308
+     ],
+     "Units": "characters",
+     "HorizontalAlignment": "left"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text13",
+     "Style": "text",
+     "String": "H(2,0)",
+     "Position": [
+      2.2,
+      1.0,
+      6.4,
+      1.2307692307692308
+     ],
+     "Units": "characters",
+     "HorizontalAlignment": "left"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_H12",
+     "Style": "edit",
+     "String": "0",
+     "Position": [
+      50.400000000000006,
+      3.0769230769230775,
+      9.8,
+      1.6153846153846154
+     ],
+     "Units": "characters",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_H11",
+     "Style": "edit",
+     "String": "1",
+     "Position": [
+      29.0,
+      3.0769230769230775,
+      9.8,
+      1.6153846153846154
+     ],
+     "Units": "characters",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_H10",
+     "Style": "edit",
+     "String": "0",
+     "Position": [
+      8.4,
+      3.0769230769230775,
+      9.8,
+      1.6153846153846154
+     ],
+     "Units": "characters",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text12",
+     "Style": "text",
+     "String": "H(1,2)",
+     "Position": [
+      41.6,
+      3.0769230769230775,
+      8.0,
+      1.4615384615384617
+     ],
+     "Units": "characters",
+     "HorizontalAlignment": "left"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text11",
+     "Style": "text",
+     "String": "H(1,1)",
+     "Position": [
+      20.8,
+      3.3076923076923084,
+      6.4,
+      1.2307692307692308
+     ],
+     "Units": "characters",
+     "HorizontalAlignment": "left"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text10",
+     "Style": "text",
+     "String": "H(1,0)",
+     "Position": [
+      2.2,
+      3.3076923076923084,
+      6.4,
+      1.2307692307692308
+     ],
+     "Units": "characters",
+     "HorizontalAlignment": "left"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_H02",
+     "Style": "edit",
+     "String": "0",
+     "Position": [
+      50.6,
+      5.769230769230772,
+      9.8,
+      1.6153846153846154
+     ],
+     "Units": "characters",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_H01",
+     "Style": "edit",
+     "String": "0",
+     "Position": [
+      29.200000000000003,
+      5.769230769230772,
+      9.8,
+      1.6153846153846154
+     ],
+     "Units": "characters",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_H00",
+     "Style": "edit",
+     "String": "1",
+     "Position": [
+      8.6,
+      5.769230769230772,
+      9.8,
+      1.6153846153846154
+     ],
+     "Units": "characters",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text9",
+     "Style": "text",
+     "String": "H(0,2)",
+     "Position": [
+      41.80000000000001,
+      6.0,
+      6.4,
+      1.2307692307692308
+     ],
+     "Units": "characters",
+     "HorizontalAlignment": "left"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text8",
+     "Style": "text",
+     "String": "H(0,1)",
+     "Position": [
+      21.0,
+      6.0,
+      6.4,
+      1.2307692307692308
+     ],
+     "Units": "characters",
+     "HorizontalAlignment": "left"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text7",
+     "Style": "text",
+     "String": "H(0,0)",
+     "Position": [
+      2.4000000000000004,
+      6.0,
+      6.4,
+      1.2307692307692308
+     ],
+     "Units": "characters",
+     "HorizontalAlignment": "left"
+    }
+   ]
+  },
+  {
+   "type": "uicontrol",
+   "Tag": "pushbutton_Matrix",
+   "String": "Create Unit Cell Matrix",
+   "Position": [
+    5.2,
+    22.92307692307692,
+    64.8,
+    1.692307692307693
+   ],
+   "Units": "characters"
+  },
+  {
+   "type": "uipanel",
+   "Tag": "uipanel1",
+   "Position": [
+    4.800000000000001,
+    24.92307692307692,
+    65.2,
+    7.461538461538462
+   ],
+   "Units": "characters",
+   "Title": "Unit Cell Edges and Angles",
+   "children": [
+    {
+     "type": "uicontrol",
+     "Tag": "edit_gamma",
+     "Style": "edit",
+     "String": "90",
+     "Position": [
+      50.400000000000006,
+      1.076923076923077,
+      9.8,
+      1.6153846153846154
+     ],
+     "Units": "characters",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_beta",
+     "Style": "edit",
+     "String": "90",
+     "Position": [
+      29.0,
+      1.076923076923077,
+      9.8,
+      1.6153846153846154
+     ],
+     "Units": "characters",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_alpha",
+     "Style": "edit",
+     "String": "90",
+     "Position": [
+      8.4,
+      1.076923076923077,
+      9.8,
+      1.6153846153846154
+     ],
+     "Units": "characters",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text6",
+     "Style": "text",
+     "String": "gamma:",
+     "Position": [
+      41.6,
+      1.076923076923077,
+      8.0,
+      1.4615384615384617
+     ],
+     "Units": "characters",
+     "HorizontalAlignment": "left"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text5",
+     "Style": "text",
+     "String": "beta:",
+     "Position": [
+      20.8,
+      1.3076923076923077,
+      6.4,
+      1.2307692307692308
+     ],
+     "Units": "characters",
+     "HorizontalAlignment": "left"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text4",
+     "Style": "text",
+     "String": "alpha:",
+     "Position": [
+      2.2,
+      1.3076923076923077,
+      6.4,
+      1.2307692307692308
+     ],
+     "Units": "characters",
+     "HorizontalAlignment": "left"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_c",
+     "Style": "edit",
+     "String": "1",
+     "Position": [
+      50.6,
+      3.7692307692307705,
+      9.8,
+      1.6153846153846154
+     ],
+     "Units": "characters",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_b",
+     "Style": "edit",
+     "String": "1",
+     "Position": [
+      29.200000000000003,
+      3.7692307692307705,
+      9.8,
+      1.6153846153846154
+     ],
+     "Units": "characters",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_a",
+     "Style": "edit",
+     "String": "1",
+     "Position": [
+      8.6,
+      3.7692307692307705,
+      9.8,
+      1.6153846153846154
+     ],
+     "Units": "characters",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text3",
+     "Style": "text",
+     "String": "|c|:",
+     "Position": [
+      41.80000000000001,
+      4.0,
+      6.4,
+      1.2307692307692308
+     ],
+     "Units": "characters",
+     "HorizontalAlignment": "left"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text2",
+     "Style": "text",
+     "String": "|b|:",
+     "Position": [
+      21.0,
+      4.0,
+      6.4,
+      1.2307692307692308
+     ],
+     "Units": "characters",
+     "HorizontalAlignment": "left"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text1",
+     "Style": "text",
+     "String": "|a|:",
+     "Position": [
+      2.4000000000000004,
+      4.0,
+      6.4,
+      1.2307692307692308
+     ],
+     "Units": "characters",
+     "HorizontalAlignment": "left"
+    }
+   ]
+  }
+ ]
+}

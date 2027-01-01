@@ -1,0 +1,258 @@
+{
+ "type": "figure",
+ "Tag": "AdvancedSettings",
+ "Position": [
+  131.20000000000002,
+  27.076923076923084,
+  43.80000000000001,
+  21.692307692307693
+ ],
+ "Units": "characters",
+ "Name": "Advanced Settings",
+ "Color": [
+  0.9254901960784314,
+  0.9137254901960784,
+  0.8470588235294118
+ ],
+ "children": [
+  {
+   "type": "uicontrol",
+   "Tag": "pushbutton_Ok",
+   "String": "Ok",
+   "Position": [
+    0.08715596330275228,
+    0.056910569105691075,
+    0.8302752293577981,
+    0.09349593495934966
+   ],
+   "Units": "normalized",
+   "FontWeight": "bold"
+  },
+  {
+   "type": "uipanel",
+   "Tag": "uipanel1",
+   "Position": [
+    3.8000000000000003,
+    4.615384615384616,
+    36.2,
+    15.461538461538462
+   ],
+   "Units": "characters",
+   "Title": "Advanced Settings",
+   "children": [
+    {
+     "type": "uicontrol",
+     "Tag": "checkbox_SaveTotalPotential",
+     "Style": "checkbox",
+     "Position": [
+      28.0,
+      7.538461538461541,
+      3.8000000000000003,
+      1.153846153846154
+     ],
+     "Units": "characters"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text8",
+     "Style": "text",
+     "String": "Save total potential:",
+     "Position": [
+      1.6,
+      7.461538461538462,
+      22.0,
+      1.153846153846154
+     ],
+     "Units": "characters",
+     "HorizontalAlignment": "left"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_potProgInterval",
+     "Style": "edit",
+     "String": "1000",
+     "Position": [
+      25.6,
+      1.7692307692307696,
+      8.200000000000001,
+      1.6153846153846154
+     ],
+     "Units": "characters",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_propProgInterval",
+     "Style": "edit",
+     "String": "10",
+     "Position": [
+      25.6,
+      3.4615384615384617,
+      8.200000000000001,
+      1.6153846153846154
+     ],
+     "Units": "characters",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text7",
+     "Style": "text",
+     "String": "Prop. progr. interval:",
+     "Position": [
+      1.6,
+      3.6923076923076925,
+      21.8,
+      1.2307692307692308
+     ],
+     "Units": "characters",
+     "HorizontalAlignment": "left"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text6",
+     "Style": "text",
+     "String": "Potential progr. interval:",
+     "Position": [
+      1.6,
+      1.692307692307693,
+      23.6,
+      1.5384615384615385
+     ],
+     "Units": "characters",
+     "HorizontalAlignment": "left"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_AtomRadius",
+     "Style": "edit",
+     "String": "5.0",
+     "Position": [
+      25.6,
+      5.230769230769231,
+      8.200000000000001,
+      1.6153846153846154
+     ],
+     "Units": "characters",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "checkbox_SavePotential",
+     "Style": "checkbox",
+     "Position": [
+      28.0,
+      9.153846153846155,
+      3.8000000000000003,
+      1.153846153846154
+     ],
+     "Units": "characters"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_SaveLevel",
+     "Style": "edit",
+     "String": "1",
+     "Position": [
+      25.6,
+      10.538461538461538,
+      8.200000000000001,
+      1.6153846153846154
+     ],
+     "Units": "characters",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "edit_PrintLevel",
+     "Style": "edit",
+     "String": "2",
+     "Position": [
+      25.6,
+      12.230769230769232,
+      8.200000000000001,
+      1.6153846153846154
+     ],
+     "Units": "characters",
+     "BackgroundColor": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text5",
+     "Style": "text",
+     "String": "Atom radius (A):",
+     "Position": [
+      1.6,
+      5.307692307692309,
+      21.8,
+      1.153846153846154
+     ],
+     "Units": "characters",
+     "HorizontalAlignment": "left"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text4",
+     "Style": "text",
+     "String": "Save potential slices:",
+     "Position": [
+      1.6,
+      9.076923076923077,
+      22.0,
+      1.153846153846154
+     ],
+     "Units": "characters",
+     "HorizontalAlignment": "left"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text3",
+     "Style": "text",
+     "String": "Print level:",
+     "Position": [
+      1.6,
+      12.461538461538462,
+      21.8,
+      1.2307692307692308
+     ],
+     "Units": "characters",
+     "HorizontalAlignment": "left"
+    },
+    {
+     "type": "uicontrol",
+     "Tag": "text2",
+     "Style": "text",
+     "String": "Save level:",
+     "Position": [
+      1.6,
+      10.384615384615385,
+      21.8,
+      1.6153846153846154
+     ],
+     "Units": "characters",
+     "HorizontalAlignment": "left"
+    }
+   ]
+  }
+ ]
+}
