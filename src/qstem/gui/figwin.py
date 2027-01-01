@@ -280,7 +280,7 @@ class FigWindow:
         return (int(round(left * self.cw)), int(round((parent_h - bottom - h) * self.ch)),
                 max(int(round(w * self.cw)), 1), max(int(round(h * self.ch)), 1))
 
-    def _place(self, widget, pos, parent_h, extra_classes=(), z=None):
+    def _place(self, widget, pos, parent_h, extra_classes=(), z=None, tag=""):
         x, y, w, h = self._px(pos, parent_h)
         cls = f"{self.uid}-c{next(_ids)}"
         rule = f".{self.uid} .{cls} {{ left:{x}px; top:{y}px; width:{w}px; height:{h}px;"
@@ -292,6 +292,8 @@ class FigWindow:
         widget.add_class(cls)
         for c in extra_classes:
             widget.add_class(c)
+        if tag:
+            widget.add_class(f"qt-{tag}")           # the MATLAB tag (tests, documentation)
         return widget
 
     def _build(self, spec, parent_w, parent_h, parent_tag, title_h=0.0):
@@ -320,7 +322,7 @@ class FigWindow:
             if not title:
                 tw.layout.display = "none"
             box = W.Box([tw] + kids, layout=W.Layout(overflow="visible"))
-            self._place(box, pos, parent_h, ("qpanel",))
+            self._place(box, pos, parent_h, ("qpanel",), tag=tag)
             ctl = Control(self, spec, box, box, parent_tag)
             ctl._title_widget = tw
             ctl._title_text = title
@@ -329,7 +331,7 @@ class FigWindow:
             return [box]
         if t == "axes":
             box = W.Box(layout=W.Layout(overflow="hidden"))
-            self._place(box, pos, parent_h, ("qaxes",))
+            self._place(box, pos, parent_h, ("qaxes",), tag=tag)
             ctl = Control(self, spec, box, box, parent_tag)
             if tag:
                 self.h[tag] = ctl
@@ -398,7 +400,7 @@ class FigWindow:
             classes = ["qpanel"]
         else:
             return []
-        self._place(outer, pos, parent_h, classes)
+        self._place(outer, pos, parent_h, classes, tag=tag)
         ctl = Control(self, spec, wdg, outer, parent_tag)
         if style in ("listbox", "popupmenu"):
             ctl._options = opts

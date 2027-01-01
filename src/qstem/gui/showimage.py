@@ -84,7 +84,7 @@ class ShowImage(FigPopup):
             ss = ss / (math.sqrt(-math.log(0.5)) * 2)
             runs = int(im.params[0]) if im.params else 1
             f.set("text_ImageProperties", "String",
-                  f"Thickness: {t:.1f}A\nSampling: {dx:.1f} x {dy:.1f}A, {runs} runs averaged over\n{im.comment}")
+                  f"Thickness: {t:.1f}A\nSampling: {dx:.3g} x {dy:.3g}A, {runs} runs averaged over\n{im.comment}")
             f.set("edit_SourceSize", "Enable", "on")
             f.set("pushbutton_Quantify", "Enable", "on")
         else:
